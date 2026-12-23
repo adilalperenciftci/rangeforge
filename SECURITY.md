@@ -2,7 +2,12 @@
 
 ## Supported versions
 
-RangeForge has no stable release yet. Security fixes are applied to the `main` branch.
+| Version | Security fixes |
+|---|---|
+| 1.0.x | Supported once published |
+| 0.1.x | Not supported |
+
+This 1.0 release is prepared locally. Until publication, fixes are applied to the release branch and `main` as appropriate.
 
 ## Reporting a vulnerability
 

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use RangeForge, cite this repository and the pinned data sources in the report."
+title: "RangeForge"
+type: software
+authors:
+  - family-names: "Çiftci"
+    given-names: "Adil Alperen"
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/adilalperenciftci/rangeforge"
