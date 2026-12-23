@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -23,6 +24,28 @@ def test_missing_tasks_gives_fix_command(tmp_path: Path) -> None:
     assert "rf bench build" in result.output
     assert "Traceback" not in result.output
     assert len(result.output.strip().splitlines()) == 1
+
+
+def test_corrupt_task_set_gives_fix_command(tmp_path: Path) -> None:
+    tasks = tmp_path / "tasks.jsonl"
+    tasks.write_text("{}\n", encoding="utf-8")
+    (tmp_path / "tasks.manifest.json").write_text(
+        json.dumps({"schema_version": 1, "task_set_version": 2, "content_sha256": "bad"}),
+        encoding="utf-8",
+    )
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    (runs / "response.jsonl").write_text("{}\n", encoding="utf-8")
+    for args in (
+        ["bench", "run", "--backend", "scripted", "--tasks", str(tasks)],
+        ["bench", "report", "--tasks", str(tasks), "--runs-dir", str(runs)],
+    ):
+        result = CliRunner().invoke(cli.app, args)
+        assert result.exit_code == 1
+        assert "Task set invalid" in result.output
+        assert "rf bench build" in result.output
+        assert "Traceback" not in result.output
+        assert len(result.output.strip().splitlines()) == 1
 
 
 def test_missing_lab_inventory_gives_fix_command(tmp_path: Path) -> None:

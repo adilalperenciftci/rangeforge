@@ -610,7 +610,11 @@ def bench_run(
     if not tasks_path.is_file():
         typer.echo(f"Tasks missing: {tasks_path}; run rf bench build", err=True)
         raise typer.Exit(1)
-    tasks = load_tasks(tasks_path)
+    try:
+        tasks = load_tasks(tasks_path)
+    except (OSError, ValueError) as exc:
+        typer.echo(f"Task set invalid: {exc}; run rf bench build", err=True)
+        raise typer.Exit(1) from exc
     if limit:
         tasks = tasks[:limit]
     if not tasks:
@@ -653,7 +657,11 @@ def bench_report(
     if not paths:
         console.print(f"No benchmark responses in {runs_dir}.")
         return
-    tasks = load_tasks(tasks_path)
+    try:
+        tasks = load_tasks(tasks_path)
+    except (OSError, ValueError) as exc:
+        typer.echo(f"Task set invalid: {exc}; run rf bench build", err=True)
+        raise typer.Exit(1) from exc
     board = Leaderboard()
     for path in paths:
         score = score_run(tasks, path)
