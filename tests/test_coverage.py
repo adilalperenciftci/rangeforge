@@ -3,10 +3,12 @@ from datetime import UTC, datetime
 
 from sigma.rule import SigmaRule
 
+from rangeforge import __version__
 from rangeforge.coverage import build_layer, replay_dataset, summarize, to_markdown
 from rangeforge.datasets.catalog import DatasetEntry, DatasetSource
 from rangeforge.detect import DetectionEngine
 from rangeforge.schema.events import EventClass, Metadata, NormalizedEvent
+from rangeforge.source_pins import ATTACK_VERSION, DATASET_COMMIT, SIGMA_COMMIT
 
 SYSMON = "Microsoft-Windows-Sysmon/Operational"
 
@@ -88,6 +90,8 @@ def test_replay_and_summary() -> None:
     assert summary.top_rules == [("Suspicious tool", 2)]
 
     md = to_markdown(summary)
+    assert f"RangeForge {__version__}" in md
+    assert all(pin in md for pin in (SIGMA_COMMIT, DATASET_COMMIT, ATTACK_VERSION))
     assert "| T1003.001 | 1 | 1 | 100% | 0 |" in md
     assert "`d.evtx`" in md
 
@@ -95,6 +99,11 @@ def test_replay_and_summary() -> None:
     scores = {t["techniqueID"]: t["score"] for t in layer["techniques"]}
     assert scores == {"T1003.001": 100, "T1003.002": 0, "T1059": 0}
     assert layer["domain"] == "enterprise-attack"
+    metadata = {item["name"]: item["value"] for item in layer["metadata"]}
+    assert metadata["rangeforge"] == __version__
+    assert metadata["sigma_commit"] == SIGMA_COMMIT
+    assert metadata["dataset_commit"] == DATASET_COMMIT
+    assert metadata["attack_version"] == ATTACK_VERSION
 
 
 def test_parent_technique_counts_as_hit() -> None:

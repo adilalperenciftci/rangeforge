@@ -29,6 +29,7 @@ class DatasetEntry(BaseModel):
     techniques: tuple[str, ...] = ()
     """ATT&CK technique ids, e.g. ``T1003.001``."""
     size: int | None = None
+    sha256: str | None = None
 
     @property
     def local_name(self) -> str:
@@ -58,21 +59,37 @@ class DatasetSource(ABC):
     def replay(self, entry: DatasetEntry) -> Iterator[NormalizedEvent]: ...
 
     def fetch(self, entry: DatasetEntry, *, client: httpx.Client | None = None) -> Path:
+        size, sha256 = entry.size, entry.sha256
+        if size is None or sha256 is None:
+            raise ValueError(f"{entry.path}: missing pinned size or SHA-256")
         target = entry.local_path(self.cache)
-        if target.exists() and target.stat().st_size > 0:
+
+        def verified(path: Path) -> bool:
+            if not path.is_file() or path.stat().st_size != size:
+                return False
+            digest = hashlib.sha256()
+            with path.open("rb") as fh:
+                for chunk in iter(lambda: fh.read(1_048_576), b""):
+                    digest.update(chunk)
+            return digest.hexdigest() == sha256
+
+        if verified(target):
             return target
         target.parent.mkdir(parents=True, exist_ok=True)
+        tmp = target.with_suffix(target.suffix + ".part")
         own = client is None
         client = client or httpx.Client(timeout=60, follow_redirects=True)
         try:
             with client.stream("GET", entry.url) as resp:
                 resp.raise_for_status()
-                tmp = target.with_suffix(target.suffix + ".part")
                 with tmp.open("wb") as fh:
                     for chunk in resp.iter_bytes():
                         fh.write(chunk)
-                tmp.replace(target)
+            if not verified(tmp):
+                raise ValueError(f"{entry.path}: size or SHA-256 mismatch")
+            tmp.replace(target)
         finally:
+            tmp.unlink(missing_ok=True)
             if own:
                 client.close()
         return target

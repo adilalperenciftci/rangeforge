@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from rangeforge import __version__
 from rangeforge.coverage.report import CoverageSummary
+from rangeforge.source_pins import ATTACK_VERSION as PINNED_ATTACK_VERSION
+from rangeforge.source_pins import DATASET_COMMIT, SIGMA_COMMIT
 
 LAYER_VERSION = "4.5"
 NAVIGATOR_VERSION = "5.1.0"
@@ -68,6 +71,10 @@ def build_layer(
         "metadata": [
             {"name": "samples", "value": str(summary.samples)},
             {"name": "rules", "value": str(summary.rules_loaded)},
+            {"name": "rangeforge", "value": __version__},
+            {"name": "sigma_commit", "value": SIGMA_COMMIT},
+            {"name": "dataset_commit", "value": DATASET_COMMIT},
+            {"name": "attack_version", "value": PINNED_ATTACK_VERSION},
         ],
         "showTacticRowBackground": True,
         "tacticRowBackground": "#dddddd",

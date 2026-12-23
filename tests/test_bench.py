@@ -3,6 +3,7 @@ from pathlib import Path
 
 from sigma.rule import SigmaRule
 
+from rangeforge import __version__
 from rangeforge.bench import build_tasks, load_tasks, save_tasks
 from rangeforge.bench.backends import create
 from rangeforge.bench.prompt import looks_like_refusal, parse_answer
@@ -10,6 +11,7 @@ from rangeforge.bench.runner import run_tasks
 from rangeforge.bench.score import Leaderboard, score_run
 from rangeforge.detect import DetectionEngine
 from rangeforge.schema.events import EventClass, Metadata, NormalizedEvent
+from rangeforge.source_pins import ATTACK_VERSION, DATASET_COMMIT, SIGMA_COMMIT
 from tests.test_coverage import RULE, FakeSource
 
 SYSMON = "Microsoft-Windows-Sysmon/Operational"
@@ -94,3 +96,5 @@ def test_run_and_score_scripted(tmp_path: Path) -> None:
     assert score.tactic_rate == 1.0
     md = Leaderboard(rows=[score]).to_markdown()
     assert "scripted:scripted" in md and "50%" in md
+    assert f"RangeForge {__version__}" in md
+    assert all(pin in md for pin in (SIGMA_COMMIT, DATASET_COMMIT, ATTACK_VERSION))

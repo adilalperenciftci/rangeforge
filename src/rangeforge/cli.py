@@ -12,6 +12,7 @@ from rich.console import Console
 from rich.table import Table
 
 from rangeforge import __version__
+from rangeforge.source_pins import SIGMA_COMMIT, SIGMA_REPO, report_provenance
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -84,12 +85,11 @@ def ingest(
 def datasets_list(
     tactic: Annotated[str | None, typer.Option(help="Filter by tactic slug.")] = None,
     technique: Annotated[str | None, typer.Option(help="Filter by technique id prefix.")] = None,
-    refresh: Annotated[bool, typer.Option(help="Re-fetch the upstream index.")] = False,
 ) -> None:
     """List samples in EVTX-ATTACK-SAMPLES with their ATT&CK labels."""
     from rangeforge.datasets import EvtxAttackSamples
 
-    entries = EvtxAttackSamples().entries(refresh=refresh)
+    entries = EvtxAttackSamples().entries()
     if tactic:
         entries = [e for e in entries if e.tactic == tactic]
     if technique:
@@ -143,34 +143,61 @@ DEFAULT_RULE_DIRS = (SIGMA_CACHE / "rules" / "windows", Path("rules"))
 
 @rules_app.command("pull")
 def rules_pull(
-    refresh: Annotated[bool, typer.Option(help="Update an existing checkout.")] = False,
+    refresh: Annotated[bool, typer.Option(help="Re-fetch the selected commit.")] = False,
+    latest: Annotated[
+        bool, typer.Option(help="Use upstream HEAD instead of the pinned commit.")
+    ] = False,
 ) -> None:
-    """Sparse-clone SigmaHQ/sigma rules into the local cache."""
+    """Check out SigmaHQ rules at the pinned commit by default."""
     import subprocess
 
-    if SIGMA_CACHE.exists():
-        if refresh:
-            subprocess.run(["git", "-C", str(SIGMA_CACHE), "pull", "-q"], check=True)
-            console.print("[green]updated")
-        else:
-            console.print(f"{SIGMA_CACHE} already present (use --refresh to update)")
-        return
-    SIGMA_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    existed = SIGMA_CACHE.exists()
+    if not existed:
+        SIGMA_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            [
+                "git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse",
+                "--no-checkout", SIGMA_REPO, str(SIGMA_CACHE),
+            ],
+            check=True,
+        )  # fmt: skip
+        subprocess.run(
+            [
+                "git", "-C", str(SIGMA_CACHE), "sparse-checkout", "set", "--no-cone",
+                "rules/windows", "rules/linux", "rules-emerging-threats", "rules-threat-hunting",
+            ],
+            check=True,
+        )  # fmt: skip
+    elif not (SIGMA_CACHE / ".git").is_dir():
+        console.print(f"[red]{SIGMA_CACHE} is not a Git checkout[/red]")
+        raise typer.Exit(1)
+
+    if existed:
+        dirty = subprocess.check_output(
+            ["git", "-C", str(SIGMA_CACHE), "status", "--porcelain"], text=True
+        ).strip()
+        if dirty:
+            console.print("[red]SigmaHQ checkout has local changes[/red]")
+            raise typer.Exit(1)
+
+    if existed and not refresh and not latest:
+        current = subprocess.check_output(
+            ["git", "-C", str(SIGMA_CACHE), "rev-parse", "HEAD"], text=True
+        ).strip()
+        if current == SIGMA_COMMIT:
+            console.print(f"{SIGMA_CACHE} already at pinned commit {SIGMA_COMMIT}")
+            return
+    ref = "HEAD" if latest else SIGMA_COMMIT
     subprocess.run(
-        [
-            "git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse",
-            "https://github.com/SigmaHQ/sigma", str(SIGMA_CACHE),
-        ],
-        check=True,
-    )  # fmt: skip
+        ["git", "-C", str(SIGMA_CACHE), "fetch", "-q", "--depth", "1", "origin", ref], check=True
+    )
     subprocess.run(
-        [
-            "git", "-C", str(SIGMA_CACHE), "sparse-checkout", "set", "--no-cone",
-            "rules/windows", "rules/linux", "rules-emerging-threats", "rules-threat-hunting",
-        ],
-        check=True,
-    )  # fmt: skip
-    console.print(f"[green]SigmaHQ rules checked out to {SIGMA_CACHE}")
+        ["git", "-C", str(SIGMA_CACHE), "checkout", "-q", "--detach", "FETCH_HEAD"], check=True
+    )
+    current = subprocess.check_output(
+        ["git", "-C", str(SIGMA_CACHE), "rev-parse", "HEAD"], text=True
+    ).strip()
+    console.print(f"[green]SigmaHQ rules checked out at {current} to {SIGMA_CACHE}")
 
 
 def _load_engine(rule_dirs: list[Path]) -> DetectionEngine:
@@ -560,7 +587,9 @@ def harden_check(
         report.append("")
     if out:
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text("# Posture report\n\n" + "\n".join(report), encoding="utf-8")
+        out.write_text(
+            f"# Posture report\n\n{report_provenance()}\n\n" + "\n".join(report), encoding="utf-8"
+        )
         console.print(f"[green]written to {out}")
 
 

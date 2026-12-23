@@ -10,6 +10,7 @@ from pathlib import Path
 from rangeforge.bench.runner import TaskResponse, load_responses
 from rangeforge.bench.tasks import TriageTask
 from rangeforge.coverage.replay import technique_hit
+from rangeforge.source_pins import report_provenance
 
 SEVERITY_RANK = {"informational": 0, "low": 1, "medium": 2, "high": 3, "critical": 4}
 
@@ -169,6 +170,8 @@ class Leaderboard:
 
     def to_markdown(self) -> str:
         lines = [
+            report_provenance(),
+            "",
             "| model | tasks | verdict acc | F1 | benign acc | technique (exact / family) | tactic | refusals | mean latency | mean cost |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]

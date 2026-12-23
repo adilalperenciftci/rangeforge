@@ -6,6 +6,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from rangeforge.coverage.replay import ReplayResult, SampleResult, technique_hit
+from rangeforge.source_pins import report_provenance
 
 
 @dataclass
@@ -128,6 +129,8 @@ def summarize(result: ReplayResult) -> CoverageSummary:
 def to_markdown(summary: CoverageSummary, *, title: str = "Detection coverage") -> str:
     lines = [
         f"# {title}",
+        "",
+        report_provenance(),
         "",
         f"- Samples: **{summary.samples}** ({summary.labelled} with technique labels)",
         f"- Events replayed: **{summary.events:,}** in {summary.seconds:.1f}s "

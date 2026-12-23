@@ -15,14 +15,12 @@ from pathlib import Path
 import httpx
 import yaml
 
-from rangeforge.datasets.catalog import DEFAULT_CACHE, DatasetEntry, DatasetSource
+from rangeforge.datasets.catalog import DatasetEntry, DatasetSource
 from rangeforge.ingest.evtx import iter_evtx
 from rangeforge.schema.events import NormalizedEvent
+from rangeforge.source_pins import DATASET_COMMIT, DATASET_REPO
 
-REPO = "sbousseaden/EVTX-ATTACK-SAMPLES"
-BRANCH = "master"
-TREE_API = f"https://api.github.com/repos/{REPO}/git/trees/{BRANCH}?recursive=1"
-RAW_BASE = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/"
+RAW_BASE = f"https://raw.githubusercontent.com/{DATASET_REPO}/{DATASET_COMMIT}/"
 
 TACTIC_DIRS = {
     "Command and Control": "command-and-control",
@@ -110,6 +108,7 @@ _KEYWORD_TECHNIQUES: tuple[tuple[str, str], ...] = (
 
 
 _LABELS_FILE = Path(__file__).parent / "labels" / "evtx-attack-samples.yaml"
+_MANIFEST_FILE = Path(__file__).parent / "manifest.json"
 _curated: dict[str, tuple[str, ...]] | None = None
 
 
@@ -147,34 +146,15 @@ def techniques_from_name(name: str) -> tuple[str, ...]:
 class EvtxAttackSamples(DatasetSource):
     name = "evtx-attack-samples"
 
-    def __init__(self, cache: Path = DEFAULT_CACHE) -> None:
-        super().__init__(cache)
-        self._index = self.cache / self.name / "index.json"
-
-    def _load_tree(self, *, refresh: bool = False) -> list[dict[str, object]]:
-        if self._index.exists() and not refresh:
-            return list(json.loads(self._index.read_text(encoding="utf-8")))
-        headers = {"Accept": "application/vnd.github+json"}
-        with httpx.Client(timeout=60, follow_redirects=True, headers=headers) as client:
-            resp = client.get(TREE_API)
-            resp.raise_for_status()
-            tree = [
-                {"path": node["path"], "size": node.get("size")}
-                for node in resp.json()["tree"]
-                if node.get("type") == "blob" and str(node["path"]).lower().endswith(".evtx")
-            ]
-        self._index.parent.mkdir(parents=True, exist_ok=True)
-        self._index.write_text(json.dumps(tree, indent=1), encoding="utf-8")
-        return tree
-
-    def entries(self, *, refresh: bool = False) -> list[DatasetEntry]:
+    def entries(self) -> list[DatasetEntry]:
+        manifest = json.loads(_MANIFEST_FILE.read_text(encoding="utf-8"))
+        if manifest["dataset"] != DATASET_REPO or manifest["commit"] != DATASET_COMMIT:
+            raise ValueError("dataset manifest does not match source pin")
         out: list[DatasetEntry] = []
-        for node in self._load_tree(refresh=refresh):
+        for node in manifest["captures"]:
             path = str(node["path"])
             top = path.split("/", 1)[0]
             tactic = TACTIC_DIRS.get(top)
-            if top not in TACTIC_DIRS and "/" in path:
-                continue  # tooling folders, metadata notebooks
             out.append(
                 DatasetEntry(
                     dataset=self.name,
@@ -182,7 +162,8 @@ class EvtxAttackSamples(DatasetSource):
                     url=RAW_BASE + httpx.URL(path).raw_path.decode(),
                     tactic=tactic,
                     techniques=techniques_for(path),
-                    size=int(str(node["size"])) if node.get("size") is not None else None,
+                    size=int(node["size"]),
+                    sha256=str(node["sha256"]),
                 )
             )
         return out
