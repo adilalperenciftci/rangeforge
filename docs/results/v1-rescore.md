@@ -1,6 +1,6 @@
 # Rescored v1 benchmark responses
 
-Current scorer: RangeForge 0.1.0; SigmaHQ 7e5653f48a85fd2e12f79f2ead7451776e49dce0; EVTX-ATTACK-SAMPLES 4ceed2f4706daf601c212a8f91c113dd85349a2c; ATT&CK 20.1. Historical v1 source commits were not recorded.
+Current scorer: RangeForge 1.0.0; SigmaHQ 7e5653f48a85fd2e12f79f2ead7451776e49dce0; EVTX-ATTACK-SAMPLES 4ceed2f4706daf601c212a8f91c113dd85349a2c; ATT&CK 20.1. Historical v1 source commits were not recorded.
 
 Task set v1 SHA-256 `bfba44186f71a1be979d09057028b22f716514cc21fabc761f8b2b7869a60ed4`: 154 tasks (116 malicious, 38 benign).
 

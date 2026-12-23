@@ -1,9 +1,9 @@
 # Detection coverage
 
-RangeForge 0.1.0; SigmaHQ 7e5653f48a85fd2e12f79f2ead7451776e49dce0; EVTX-ATTACK-SAMPLES 4ceed2f4706daf601c212a8f91c113dd85349a2c; ATT&CK 20.1
+RangeForge 1.0.0; SigmaHQ 7e5653f48a85fd2e12f79f2ead7451776e49dce0; EVTX-ATTACK-SAMPLES 4ceed2f4706daf601c212a8f91c113dd85349a2c; ATT&CK 20.1
 
-- Samples: **270** (270 with technique labels)
-- Events replayed: **36,564** in 30.1s (1,215 ev/s)
+- Samples: **270** attempted, 270 processed (270 with technique labels)
+- Events replayed: **36,564** in 29.4s (1,245 ev/s)
 - Rules: **2429** loaded, 0 failed to compile
 - Alerts: **1,026**
 - Samples with any alert: **75% (95% CI 69%-80%)** (202/270)
@@ -11,7 +11,7 @@ RangeForge 0.1.0; SigmaHQ 7e5653f48a85fd2e12f79f2ead7451776e49dce0; EVTX-ATTACK-
 - Right technique without ATT&CK mapping: 38% (95% CI 33%-44%) (103/270)
 - Shuffled-label chance baseline (2,000 permutations, seed 20261223): mean 15.77/270 right-technique hits; central 95% of shuffles 9-23.
 - This comparison does not estimate detection on unseen attacks: these captures are old, public, and known to rule authors.
-- Samples with parse errors: 0
+- Samples with errors: 0
 
 ## By tactic
 
