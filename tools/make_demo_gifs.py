@@ -60,12 +60,26 @@ class Demo:
 
 
 DEMOS = [
-    Demo("rules-stats", ["rf", "rules", "stats"], "Compile every SigmaHQ Windows rule", max_lines=34),
-    Demo("coverage", ["rf", "coverage", "run", "--tactic", "credential-access", "--out", "runs/demo"],
-         "Replay labelled attack telemetry, measure ATT&CK coverage"),
+    Demo(
+        "rules-stats", ["rf", "rules", "stats"], "Compile every SigmaHQ Windows rule", max_lines=34
+    ),
+    Demo(
+        "coverage",
+        ["rf", "coverage", "run", "--tactic", "credential-access", "--out", "runs/demo"],
+        "Replay labelled attack telemetry, measure ATT&CK coverage",
+    ),
     Demo("lab-status", ["rf", "lab", "status"], "Live lab sensors"),
-    Demo("lab-collect", ["rf", "lab", "collect", "ubuntu", "--detect"], "Pull live telemetry and run the rules", max_lines=30),
-    Demo("harden", ["rf", "harden", "check", "ubuntu", "--no-save"], "Hardening posture with CIS references"),
+    Demo(
+        "lab-collect",
+        ["rf", "lab", "collect", "ubuntu", "--detect"],
+        "Pull live telemetry and run the rules",
+        max_lines=30,
+    ),
+    Demo(
+        "harden",
+        ["rf", "harden", "check", "ubuntu", "--no-save"],
+        "Hardening posture with CIS references",
+    ),
     Demo("bench", ["rf", "bench", "report"], "LLM SOC-analyst leaderboard", max_lines=20),
 ]
 
@@ -73,7 +87,9 @@ DEMOS = [
 CACHE = ROOT / "tools" / ".demo-cache"
 _CSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")  # any control sequence, not only colours
 _SPINNER = re.compile(r"^[⠀-⣿]\s")
-_PROGRESS = re.compile(r"(\d+ events, \d+ alerts|^alerts$|^events, \d+ alerts?$|^\d+ alerts?$|\.evtx\] \d+ events)")
+_PROGRESS = re.compile(
+    r"(\d+ events, \d+ alerts|^alerts$|^events, \d+ alerts?$|^\d+ alerts?$|\.evtx\] \d+ events)"
+)
 
 
 def clean(output: str) -> list[str]:
@@ -83,7 +99,7 @@ def clean(output: str) -> list[str]:
     # rich redraws status frames with a bare CR; treat it as a line break
     for raw in output.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
         text = _CSI.sub("", raw).lstrip()
-        if _SPINNER.match(text) or text.endswith("...") and len(text) < 60:
+        if _SPINNER.match(text) or (text.endswith("...") and len(text) < 60):
             continue
         # fragments of wrapped progress-status lines ("... 9 events, 3 alerts")
         if "|" not in text and _PROGRESS.search(text):
@@ -103,9 +119,24 @@ def run(cmd: list[str], name: str, *, cached: bool) -> str:
     if cached and cache_file.exists():
         return cache_file.read_text(encoding="utf-8")
     env = dict(os.environ)
-    env.update({"FORCE_COLOR": "1", "COLUMNS": str(COLS), "PYTHONIOENCODING": "utf-8", "TERM": "xterm-256color"})
+    env.update(
+        {
+            "FORCE_COLOR": "1",
+            "COLUMNS": str(COLS),
+            "PYTHONIOENCODING": "utf-8",
+            "TERM": "xterm-256color",
+        }
+    )
     exe = ROOT / ".venv" / ("Scripts" if os.name == "nt" else "bin") / cmd[0]
-    proc = subprocess.run([str(exe), *cmd[1:]], capture_output=True, text=True, encoding="utf-8", env=env, cwd=ROOT, check=False)
+    proc = subprocess.run(
+        [str(exe), *cmd[1:]],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env=env,
+        cwd=ROOT,
+        check=False,
+    )
     text = proc.stdout + (proc.stderr if proc.returncode else "")
     cache_file.write_text(text, encoding="utf-8")
     return text
@@ -133,7 +164,13 @@ def parse_ansi(line: str) -> list[tuple[str, tuple[int, int, int]]]:
                 colour = PALETTE[c]
             elif c == 38 and i + 2 < len(codes) and codes[i + 1] == 5:
                 n = codes[i + 2]
-                colour = PALETTE.get(30 + n, FG) if n < 8 else PALETTE.get(90 + n - 8, FG) if n < 16 else FG
+                colour = (
+                    PALETTE.get(30 + n, FG)
+                    if n < 8
+                    else PALETTE.get(90 + n - 8, FG)
+                    if n < 16
+                    else FG
+                )
                 i += 2
             elif c == 38 and i + 4 < len(codes) and codes[i + 1] == 2:
                 colour = (codes[i + 2], codes[i + 3], codes[i + 4])
@@ -198,7 +235,15 @@ def render(demo: Demo, output: str, font: ImageFont.FreeTypeFont) -> Path:
     path = OUT / f"{demo.name}.gif"
     # quantise to a small palette for size
     frames_p = [f.quantize(colors=64, method=Image.Quantize.MEDIANCUT) for f in frames]
-    frames_p[0].save(path, save_all=True, append_images=frames_p[1:], duration=durations, loop=0, optimize=True, disposal=1)
+    frames_p[0].save(
+        path,
+        save_all=True,
+        append_images=frames_p[1:],
+        duration=durations,
+        loop=0,
+        optimize=True,
+        disposal=1,
+    )
     return path
 
 
