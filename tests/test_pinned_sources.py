@@ -139,7 +139,7 @@ def test_fetch_rechecks_cached_sha(tmp_path: Path) -> None:
     )
     target = entry.local_path(tmp_path)
     target.parent.mkdir(parents=True)
-    target.write_bytes(b"stale capture")
+    target.write_bytes(b"x" * len(expected))
     requested = []
 
     def respond(request: httpx.Request) -> httpx.Response:
