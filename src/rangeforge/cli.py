@@ -542,6 +542,7 @@ def bench_build(
     from itertools import chain
 
     from rangeforge.bench import build_tasks, save_tasks
+    from rangeforge.bench.tasks import task_manifest_path
     from rangeforge.datasets import EvtxAttackSamples
     from rangeforge.lab.collect import read_jsonl
 
@@ -576,6 +577,8 @@ def bench_build(
     console.print(
         f"[green]{n} tasks[/green] ({malicious} malicious, {n - malicious} benign) -> {out}"
     )
+    manifest = orjson.loads(task_manifest_path(out).read_bytes())
+    console.print(f"Task set v{manifest['task_set_version']} SHA-256 {manifest['content_sha256']}")
 
 
 @bench_app.command("run")
@@ -641,6 +644,7 @@ def bench_report(
     """Score every response file in runs/bench and print the leaderboard."""
     from rangeforge.bench import load_tasks, score_run
     from rangeforge.bench.score import Leaderboard
+    from rangeforge.bench.tasks import task_manifest_path
 
     if not tasks_path.is_file():
         typer.echo(f"Tasks missing: {tasks_path}; run rf bench build", err=True)
@@ -659,6 +663,13 @@ def bench_report(
         console.print("No benchmark responses match the task set.")
         return
     md = board.to_markdown()
+    manifest_path = task_manifest_path(tasks_path)
+    if manifest_path.is_file():
+        manifest = orjson.loads(manifest_path.read_bytes())
+        md = (
+            f"Task set v{manifest['task_set_version']} SHA-256 {manifest['content_sha256']}\n\n"
+            + md
+        )
     console.print(md)
     if out:
         out.parent.mkdir(parents=True, exist_ok=True)

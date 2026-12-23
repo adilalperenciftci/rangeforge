@@ -26,11 +26,13 @@ from typing import Any, Literal
 import orjson
 from pydantic import BaseModel, ConfigDict
 
+from rangeforge import __version__
 from rangeforge.coverage.replay import technique_hit
 from rangeforge.datasets.catalog import DatasetEntry, DatasetSource
 from rangeforge.detect.alerts import Alert
 from rangeforge.detect.engine import DetectionEngine
 from rangeforge.schema.events import NormalizedEvent
+from rangeforge.source_pins import ATTACK_VERSION, DATASET_COMMIT, SIGMA_COMMIT
 
 Verdict = Literal["malicious", "benign"]
 
@@ -77,6 +79,7 @@ CONTEXT_FIELDS = (
     "auid",
 )
 MAX_FIELD_CHARS = 600
+TASK_SET_VERSION = 2
 
 
 class ContextEvent(BaseModel):
@@ -257,20 +260,54 @@ def build_tasks(
     return tasks
 
 
+def task_manifest_path(path: Path) -> Path:
+    return path.with_suffix(".manifest.json")
+
+
 def save_tasks(tasks: Iterable[TriageTask], path: Path) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     n = 0
+    digest = hashlib.sha256()
     with path.open("wb") as fh:
         for task in tasks:
-            fh.write(orjson.dumps(task.model_dump(mode="json")) + b"\n")
+            raw = orjson.dumps(task.model_dump(mode="json")) + b"\n"
+            fh.write(raw)
+            digest.update(raw)
             n += 1
+    task_manifest_path(path).write_bytes(
+        orjson.dumps(
+            {
+                "schema_version": 1,
+                "task_set_version": TASK_SET_VERSION,
+                "task_count": n,
+                "content_sha256": digest.hexdigest(),
+                "rangeforge_version": __version__,
+                "sigma_commit": SIGMA_COMMIT,
+                "dataset_commit": DATASET_COMMIT,
+                "attack_version": ATTACK_VERSION,
+            },
+            option=orjson.OPT_INDENT_2,
+        )
+    )
     return n
 
 
 def load_tasks(path: Path) -> list[TriageTask]:
+    manifest_path = task_manifest_path(path)
+    if manifest_path.is_file():
+        manifest = orjson.loads(manifest_path.read_bytes())
+        if (
+            manifest.get("schema_version") != 1
+            or manifest.get("task_set_version") != TASK_SET_VERSION
+        ):
+            raise ValueError(f"unsupported task set manifest: {manifest_path}")
+        if manifest.get("content_sha256") != hashlib.sha256(path.read_bytes()).hexdigest():
+            raise ValueError(f"task set hash mismatch: {path}")
     out: list[TriageTask] = []
     with path.open("rb") as fh:
         for line in fh:
             if line.strip():
                 out.append(TriageTask.model_validate(orjson.loads(line)))
+    if manifest_path.is_file() and manifest["task_count"] != len(out):
+        raise ValueError(f"task set count mismatch: {path}")
     return out

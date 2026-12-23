@@ -169,6 +169,7 @@ def test_bench_build_and_report_without_a_model_run(
         ],
     )
     assert built.exit_code == 0, built.output
+    assert "Task set v2 SHA-256" in built.output
     tasks = load_tasks(tasks_path)
     assert len(tasks) == 1 and tasks[0].truth.verdict == "malicious"
     runs = tmp_path / "runs"
@@ -189,6 +190,7 @@ def test_bench_build_and_report_without_a_model_run(
     )
     assert report.exit_code == 0, report.output
     assert "scripted:fixture" in out.read_text(encoding="utf-8")
+    assert "Task set v2 SHA-256" in out.read_text(encoding="utf-8")
     assert "written to" in report.output
 
 
