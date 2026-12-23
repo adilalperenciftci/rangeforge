@@ -11,9 +11,8 @@ from pathlib import Path
 import httpx
 from pydantic import BaseModel, ConfigDict
 
+from rangeforge.paths import data_dir
 from rangeforge.schema.events import NormalizedEvent
-
-DEFAULT_CACHE = Path("data") / "raw"
 
 
 class DatasetEntry(BaseModel):
@@ -36,8 +35,8 @@ class DatasetEntry(BaseModel):
         digest = hashlib.sha1(self.path.encode(), usedforsecurity=False).hexdigest()[:8]
         return f"{digest}_{Path(self.path).name}"
 
-    def local_path(self, cache: Path = DEFAULT_CACHE) -> Path:
-        return cache / self.dataset / self.local_name
+    def local_path(self, cache: Path | None = None) -> Path:
+        return (cache or data_dir() / "raw") / self.dataset / self.local_name
 
     @property
     def labels(self) -> tuple[str, ...]:
@@ -49,8 +48,8 @@ class DatasetSource(ABC):
 
     name: str
 
-    def __init__(self, cache: Path = DEFAULT_CACHE) -> None:
-        self.cache = cache
+    def __init__(self, cache: Path | None = None) -> None:
+        self.cache = cache or data_dir() / "raw"
 
     @abstractmethod
     def entries(self) -> list[DatasetEntry]: ...
@@ -58,22 +57,15 @@ class DatasetSource(ABC):
     @abstractmethod
     def replay(self, entry: DatasetEntry) -> Iterator[NormalizedEvent]: ...
 
+    def is_cached(self, entry: DatasetEntry) -> bool:
+        return _verified(entry, entry.local_path(self.cache))
+
     def fetch(self, entry: DatasetEntry, *, client: httpx.Client | None = None) -> Path:
         size, sha256 = entry.size, entry.sha256
         if size is None or sha256 is None:
             raise ValueError(f"{entry.path}: missing pinned size or SHA-256")
         target = entry.local_path(self.cache)
-
-        def verified(path: Path) -> bool:
-            if not path.is_file() or path.stat().st_size != size:
-                return False
-            digest = hashlib.sha256()
-            with path.open("rb") as fh:
-                for chunk in iter(lambda: fh.read(1_048_576), b""):
-                    digest.update(chunk)
-            return digest.hexdigest() == sha256
-
-        if verified(target):
+        if _verified(entry, target):
             return target
         target.parent.mkdir(parents=True, exist_ok=True)
         tmp = target.with_suffix(target.suffix + ".part")
@@ -85,7 +77,7 @@ class DatasetSource(ABC):
                 with tmp.open("wb") as fh:
                     for chunk in resp.iter_bytes():
                         fh.write(chunk)
-            if not verified(tmp):
+            if not _verified(entry, tmp):
                 raise ValueError(f"{entry.path}: size or SHA-256 mismatch")
             tmp.replace(target)
         finally:
@@ -98,3 +90,15 @@ class DatasetSource(ABC):
         entries = entries if entries is not None else self.entries()
         with httpx.Client(timeout=60, follow_redirects=True) as client:
             return [self.fetch(e, client=client) for e in entries]
+
+
+def _verified(entry: DatasetEntry, path: Path) -> bool:
+    if entry.size is None or entry.sha256 is None:
+        return False
+    if not path.is_file() or path.stat().st_size != entry.size:
+        return False
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1_048_576), b""):
+            digest.update(chunk)
+    return digest.hexdigest() == entry.sha256

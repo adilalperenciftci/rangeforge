@@ -1,0 +1,33 @@
+# Copy to lab.yaml and replace these documentation addresses and paths.
+hosts:
+  linux:
+    address: 192.0.2.10
+    os: linux
+    role: sensor-linux
+    vm_name: Example-Linux
+    ssh:
+      user: labuser
+      key_file: ~/.ssh/rangeforge_lab
+
+  isolated:
+    address: 198.51.100.20
+    os: linux
+    role: isolated
+    vm_name: Example-Isolated
+    ssh:
+      user: labuser
+      key_file: ~/.ssh/rangeforge_lab
+      jump_host: linux
+
+  windows:
+    address: 203.0.113.30
+    os: windows
+    role: sensor-windows
+    vm_name: Example-Windows
+    winrm:
+      credential_file: 'C:\Path\To\windows-admin.credential.xml'
+    channels:
+      - Microsoft-Windows-Sysmon/Operational
+      - Security
+      - Microsoft-Windows-PowerShell/Operational
+      - System

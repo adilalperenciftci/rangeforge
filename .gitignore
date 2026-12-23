@@ -17,6 +17,7 @@ data/raw/
 data/state/
 dist/
 htmlcov/
+lab.yaml
 lab.local.yaml
 runs/
 tools/.demo-cache/

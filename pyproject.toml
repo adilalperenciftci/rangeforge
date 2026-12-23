@@ -47,6 +47,11 @@ include = [
   "src/rangeforge/ATTACK-LICENSE.txt",
 ]
 
+[tool.hatch.build.targets.wheel.force-include]
+"infra" = "rangeforge/resources/infra"
+"rules" = "rangeforge/resources/rules"
+"lab.example.yaml" = "rangeforge/resources/lab.example.yaml"
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

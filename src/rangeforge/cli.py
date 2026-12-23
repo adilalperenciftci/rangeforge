@@ -12,6 +12,7 @@ from rich.console import Console
 from rich.table import Table
 
 from rangeforge import __version__
+from rangeforge.paths import data_dir, own_rules_dir, resources_dir, runs_dir, tasks_path
 from rangeforge.source_pins import SIGMA_COMMIT, SIGMA_REPO, report_provenance
 
 if TYPE_CHECKING:
@@ -94,6 +95,9 @@ def datasets_list(
         entries = [e for e in entries if e.tactic == tactic]
     if technique:
         entries = [e for e in entries if any(t.startswith(technique) for t in e.techniques)]
+    if not entries:
+        console.print("No samples match the filters.")
+        return
 
     table = Table(title=f"evtx-attack-samples ({len(entries)} files)")
     table.add_column("tactic")
@@ -126,6 +130,9 @@ def datasets_pull(
         entries = [e for e in entries if e.tactic == tactic]
     if limit:
         entries = entries[:limit]
+    if not entries:
+        console.print("No samples match the filters.")
+        return
     with console.status(f"Fetching {len(entries)} files..."):
         paths = source.fetch_all(entries)
     total = sum(p.stat().st_size for p in paths)
@@ -137,8 +144,10 @@ app.add_typer(rules_app, name="rules")
 coverage_app = typer.Typer(help="Detection coverage measurement.", no_args_is_help=True)
 app.add_typer(coverage_app, name="coverage")
 
-SIGMA_CACHE = Path("data") / "cache" / "sigma"
-DEFAULT_RULE_DIRS = (SIGMA_CACHE / "rules" / "windows", Path("rules"))
+SIGMA_CACHE = data_dir() / "cache" / "sigma"
+DEFAULT_RULE_DIRS = (SIGMA_CACHE / "rules" / "windows", own_rules_dir())
+DEFAULT_LIVE_DIR = data_dir() / "live"
+DEFAULT_BENCH_RUNS = runs_dir() / "bench"
 
 
 @rules_app.command("pull")
@@ -203,9 +212,16 @@ def rules_pull(
 def _load_engine(rule_dirs: list[Path]) -> DetectionEngine:
     from rangeforge.detect import DetectionEngine
 
+    missing = [path for path in rule_dirs if not path.exists()]
+    if missing:
+        typer.echo(f"Rule path missing: {missing[0]}; run rf rules pull", err=True)
+        raise typer.Exit(1)
     engine = DetectionEngine()
     with console.status(f"Compiling rules from {len(rule_dirs)} path(s)..."):
         engine.load_paths(rule_dirs)
+    if not engine.rules:
+        typer.echo("No rules compiled; run rf rules pull", err=True)
+        raise typer.Exit(1)
     console.print(
         f"[green]{engine.stats.rules_loaded} rules compiled[/green]"
         + (
@@ -270,7 +286,17 @@ def coverage_run(
         entries = [e for e in entries if e.tactic == tactic]
     if limit:
         entries = entries[:limit]
-    out = out or Path("runs") / datetime.now(tz=UTC).strftime("%Y%m%dT%H%M%SZ")
+    if not entries:
+        console.print("No samples match the filters.")
+        return
+    missing = [entry for entry in entries if not source.is_cached(entry)]
+    if missing:
+        typer.echo(
+            f"{len(missing)} captures missing or corrupt in {source.cache}; run rf datasets pull",
+            err=True,
+        )
+        raise typer.Exit(1)
+    out = out or runs_dir() / datetime.now(tz=UTC).strftime("%Y%m%dT%H%M%SZ")
     out.mkdir(parents=True, exist_ok=True)
 
     alert_file = (out / "alerts.jsonl").open("wb") if alerts else None
@@ -279,9 +305,7 @@ def coverage_run(
         if alert_file:
             alert_file.write(orjson.dumps(alert.model_dump(mode="json")) + b"\n")  # type: ignore[attr-defined]
 
-    with console.status("Fetching samples...") as status:
-        source.fetch_all(entries)
-        status.update(f"Replaying {len(entries)} samples...")
+    with console.status(f"Replaying {len(entries)} samples...") as status:
 
         def progress(result: object) -> None:
             status.update(
@@ -316,6 +340,18 @@ lab_app = typer.Typer(help="Live lab hosts: status, telemetry collection.", no_a
 app.add_typer(lab_app, name="lab")
 
 
+def _require_inventory(path: Path) -> None:
+    if path.is_file() or Path("lab.local.yaml").is_file():
+        return
+    example = Path("lab.example.yaml")
+    if not example.is_file():
+        example = resources_dir() / "lab.example.yaml"
+    typer.echo(
+        f'Inventory missing: {path}; run cp "{example}" "{path}" and set your hosts', err=True
+    )
+    raise typer.Exit(1)
+
+
 @lab_app.command("status")
 def lab_status(
     inventory_path: Annotated[Path, typer.Option("--inventory", "-i")] = Path("lab.yaml"),
@@ -324,7 +360,11 @@ def lab_status(
     from rangeforge.lab import load_inventory
     from rangeforge.lab.collect import AuditdCollector, Bookmarks, WindowsCollector
 
+    _require_inventory(inventory_path)
     inventory = load_inventory(inventory_path)
+    if not inventory.hosts:
+        console.print("No hosts in the inventory.")
+        return
     marks = Bookmarks.load()
     table = Table(title="lab")
     table.add_column("host")
@@ -359,7 +399,7 @@ def lab_collect(
         list[str] | None, typer.Argument(help="Host names (default: all sensors).")
     ] = None,
     inventory_path: Annotated[Path, typer.Option("--inventory", "-i")] = Path("lab.yaml"),
-    out: Annotated[Path, typer.Option(help="JSONL output directory.")] = Path("data") / "live",
+    out: Annotated[Path, typer.Option(help="JSONL output directory.")] = DEFAULT_LIVE_DIR,
     detect: Annotated[bool, typer.Option(help="Run the Sigma engine on collected events.")] = False,
     rule_dirs: Annotated[list[Path] | None, typer.Option("--rules", "-r")] = None,
 ) -> None:
@@ -367,6 +407,7 @@ def lab_collect(
     from rangeforge.lab import load_inventory
     from rangeforge.lab.collect import AuditdCollector, Bookmarks, WindowsCollector, write_jsonl
 
+    _require_inventory(inventory_path)
     inventory = load_inventory(inventory_path)
     marks = Bookmarks.load()
     selected = (
@@ -374,6 +415,9 @@ def lab_collect(
         if hosts
         else [h for h in inventory.hosts.values() if h.role.startswith("sensor")]
     )
+    if not selected:
+        console.print("No sensor hosts to collect.")
+        return
     engine = _load_engine(rule_dirs or list(DEFAULT_RULE_DIRS)) if detect else None
 
     for host in selected:
@@ -411,7 +455,7 @@ def lab_collect(
 bench_app = typer.Typer(help="LLM SOC-analyst benchmark.", no_args_is_help=True)
 app.add_typer(bench_app, name="bench")
 
-DEFAULT_TASKS = Path("bench") / "tasks.jsonl"
+DEFAULT_TASKS = tasks_path()
 
 
 @bench_app.command("build")
@@ -441,13 +485,25 @@ def bench_build(
     entries = [e for e in entries if e.techniques]
     if limit:
         entries = entries[:limit]
+    if not entries and not benign:
+        console.print("No labelled samples match the filters.")
+        return
+    missing = [entry for entry in entries if not source.is_cached(entry)]
+    if missing:
+        typer.echo(
+            f"{len(missing)} captures missing or corrupt in {source.cache}; run rf datasets pull",
+            err=True,
+        )
+        raise typer.Exit(1)
     benign_events = chain.from_iterable(read_jsonl(p) for p in benign) if benign else None
     with console.status(f"Building tasks from {len(entries)} samples..."):
-        source.fetch_all(entries)
         tasks = build_tasks(
             source, engine, entries=entries, benign_events=benign_events, max_per_sample=per_sample
         )
     n = save_tasks(tasks, out)
+    if not n:
+        console.print("No tasks matched the selected samples and rules.")
+        return
     malicious = sum(1 for t in tasks if t.truth.verdict == "malicious")
     console.print(
         f"[green]{n} tasks[/green] ({malicious} malicious, {n - malicious} benign) -> {out}"
@@ -468,8 +524,9 @@ def bench_run(
     tasks_path: Annotated[Path, typer.Option("--tasks")] = DEFAULT_TASKS,
     limit: Annotated[int, typer.Option(help="Max tasks (0 = all).")] = 0,
     concurrency: Annotated[int, typer.Option("-j")] = 2,
-    out_dir: Annotated[Path, typer.Option(help="Where responses land (runs/bench).")] = Path("runs")
-    / "bench",
+    out_dir: Annotated[
+        Path, typer.Option(help="Where responses land (runs/bench).")
+    ] = DEFAULT_BENCH_RUNS,
     no_schema: Annotated[
         bool, typer.Option(help="Do not pass a JSON schema to the backend.")
     ] = False,
@@ -479,10 +536,16 @@ def bench_run(
     from rangeforge.bench.backends import create
     from rangeforge.bench.runner import run_tasks, summarize_errors
 
-    be = create(backend, model)
+    if not tasks_path.is_file():
+        typer.echo(f"Tasks missing: {tasks_path}; run rf bench build", err=True)
+        raise typer.Exit(1)
     tasks = load_tasks(tasks_path)
     if limit:
         tasks = tasks[:limit]
+    if not tasks:
+        console.print("No benchmark tasks to run.")
+        return
+    be = create(backend, model)
     out = out_dir / f"{be.name}__{be.model.replace('/', '_').replace(':', '_')}.jsonl"
     console.print(f"{be.describe()} on {len(tasks)} tasks -> {out}")
 
@@ -504,19 +567,29 @@ def bench_run(
 @bench_app.command("report")
 def bench_report(
     tasks_path: Annotated[Path, typer.Option("--tasks")] = DEFAULT_TASKS,
-    runs_dir: Annotated[Path, typer.Option()] = Path("runs") / "bench",
+    runs_dir: Annotated[Path, typer.Option()] = DEFAULT_BENCH_RUNS,
     out: Annotated[Path | None, typer.Option(help="Write leaderboard markdown here.")] = None,
 ) -> None:
     """Score every response file in runs/bench and print the leaderboard."""
     from rangeforge.bench import load_tasks, score_run
     from rangeforge.bench.score import Leaderboard
 
+    if not tasks_path.is_file():
+        typer.echo(f"Tasks missing: {tasks_path}; run rf bench build", err=True)
+        raise typer.Exit(1)
+    paths = sorted(runs_dir.glob("*.jsonl"))
+    if not paths:
+        console.print(f"No benchmark responses in {runs_dir}.")
+        return
     tasks = load_tasks(tasks_path)
     board = Leaderboard()
-    for path in sorted(runs_dir.glob("*.jsonl")):
+    for path in paths:
         score = score_run(tasks, path)
         if score:
             board.rows.append(score)
+    if not board.rows:
+        console.print("No benchmark responses match the task set.")
+        return
     md = board.to_markdown()
     console.print(md)
     if out:
@@ -544,12 +617,16 @@ def harden_check(
     from rangeforge.harden import collect_posture, evaluate, save_snapshot
     from rangeforge.lab import load_inventory
 
+    _require_inventory(inventory_path)
     inventory = load_inventory(inventory_path)
     selected = (
         [inventory.get(h) for h in hosts]
         if hosts
         else [h for h in inventory.hosts.values() if h.role.startswith("sensor")]
     )
+    if not selected:
+        console.print("No sensor hosts to check.")
+        return
     report: list[str] = []
     for host in selected:
         with console.status(f"collecting posture from {host.name}..."):
@@ -600,7 +677,7 @@ def harden_drift(host: Annotated[str, typer.Argument(help="Host name.")]) -> Non
 
     snapshots = load_snapshots(host)
     if len(snapshots) < 2:
-        console.print(f"need at least two snapshots for {host}, have {len(snapshots)}")
+        console.print(f"Need two snapshots for {host}, have {len(snapshots)}; run rf harden check")
         raise typer.Exit(1)
     before, after = snapshots[-2], snapshots[-1]
     changes = diff_snapshots(before, after)

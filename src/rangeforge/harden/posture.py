@@ -11,9 +11,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from rangeforge.lab.inventory import Host, Inventory
 from rangeforge.lab.transport import SshTransport, WinRmTransport
+from rangeforge.paths import data_dir, posture_dir
 
-INFRA = Path(__file__).resolve().parents[3] / "infra" / "posture"
-STATE_DIR = Path("data") / "state" / "posture"
+INFRA = posture_dir()
 
 
 class Snapshot(BaseModel):
@@ -52,7 +52,8 @@ def collect_posture(host: Host, inventory: Inventory | None = None) -> Snapshot:
     return Snapshot(host=host.name, os=host.os, posture=json.loads(payload[start : end + 1]))
 
 
-def save_snapshot(snapshot: Snapshot, state_dir: Path = STATE_DIR) -> Path:
+def save_snapshot(snapshot: Snapshot, state_dir: Path | None = None) -> Path:
+    state_dir = state_dir or data_dir() / "state" / "posture"
     folder = state_dir / snapshot.host
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / (snapshot.taken_at.strftime("%Y%m%dT%H%M%SZ") + ".json")
@@ -60,7 +61,8 @@ def save_snapshot(snapshot: Snapshot, state_dir: Path = STATE_DIR) -> Path:
     return path
 
 
-def load_snapshots(host: str, state_dir: Path = STATE_DIR) -> list[Snapshot]:
+def load_snapshots(host: str, state_dir: Path | None = None) -> list[Snapshot]:
+    state_dir = state_dir or data_dir() / "state" / "posture"
     folder = state_dir / host
     if not folder.exists():
         return []

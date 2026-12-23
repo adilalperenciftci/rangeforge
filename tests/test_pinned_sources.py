@@ -116,7 +116,12 @@ def test_posture_report_prints_source_pins(tmp_path: Path, monkeypatch: pytest.M
     monkeypatch.setattr("rangeforge.harden.collect_posture", lambda host, inventory: snapshot)
 
     report = tmp_path / "posture.md"
-    result = CliRunner().invoke(cli.app, ["harden", "check", "--no-save", "--out", str(report)])
+    inventory_path = tmp_path / "lab.yaml"
+    inventory_path.write_text("hosts: {}\n", encoding="utf-8")
+    result = CliRunner().invoke(
+        cli.app,
+        ["harden", "check", "--inventory", str(inventory_path), "--no-save", "--out", str(report)],
+    )
     assert result.exit_code == 0, result.output
     text = report.read_text(encoding="utf-8")
     assert f"RangeForge {cli.__version__}" in text

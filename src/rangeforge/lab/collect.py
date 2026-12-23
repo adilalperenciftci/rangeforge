@@ -24,6 +24,7 @@ from rangeforge.ingest.auditd import iter_audit_lines
 from rangeforge.ingest.windows import normalize_windows_record
 from rangeforge.lab.inventory import Host, Inventory
 from rangeforge.lab.transport import SshTransport, WinRmTransport
+from rangeforge.paths import data_dir
 from rangeforge.schema.events import NormalizedEvent
 
 DEFAULT_CHANNELS = (
@@ -31,7 +32,6 @@ DEFAULT_CHANNELS = (
     "Security",
     "Microsoft-Windows-PowerShell/Operational",
 )
-STATE_FILE = Path("data") / "state" / "bookmarks.json"
 
 
 class Bookmarks(BaseModel):
@@ -43,12 +43,14 @@ class Bookmarks(BaseModel):
     """host -> last audit event id ``<epoch>.<ms>:<serial>``."""
 
     @classmethod
-    def load(cls, path: Path = STATE_FILE) -> Bookmarks:
+    def load(cls, path: Path | None = None) -> Bookmarks:
+        path = path or data_dir() / "state" / "bookmarks.json"
         if path.exists():
             return cls.model_validate_json(path.read_text(encoding="utf-8"))
         return cls()
 
-    def save(self, path: Path = STATE_FILE) -> None:
+    def save(self, path: Path | None = None) -> None:
+        path = path or data_dir() / "state" / "bookmarks.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(self.model_dump_json(indent=1), encoding="utf-8")
 
