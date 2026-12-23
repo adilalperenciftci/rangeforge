@@ -5,13 +5,12 @@ from __future__ import annotations
 from typing import Any
 
 from rangeforge import __version__
+from rangeforge.attack import tactic_slugs
 from rangeforge.coverage.report import CoverageSummary
-from rangeforge.source_pins import ATTACK_VERSION as PINNED_ATTACK_VERSION
-from rangeforge.source_pins import DATASET_COMMIT, SIGMA_COMMIT
+from rangeforge.source_pins import ATTACK_VERSION, DATASET_COMMIT, SIGMA_COMMIT
 
 LAYER_VERSION = "4.5"
 NAVIGATOR_VERSION = "5.1.0"
-ATTACK_VERSION = "16"
 
 
 def build_layer(
@@ -23,10 +22,10 @@ def build_layer(
     ),
 ) -> dict[str, Any]:
     techniques: list[dict[str, Any]] = []
-    for cov in summary.techniques.values():
+    for cov in summary.current_techniques.values():
         score = round(cov.rate * 100)
-        techniques.append(
-            {
+        for tactic in tactic_slugs(cov.technique) or (None,):
+            entry = {
                 "techniqueID": cov.technique,
                 "score": score,
                 "comment": f"{cov.detected}/{cov.samples} samples detected; "
@@ -40,7 +39,9 @@ def build_layer(
                 "enabled": True,
                 "showSubtechniques": "." in cov.technique,
             }
-        )
+            if tactic is not None:
+                entry["tactic"] = tactic
+            techniques.append(entry)
     return {
         "name": name,
         "versions": {
@@ -74,7 +75,7 @@ def build_layer(
             {"name": "rangeforge", "value": __version__},
             {"name": "sigma_commit", "value": SIGMA_COMMIT},
             {"name": "dataset_commit", "value": DATASET_COMMIT},
-            {"name": "attack_version", "value": PINNED_ATTACK_VERSION},
+            {"name": "attack_version", "value": ATTACK_VERSION},
         ],
         "showTacticRowBackground": True,
         "tacticRowBackground": "#dddddd",

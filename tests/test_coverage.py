@@ -1,6 +1,7 @@
 from collections.abc import Iterator
 from datetime import UTC, datetime
 
+import pytest
 from sigma.rule import SigmaRule
 
 from rangeforge import __version__
@@ -121,3 +122,52 @@ def test_technique_hit_semantics() -> None:
     assert technique_hit("T1003", {"T1003.004"})
     assert not technique_hit("T1003.002", {"T1003.001"})
     assert not technique_hit("T1059", {"T1003"})
+
+
+@pytest.mark.parametrize(
+    ("old", "current"),
+    [
+        ("T1070.001", "T1685.005"),
+        ("T1562.001", "T1685"),
+        ("T1562.002", "T1685.001"),
+        ("T1562.004", "T1686"),
+        ("T1562.006", "T1685"),
+        ("T1574.002", "T1574.001"),
+        ("T1178", "T1134.005"),
+        ("T1186", "T1055.013"),
+    ],
+)
+def test_revoked_attack_ids_match_both_ways(old: str, current: str) -> None:
+    from rangeforge.coverage.replay import technique_hit
+
+    assert technique_hit(old, {current})
+    assert technique_hit(current, {old})
+    assert not technique_hit("T1562.002", {"T1685.005"})
+
+
+def test_revoked_coverage_keeps_original_and_navigator_uses_current() -> None:
+    from rangeforge.coverage.replay import ReplayResult, SampleResult
+
+    sample = SampleResult(
+        dataset="fake",
+        path="old.evtx",
+        tactic="defense-evasion",
+        labels=("T1070.001",),
+        events=1,
+        alerts=1,
+        rules_fired={"Current rule": 1},
+        techniques_fired={"T1685.005": 1},
+        seconds=0.1,
+    )
+    summary = summarize(ReplayResult(rules_loaded=1, rules_failed=0, samples=[sample], seconds=0.1))
+    assert sample.labels == ("T1070.001",)
+    assert summary.detected_labelled == 1
+    assert summary.detected_labelled_unmapped == 0
+    md = to_markdown(summary)
+    assert "T1070.001" in md
+    assert "without ATT&CK mapping" in md
+    layer = build_layer(summary)
+    assert layer["versions"]["attack"] == ATTACK_VERSION
+    assert [(item["techniqueID"], item["tactic"]) for item in layer["techniques"]] == [
+        ("T1685.005", "defense-impairment")
+    ]

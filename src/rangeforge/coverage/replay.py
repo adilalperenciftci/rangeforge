@@ -11,15 +11,17 @@ from pathlib import Path
 import orjson
 from pydantic import BaseModel, ConfigDict, Field
 
+from rangeforge.attack import current_technique
 from rangeforge.datasets.catalog import DatasetEntry, DatasetSource
 from rangeforge.detect.alerts import Alert
 from rangeforge.detect.engine import DetectionEngine
 
 
-def technique_hit(label: str, fired: set[str]) -> bool:
-    """A label counts as detected when a fired rule is tagged with the same
-    technique, with its parent technique, or with one of its sub-techniques.
-    Sibling sub-techniques (T1003.001 vs T1003.002) do not count."""
+def technique_hit(label: str, fired: set[str], *, map_revoked: bool = True) -> bool:
+    """Match a technique, its parent, or its sub-techniques without matching siblings."""
+    if map_revoked:
+        label = current_technique(label)
+        fired = {current_technique(technique) for technique in fired}
     if label in fired:
         return True
     parent = label.split(".")[0]
@@ -54,6 +56,11 @@ class SampleResult(BaseModel):
         (or its parent technique) of this sample."""
         fired = set(self.techniques_fired)
         return any(technique_hit(label, fired) for label in self.labels)
+
+    @property
+    def detected_labelled_unmapped(self) -> bool:
+        fired = set(self.techniques_fired)
+        return any(technique_hit(label, fired, map_revoked=False) for label in self.labels)
 
 
 class ReplayResult(BaseModel):

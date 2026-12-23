@@ -7,6 +7,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from rangeforge.attack import current_technique
 from rangeforge.bench.runner import TaskResponse, load_responses
 from rangeforge.bench.tasks import TriageTask
 from rangeforge.coverage.replay import technique_hit
@@ -148,7 +149,9 @@ def score_responses(
         if actually_malicious and truth.techniques:
             score.technique_total += 1
             predicted = set(answer.techniques)
-            if predicted & set(truth.techniques):
+            if {current_technique(technique) for technique in predicted} & {
+                current_technique(technique) for technique in truth.techniques
+            }:
                 score.technique_exact += 1
                 score.technique_family += 1
             elif any(technique_hit(label, predicted) for label in truth.techniques):

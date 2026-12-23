@@ -1,7 +1,7 @@
 {
   "name": "RangeForge detection coverage",
   "versions": {
-    "attack": "16",
+    "attack": "20.1",
     "navigator": "5.1.0",
     "layer": "4.5"
   },
@@ -21,679 +21,1000 @@
       "score": 67,
       "comment": "12/18 samples detected; Potential Credential Dumping Activity Via LSASS (16), LSASS Process Access (11), LSASS Memory Access by Tool With Dump Keyword In Name (7), LSASS Process Memory Dump Files (4), Suspicious Process Access to LSASS with Dbgcore/Dbghelp DLLs (3)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1003.002",
       "score": 0,
       "comment": "0/2 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1003.003",
       "score": 50,
       "comment": "1/2 samples detected; Ntdsutil Abuse (4), Dump Ntds.dit To Suspicious Location (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1003.006",
       "score": 50,
       "comment": "1/2 samples detected; Active Directory Replication from Non Machine Account - DcSync Indicator (3)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1014",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1021.001",
       "score": 29,
       "comment": "4/14 samples detected; Successful Logon (9), RDP over Reverse SSH Tunnel WFP (4), Outbound RDP Connections Over Non-Standard Tools (4), RDP Login from Localhost (2), Security Eventlog Cleared (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "lateral-movement"
     },
     {
       "techniqueID": "T1021.002",
-      "score": 17,
-      "comment": "2/12 samples detected; Gzip Archive Decode Via PowerShell (3), Base64 Encoded PowerShell Command Detected (3), Suspicious FromBase64String Usage On Gzip Archive - Process Creation (3), Suspicious PowerShell Invocations - Specific - ProcessCreation (3), Suspicious SYSTEM User Process Creation (3)",
+      "score": 25,
+      "comment": "3/12 samples detected; Gzip Archive Decode Via PowerShell (3), Suspicious PowerShell Invocations - Specific - ProcessCreation (3), Suspicious FromBase64String Usage On Gzip Archive - Process Creation (3), Base64 Encoded PowerShell Command Detected (3), Suspicious SYSTEM User Process Creation (3)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "lateral-movement"
     },
     {
       "techniqueID": "T1021.003",
       "score": 25,
       "comment": "1/4 samples detected; HackTool - Potential Impacket Lateral Movement Activity (3), MMC Spawning Windows Shell (3), Suspicious Redirection to Local Admin Share (3), MMC20 Lateral Movement (1), Whoami.EXE Execution With Output Option (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "lateral-movement"
     },
     {
       "techniqueID": "T1021.006",
       "score": 33,
       "comment": "1/3 samples detected; Potential Lateral Movement via Windows Remote Shell (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "lateral-movement"
     },
     {
       "techniqueID": "T1033",
       "score": 25,
-      "comment": "1/4 samples detected; HackTool - CrackMapExec Execution Patterns (3), HackTool - Potential Impacket Lateral Movement Activity (3), Suspicious Redirection to Local Admin Share (3), WmiPrvSE Spawned A Process (3), Whoami.EXE Execution With Output Option (1)",
+      "comment": "1/4 samples detected; HackTool - Potential Impacket Lateral Movement Activity (3), WmiPrvSE Spawned A Process (3), Suspicious Redirection to Local Admin Share (3), HackTool - CrackMapExec Execution Patterns (3), Whoami.EXE Execution With Output Option (1)",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "discovery"
     },
     {
       "techniqueID": "T1036",
       "score": 50,
       "comment": "1/2 samples detected; Hidden Local User Creation (2), New or Renamed User Account with '$' Character (2), Local User Creation (2)",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1047",
       "score": 43,
-      "comment": "3/7 samples detected; WmiPrvSE Spawned A Process (7), HackTool - CrackMapExec Execution Patterns (3), HackTool - Potential Impacket Lateral Movement Activity (3), Suspicious Redirection to Local Admin Share (3), Potentially Suspicious Rundll32 Activity (2)",
+      "comment": "3/7 samples detected; WmiPrvSE Spawned A Process (7), HackTool - Potential Impacket Lateral Movement Activity (3), Suspicious Redirection to Local Admin Share (3), HackTool - CrackMapExec Execution Patterns (3), Suspicious WmiPrvSE Child Process (2)",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "execution"
     },
     {
       "techniqueID": "T1049",
       "score": 0,
       "comment": "0/2 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "discovery"
     },
     {
       "techniqueID": "T1053.005",
       "score": 38,
       "comment": "3/8 samples detected; Successful Logon (3), Wscript Shell Run In CommandLine (2), Mshtml.DLL RunHTMLApplication Suspicious Usage (2), Windows Shell/Scripting Processes Spawning Suspicious Programs (2), Scheduled Task Creation Via Schtasks.EXE (2)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "execution"
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 38,
+      "comment": "3/8 samples detected; Successful Logon (3), Wscript Shell Run In CommandLine (2), Mshtml.DLL RunHTMLApplication Suspicious Usage (2), Windows Shell/Scripting Processes Spawning Suspicious Programs (2), Scheduled Task Creation Via Schtasks.EXE (2)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 38,
+      "comment": "3/8 samples detected; Successful Logon (3), Wscript Shell Run In CommandLine (2), Mshtml.DLL RunHTMLApplication Suspicious Usage (2), Windows Shell/Scripting Processes Spawning Suspicious Programs (2), Scheduled Task Creation Via Schtasks.EXE (2)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1055",
       "score": 80,
-      "comment": "4/5 samples detected; Remote Thread Creation In Uncommon Target Image (9), Uncommon Process Access Rights For Target Image (3), Potential Direct Syscall of NtOpenProcess (1), Uncommon Child Process Of Conhost.EXE (1), Rundll32 Execution With Uncommon DLL Extension (1)",
+      "comment": "4/5 samples detected; Remote Thread Creation In Uncommon Target Image (9), Uncommon Process Access Rights For Target Image (3), Potential Direct Syscall of NtOpenProcess (1), Uncommon Child Process Of Conhost.EXE (1), Suspicious Process Parents (1)",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1055",
+      "score": 80,
+      "comment": "4/5 samples detected; Remote Thread Creation In Uncommon Target Image (9), Uncommon Process Access Rights For Target Image (3), Potential Direct Syscall of NtOpenProcess (1), Uncommon Child Process Of Conhost.EXE (1), Suspicious Process Parents (1)",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1055.012",
       "score": 50,
-      "comment": "1/2 samples detected; Potential JLI.dll Side-Loading (2), Windows Processes Suspicious Parent Directory (1), Suspect Svchost Activity (1), Uncommon Svchost Command Line Parameter (1), Uncommon Svchost Parent Process (1)",
+      "comment": "1/2 samples detected; Potential JLI.dll Side-Loading (2), Uncommon Svchost Command Line Parameter (1), Uncommon Svchost Parent Process (1), Windows Processes Suspicious Parent Directory (1), Svchost Execution Without CLI Flags (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1055.012",
+      "score": 50,
+      "comment": "1/2 samples detected; Potential JLI.dll Side-Loading (2), Uncommon Svchost Command Line Parameter (1), Uncommon Svchost Parent Process (1), Windows Processes Suspicious Parent Directory (1), Svchost Execution Without CLI Flags (1)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "stealth"
+    },
+    {
+      "techniqueID": "T1055.013",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1055.013",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1056.001",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "collection"
+    },
+    {
+      "techniqueID": "T1056.001",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1057",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "discovery"
     },
     {
       "techniqueID": "T1059.001",
       "score": 29,
-      "comment": "5/17 samples detected; Remote Thread Creation In Uncommon Target Image (82), Sysmon Configuration Change (2), Local Accounts Discovery (2), Malicious PowerShell Keywords (1), Suspicious Process Discovery With Get-Process (1)",
+      "comment": "5/17 samples detected; Remote Thread Creation In Uncommon Target Image (82), Sysmon Configuration Change (2), Local Accounts Discovery (2), PowerShell Get-Process LSASS in ScriptBlock (1), Suspicious Process Discovery With Get-Process (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "execution"
     },
     {
       "techniqueID": "T1059.003",
       "score": 40,
-      "comment": "2/5 samples detected; Potential Arbitrary Command Execution Via FTP.EXE (1), Explorer Process Tree Break (1), PowerShell Base64 Encoded IEX Cmdlet (1), Base64 Encoded PowerShell Command Detected (1), Script Interpreter Execution From Suspicious Folder (1)",
+      "comment": "2/5 samples detected; Potential Arbitrary Command Execution Via FTP.EXE (1), Explorer Process Tree Break (1), Script Interpreter Execution From Suspicious Folder (1), PowerShell Base64 Encoded IEX Cmdlet (1), Base64 Encoded PowerShell Command Detected (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "execution"
     },
     {
       "techniqueID": "T1059.005",
       "score": 100,
-      "comment": "2/2 samples detected; Cab File Extraction Via Wusa.EXE From Potentially Suspicious Paths (8), Script Interpreter Execution From Suspicious Folder (1), Potential Dropper Script Execution Via WScript/CScript/MSHTA (1), Local Network Connection Initiated By Script Interpreter (1), Cmd Launched with Hidden Start Flags to Suspicious Targets (1)",
+      "comment": "2/2 samples detected; Cab File Extraction Via Wusa.EXE From Potentially Suspicious Paths (8), Script Interpreter Execution From Suspicious Folder (1), Potential Dropper Script Execution Via WScript/CScript/MSHTA (1), Local Network Connection Initiated By Script Interpreter (1), Wscript Shell Run In CommandLine (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "execution"
     },
     {
       "techniqueID": "T1059.007",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "execution"
     },
     {
       "techniqueID": "T1068",
       "score": 0,
       "comment": "0/13 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1069.001",
       "score": 0,
       "comment": "0/2 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "discovery"
     },
     {
       "techniqueID": "T1069.002",
       "score": 100,
       "comment": "1/1 samples detected; Password Policy Enumerated (8), AD Privileged Users or Groups Reconnaissance (6), Reconnaissance Activity (6), Security Eventlog Cleared (1), Successful Logon (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "discovery"
     },
     {
       "techniqueID": "T1070",
       "score": 100,
       "comment": "1/1 samples detected; RunMRU Registry Key Deletion - Registry (3)",
       "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1070.001",
-      "score": 0,
-      "comment": "0/2 samples detected; no matching rule",
-      "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": false,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1070.006",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1082",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "discovery"
     },
     {
       "techniqueID": "T1087.001",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "discovery"
     },
     {
       "techniqueID": "T1087.002",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "discovery"
     },
     {
       "techniqueID": "T1098",
       "score": 20,
       "comment": "1/5 samples detected; Password Change on Directory Service Restore Mode (DSRM) Account (1)",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 20,
+      "comment": "1/5 samples detected; Password Change on Directory Service Restore Mode (DSRM) Account (1)",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1105",
       "score": 50,
       "comment": "1/2 samples detected; Suspicious Desktopimgdownldr Command (2), Suspicious Desktopimgdownldr Target File (1)",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "command-and-control"
     },
     {
       "techniqueID": "T1110.001",
       "score": 100,
       "comment": "1/1 samples detected; MSSQL Server Failed Logon (10)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1110.003",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1112",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "defense-impairment"
+    },
+    {
+      "techniqueID": "T1112",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "persistence"
     },
     {
       "techniqueID": "T1127",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "execution"
+    },
+    {
+      "techniqueID": "T1127",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1134",
       "score": 0,
       "comment": "0/6 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1134",
+      "score": 0,
+      "comment": "0/6 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1134.001",
       "score": 17,
-      "comment": "2/12 samples detected; Meterpreter or Cobalt Strike Getsystem Service Installation - System (1), Suspicious Service Installation (1), Uncommon Service Installation Image Path (1), Potential Meterpreter/CobaltStrike Activity (1), Abused Debug Privilege by Arbitrary Parent Processes (1)",
+      "comment": "2/12 samples detected; Suspicious Service Installation (1), Uncommon Service Installation Image Path (1), Meterpreter or Cobalt Strike Getsystem Service Installation - System (1), Privilege Escalation via Named Pipe Impersonation (1), Abused Debug Privilege by Arbitrary Parent Processes (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1134.001",
+      "score": 17,
+      "comment": "2/12 samples detected; Suspicious Service Installation (1), Uncommon Service Installation Image Path (1), Meterpreter or Cobalt Strike Getsystem Service Installation - System (1), Privilege Escalation via Named Pipe Impersonation (1), Abused Debug Privilege by Arbitrary Parent Processes (1)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1134.002",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1134.002",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1134.004",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1134.004",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "stealth"
+    },
+    {
+      "techniqueID": "T1134.005",
+      "score": 100,
+      "comment": "1/1 samples detected; Password Policy Enumerated (1), Addition of SID History to Active Directory Object (1)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
+    },
+    {
+      "techniqueID": "T1134.005",
+      "score": 100,
+      "comment": "1/1 samples detected; Password Policy Enumerated (1), Addition of SID History to Active Directory Object (1)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1135",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "discovery"
     },
     {
       "techniqueID": "T1136.001",
       "score": 50,
       "comment": "1/2 samples detected; Creation of a Local Hidden User Account by Registry (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
     },
     {
       "techniqueID": "T1136.002",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
     },
     {
       "techniqueID": "T1137",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1178",
-      "score": 0,
-      "comment": "0/1 samples detected; no matching rule",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1186",
-      "score": 0,
-      "comment": "0/1 samples detected; no matching rule",
-      "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "persistence"
     },
     {
       "techniqueID": "T1187",
       "score": 0,
       "comment": "0/2 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1189",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "initial-access"
     },
     {
       "techniqueID": "T1197",
       "score": 0,
       "comment": "0/4 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "execution"
+    },
+    {
+      "techniqueID": "T1197",
+      "score": 0,
+      "comment": "0/4 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1197",
+      "score": 0,
+      "comment": "0/4 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1203",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "execution"
     },
     {
       "techniqueID": "T1204.002",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "execution"
     },
     {
       "techniqueID": "T1207",
       "score": 100,
       "comment": "1/1 samples detected; Possible DC Shadow Attack (2), Security Eventlog Cleared (1), Active Directory Replication from Non Machine Account - DcSync Indicator (1)",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "defense-impairment"
     },
     {
       "techniqueID": "T1218",
       "score": 50,
-      "comment": "4/8 samples detected; Potentially Suspicious Rundll32 Activity (8), Suspicious Mshta.EXE Execution Patterns (1), Windows Shell/Scripting Processes Spawning Suspicious Programs (1)",
+      "comment": "4/8 samples detected; Potentially Suspicious Rundll32 Activity (8), Windows Shell/Scripting Processes Spawning Suspicious Programs (1), Suspicious Mshta.EXE Execution Patterns (1)",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1218.001",
       "score": 100,
       "comment": "1/1 samples detected; HH.EXE Execution (1), HTML Help HH.EXE Suspicious Child Process (1), Wscript Shell Run In CommandLine (1), Mshtml.DLL RunHTMLApplication Suspicious Usage (1), Suspicious Copy From or To System Directory (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1218.002",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1218.005",
       "score": 50,
-      "comment": "2/4 samples detected; Wscript Shell Run In CommandLine (2), Mshtml.DLL RunHTMLApplication Suspicious Usage (2), Windows Shell/Scripting Processes Spawning Suspicious Programs (2), Rundll32 Execution With Uncommon DLL Extension (1), Remotely Hosted HTA File Executed Via Mshta.EXE (1)",
+      "comment": "2/4 samples detected; Wscript Shell Run In CommandLine (2), Mshtml.DLL RunHTMLApplication Suspicious Usage (2), Windows Shell/Scripting Processes Spawning Suspicious Programs (2), Rundll32 Execution With Uncommon DLL Extension (1), MSHTA Execution with Suspicious File Extensions (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1218.007",
       "score": 50,
       "comment": "1/2 samples detected; MSI Installation From Web (2)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1218.010",
       "score": 50,
-      "comment": "1/2 samples detected; Potential Regsvr32 Commandline Flag Anomaly (1), Potentially Suspicious Regsvr32 HTTP/FTP Pattern (1), Scripting/CommandLine Process Spawned Regsvr32 (1), Unusual Parent Process For Cmd.EXE (1), Network Connection Initiated By Regsvr32.EXE (1)",
+      "comment": "1/2 samples detected; Potentially Suspicious Regsvr32 HTTP/FTP Pattern (1), Potential Regsvr32 Commandline Flag Anomaly (1), Scripting/CommandLine Process Spawned Regsvr32 (1), Unusual Parent Process For Cmd.EXE (1), Network Connection Initiated By Regsvr32.EXE (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1218.011",
       "score": 89,
       "comment": "8/9 samples detected; Potentially Suspicious Rundll32 Activity (10), Windows Shell/Scripting Processes Spawning Suspicious Programs (3), Wscript Shell Run In CommandLine (2), Mshtml.DLL RunHTMLApplication Suspicious Usage (2), Rundll32 Execution With Uncommon DLL Extension (2)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1220",
       "score": 100,
       "comment": "1/1 samples detected; Msxsl.EXE Execution (1)",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1484.001",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "defense-impairment"
+    },
+    {
+      "techniqueID": "T1484.001",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1505.001",
       "score": 0,
       "comment": "0/4 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
     },
     {
       "techniqueID": "T1505.003",
       "score": 33,
       "comment": "1/3 samples detected; Local Accounts Discovery (2), Suspicious Process By Web Server Process (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
     },
     {
       "techniqueID": "T1543.003",
       "score": 0,
       "comment": "0/8 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 0,
+      "comment": "0/8 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1546",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1546",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1546.003",
       "score": 100,
       "comment": "1/1 samples detected; WMI Event Subscription (6), LSASS Process Access (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1546.003",
+      "score": 100,
+      "comment": "1/1 samples detected; WMI Event Subscription (6), LSASS Process Access (1)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1546.008",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1546.008",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1546.011",
       "score": 50,
       "comment": "1/2 samples detected; Potential Persistence Via Shim Database Modification (30), Suspicious SYSTEM User Process Creation (22), Potential Shim Database Persistence via Sdbinst.EXE (11), New Custom Shim Database Created (6), Gpscript Execution (4)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1546.011",
+      "score": 50,
+      "comment": "1/2 samples detected; Potential Persistence Via Shim Database Modification (30), Suspicious SYSTEM User Process Creation (22), Potential Shim Database Persistence via Sdbinst.EXE (11), New Custom Shim Database Created (6), Gpscript Execution (4)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1546.012",
       "score": 100,
       "comment": "1/1 samples detected; Potential Persistence Via GlobalFlags (3), CurrentVersion NT Autorun Keys Modification (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1546.012",
+      "score": 100,
+      "comment": "1/1 samples detected; Potential Persistence Via GlobalFlags (3), CurrentVersion NT Autorun Keys Modification (1)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1546.015",
       "score": 50,
       "comment": "1/2 samples detected; Potential COM Object Hijacking Via TreatAs Subkey - Registry (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1546.015",
+      "score": 50,
+      "comment": "1/2 samples detected; Potential COM Object Hijacking Via TreatAs Subkey - Registry (1)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1547",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1547",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1547.001",
       "score": 100,
       "comment": "4/4 samples detected; Startup Folder File Write (2), Hijack Legit RDP Session to Move Laterally (1), CurrentVersion Autorun Keys Modification (1), Modify User Shell Folders Startup Value (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 100,
+      "comment": "4/4 samples detected; Startup Folder File Write (2), Hijack Legit RDP Session to Move Laterally (1), CurrentVersion Autorun Keys Modification (1), Modify User Shell Folders Startup Value (1)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1547.004",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "persistence"
+    },
+    {
+      "techniqueID": "T1547.004",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1548.002",
       "score": 66,
       "comment": "25/38 samples detected; HackTool - UACMe Akagi Execution (22), Unusual Parent Process For Cmd.EXE (5), CMSTP UAC Bypass via COM Object Access (4), Sdclt Child Processes (3), Bypass UAC Using DelegateExecute (3)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "privilege-escalation"
     },
     {
       "techniqueID": "T1550.002",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "lateral-movement"
     },
     {
       "techniqueID": "T1552.001",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1553.006",
       "score": 0,
       "comment": "0/2 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "defense-impairment"
     },
     {
       "techniqueID": "T1555",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1555.003",
       "score": 0,
       "comment": "0/2 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1555.004",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1555.005",
       "score": 100,
       "comment": "2/2 samples detected; Remote Thread Created In KeePass.EXE (3)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1557.001",
       "score": 0,
       "comment": "0/3 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "collection"
+    },
+    {
+      "techniqueID": "T1557.001",
+      "score": 0,
+      "comment": "0/3 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1558",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1558.003",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1562.001",
-      "score": 0,
-      "comment": "0/3 samples detected; no matching rule",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1562.002",
-      "score": 0,
-      "comment": "0/3 samples detected; no matching rule",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1562.004",
-      "score": 0,
-      "comment": "0/1 samples detected; no matching rule",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1562.006",
-      "score": 0,
-      "comment": "0/3 samples detected; no matching rule",
-      "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "credential-access"
     },
     {
       "techniqueID": "T1564",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1564.001",
       "score": 100,
       "comment": "1/1 samples detected; Hiding Files with Attrib.exe (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1569.002",
       "score": 40,
-      "comment": "2/5 samples detected; Gzip Archive Decode Via PowerShell (3), Base64 Encoded PowerShell Command Detected (3), Suspicious FromBase64String Usage On Gzip Archive - Process Creation (3), Suspicious PowerShell Invocations - Specific - ProcessCreation (3), Suspicious SYSTEM User Process Creation (3)",
+      "comment": "2/5 samples detected; Gzip Archive Decode Via PowerShell (3), Suspicious PowerShell Invocations - Specific - ProcessCreation (3), Suspicious FromBase64String Usage On Gzip Archive - Process Creation (3), Base64 Encoded PowerShell Command Detected (3), Suspicious SYSTEM User Process Creation (3)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "execution"
     },
     {
       "techniqueID": "T1570",
       "score": 0,
       "comment": "0/2 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "lateral-movement"
     },
     {
       "techniqueID": "T1572",
       "score": 0,
       "comment": "0/4 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": false,
+      "tactic": "command-and-control"
     },
     {
       "techniqueID": "T1574.001",
-      "score": 20,
-      "comment": "1/5 samples detected; Fax Service DLL Search Order Hijack (1), Local Accounts Discovery (1), Whoami.EXE Execution From Privileged Process (1)",
+      "score": 43,
+      "comment": "3/7 samples detected; Potential JLI.dll Side-Loading (2), Uncommon Svchost Command Line Parameter (1), Uncommon Svchost Parent Process (1), Windows Processes Suspicious Parent Directory (1), Svchost Execution Without CLI Flags (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "execution"
     },
     {
-      "techniqueID": "T1574.002",
-      "score": 0,
-      "comment": "0/2 samples detected; no matching rule",
+      "techniqueID": "T1574.001",
+      "score": 43,
+      "comment": "3/7 samples detected; Potential JLI.dll Side-Loading (2), Uncommon Svchost Command Line Parameter (1), Uncommon Svchost Parent Process (1), Windows Processes Suspicious Parent Directory (1), Svchost Execution Without CLI Flags (1)",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "stealth"
     },
     {
       "techniqueID": "T1574.009",
       "score": 0,
       "comment": "0/1 samples detected; no matching rule",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": true,
+      "tactic": "execution"
+    },
+    {
+      "techniqueID": "T1574.009",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "stealth"
+    },
+    {
+      "techniqueID": "T1685",
+      "score": 0,
+      "comment": "0/6 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "defense-impairment"
+    },
+    {
+      "techniqueID": "T1685.001",
+      "score": 0,
+      "comment": "0/3 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "defense-impairment"
+    },
+    {
+      "techniqueID": "T1685.005",
+      "score": 100,
+      "comment": "2/2 samples detected; Important Windows Eventlog Cleared (1), Security Eventlog Cleared (1)",
+      "enabled": true,
+      "showSubtechniques": true,
+      "tactic": "defense-impairment"
+    },
+    {
+      "techniqueID": "T1686",
+      "score": 0,
+      "comment": "0/1 samples detected; no matching rule",
+      "enabled": true,
+      "showSubtechniques": false,
+      "tactic": "defense-impairment"
     }
   ],
   "gradient": {
@@ -722,7 +1043,23 @@
     },
     {
       "name": "rules",
-      "value": "2428"
+      "value": "2429"
+    },
+    {
+      "name": "rangeforge",
+      "value": "0.1.0"
+    },
+    {
+      "name": "sigma_commit",
+      "value": "7e5653f48a85fd2e12f79f2ead7451776e49dce0"
+    },
+    {
+      "name": "dataset_commit",
+      "value": "4ceed2f4706daf601c212a8f91c113dd85349a2c"
+    },
+    {
+      "name": "attack_version",
+      "value": "20.1"
     }
   ],
   "showTacticRowBackground": true,

@@ -98,3 +98,48 @@ def test_run_and_score_scripted(tmp_path: Path) -> None:
     assert "scripted:scripted" in md and "50%" in md
     assert f"RangeForge {__version__}" in md
     assert all(pin in md for pin in (SIGMA_COMMIT, DATASET_COMMIT, ATTACK_VERSION))
+
+
+def test_build_and_score_revoked_technique() -> None:
+    from rangeforge.bench.prompt import Answer
+    from rangeforge.bench.runner import TaskResponse
+    from rangeforge.bench.score import score_responses
+    from rangeforge.datasets.catalog import DatasetEntry
+
+    source = FakeSource()
+    source._entries = [
+        DatasetEntry(
+            dataset="fake",
+            path="a.evtx",
+            url="x",
+            tactic="defense-evasion",
+            techniques=("T1070.001",),
+        )
+    ]
+    engine = DetectionEngine()
+    engine.add_sigma(SigmaRule.from_yaml(RULE.replace("t1003.001", "t1685.005")))
+    tasks = build_tasks(source, engine)
+    assert len(tasks) == 1
+    assert tasks[0].truth.techniques == ("T1070.001",)
+    response = TaskResponse(
+        task_id=tasks[0].id,
+        backend="scripted",
+        model="scripted",
+        answer=Answer(verdict="malicious", techniques=["T1685.005"]),
+        raw_text="",
+        latency_s=0.1,
+    )
+    score = score_responses(tasks, {tasks[0].id: response})
+    assert score is not None
+    assert score.technique_exact == 1
+    assert score.technique_family == 1
+
+    current_truth = tasks[0].model_copy(
+        update={"truth": tasks[0].truth.model_copy(update={"techniques": ("T1685.005",)})}
+    )
+    old_answer = response.model_copy(
+        update={"answer": Answer(verdict="malicious", techniques=["T1070.001"])}
+    )
+    reverse = score_responses([current_truth], {current_truth.id: old_answer})
+    assert reverse is not None
+    assert reverse.technique_exact == 1

@@ -40,7 +40,12 @@ rf = "rangeforge.cli:app"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rangeforge"]
-include = ["src/rangeforge/datasets/labels/*.yaml", "src/rangeforge/datasets/manifest.json"]
+include = [
+  "src/rangeforge/datasets/labels/*.yaml",
+  "src/rangeforge/datasets/manifest.json",
+  "src/rangeforge/attack_data.json",
+  "src/rangeforge/ATTACK-LICENSE.txt",
+]
 
 [tool.ruff]
 line-length = 100

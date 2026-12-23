@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass, field
 
+from rangeforge.attack import current_technique
 from rangeforge.coverage.replay import ReplayResult, SampleResult, technique_hit
 from rangeforge.source_pins import report_provenance
 
@@ -44,11 +45,13 @@ class CoverageSummary:
     alerts: int
     detected_any: int
     detected_labelled: int
+    detected_labelled_unmapped: int
     errors: int
     rules_loaded: int
     rules_failed: int
     seconds: float
     techniques: dict[str, TechniqueCoverage]
+    current_techniques: dict[str, TechniqueCoverage]
     tactics: dict[str, TacticCoverage]
     top_rules: list[tuple[str, int]]
     missed: list[SampleResult]
@@ -69,9 +72,10 @@ class CoverageSummary:
 
 def summarize(result: ReplayResult) -> CoverageSummary:
     techniques: dict[str, TechniqueCoverage] = {}
+    current_techniques: dict[str, TechniqueCoverage] = {}
     tactics: dict[str, TacticCoverage] = {}
     rule_hits: dict[str, int] = defaultdict(int)
-    detected_any = detected_labelled = labelled = alerts = errors = 0
+    detected_any = detected_labelled = detected_labelled_unmapped = labelled = alerts = errors = 0
     missed: list[SampleResult] = []
 
     for sample in result.samples:
@@ -84,6 +88,7 @@ def summarize(result: ReplayResult) -> CoverageSummary:
         if sample.labels:
             labelled += 1
             detected_labelled += label_hit
+            detected_labelled_unmapped += sample.detected_labelled_unmapped
             if not any_hit:
                 missed.append(sample)
         for title, count in sample.rules_fired.items():
@@ -108,6 +113,16 @@ def summarize(result: ReplayResult) -> CoverageSummary:
             elif any_hit:
                 cov.noisy += 1
 
+        for label in {current_technique(label) for label in sample.labels}:
+            cov = current_techniques.setdefault(label, TechniqueCoverage(label))
+            cov.samples += 1
+            if technique_hit(label, fired):
+                cov.detected += 1
+                for title, count in sample.rules_fired.items():
+                    cov.rules[title] = cov.rules.get(title, 0) + count
+            elif any_hit:
+                cov.noisy += 1
+
     return CoverageSummary(
         samples=len(result.samples),
         labelled=labelled,
@@ -115,11 +130,13 @@ def summarize(result: ReplayResult) -> CoverageSummary:
         alerts=alerts,
         detected_any=detected_any,
         detected_labelled=detected_labelled,
+        detected_labelled_unmapped=detected_labelled_unmapped,
         errors=errors,
         rules_loaded=result.rules_loaded,
         rules_failed=result.rules_failed,
         seconds=result.seconds,
         techniques=dict(sorted(techniques.items())),
+        current_techniques=dict(sorted(current_techniques.items())),
         tactics=dict(sorted(tactics.items())),
         top_rules=sorted(rule_hits.items(), key=lambda kv: kv[1], reverse=True)[:25],
         missed=missed,
@@ -141,6 +158,8 @@ def to_markdown(summary: CoverageSummary, *, title: str = "Detection coverage") 
         f"({summary.detected_any}/{summary.samples})",
         f"- Labelled samples where the right technique fired: **{summary.rate_labelled:.0%}** "
         f"({summary.detected_labelled}/{summary.labelled})",
+        f"- Right technique without ATT&CK mapping: "
+        f"{summary.detected_labelled_unmapped}/{summary.labelled}",
         f"- Samples with parse errors: {summary.errors}",
         "",
         "## By tactic",
