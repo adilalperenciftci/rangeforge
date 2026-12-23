@@ -61,6 +61,7 @@ def ingest(
 
     counts: Counter[str] = Counter()
     total = 0
+    problem: Exception | None = None
     sink = output.open("wb") if output else None
     try:
         for event in iter_evtx(path):
@@ -70,6 +71,8 @@ def ingest(
                 sink.write(orjson.dumps(event.model_dump(mode="json", exclude={"raw"})) + b"\n")
             if limit and total >= limit:
                 break
+    except (OSError, RuntimeError, ValueError) as exc:  # the parser raises RuntimeError
+        problem = exc
     finally:
         if sink:
             sink.close()
@@ -80,6 +83,9 @@ def ingest(
     for key, count in counts.most_common():
         table.add_row(key, str(count))
     console.print(table)
+    if problem:
+        typer.echo(f"{path.name}: stopped after {total} events: {problem}", err=True)
+        raise typer.Exit(1)
 
 
 @datasets_app.command("list")

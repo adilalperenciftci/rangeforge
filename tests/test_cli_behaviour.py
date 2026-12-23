@@ -1,4 +1,5 @@
 import json
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -254,3 +255,19 @@ def test_harden_drift_shows_saved_change(tmp_path: Path, monkeypatch: pytest.Mon
     assert "1 changes" in result.output
     assert "setting" in result.output
     assert "off" in result.output and "on" in result.output
+
+
+def test_ingest_reports_a_damaged_file_in_one_line(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def broken(path: Path) -> Iterator[object]:
+        raise RuntimeError("Failed to parse record number 1")
+        yield
+
+    capture = tmp_path / "damaged.evtx"
+    capture.write_bytes(b"x")
+    monkeypatch.setattr("rangeforge.ingest.iter_evtx", broken)
+    result = CliRunner().invoke(cli.app, ["ingest", str(capture)])
+    assert result.exit_code == 1
+    assert "damaged.evtx: stopped after 0 events: Failed to parse record number 1" in result.output
+    assert "Traceback" not in result.output
