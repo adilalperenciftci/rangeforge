@@ -96,6 +96,7 @@ def test_run_and_score_scripted(tmp_path: Path) -> None:
     assert score.tactic_rate == 1.0
     md = Leaderboard(rows=[score]).to_markdown()
     assert "scripted:scripted" in md and "50%" in md
+    assert "95% CI" in md
     assert f"RangeForge {__version__}" in md
     assert all(pin in md for pin in (SIGMA_COMMIT, DATASET_COMMIT, ATTACK_VERSION))
 

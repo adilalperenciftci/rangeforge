@@ -93,7 +93,9 @@ def test_replay_and_summary() -> None:
     md = to_markdown(summary)
     assert f"RangeForge {__version__}" in md
     assert all(pin in md for pin in (SIGMA_COMMIT, DATASET_COMMIT, ATTACK_VERSION))
-    assert "| T1003.001 | 1 | 1 | 100% | 0 |" in md
+    assert "| T1003.001 | 1 | 1 | 100% (95% CI 21%-100%) | 0 |" in md
+    assert "95% CI" in md
+    assert "Shuffled-label chance baseline" in md
     assert "`d.evtx`" in md
 
     layer = build_layer(summary)
@@ -220,3 +222,49 @@ def test_replay_correlation_is_independent_of_capture_order() -> None:
     assert runs[0] == runs[1] == runs[2]
     assert runs[0]["b.evtx"] == (1, {"Successful Logon": 1})
     assert runs[0]["c.evtx"][1]["Brute Force Followed By Successful Logon"] == 1
+
+
+def test_wilson_interval_handles_extreme_rates() -> None:
+    from rangeforge.stats import wilson_interval
+
+    assert wilson_interval(0, 0) is None
+    low, high = wilson_interval(0, 10)
+    assert low == 0
+    assert 0.27 < high < 0.28
+    low, high = wilson_interval(10, 10)
+    assert 0.72 < low < 0.73
+    assert high == 1
+    with pytest.raises(ValueError):
+        wilson_interval(11, 10)
+
+
+def test_label_shuffle_preserves_the_sample_population() -> None:
+    from rangeforge.coverage.replay import SampleResult
+    from rangeforge.coverage.report import shuffled_label_baseline
+
+    samples = [
+        SampleResult(
+            dataset="fake",
+            path="a.evtx",
+            tactic=None,
+            labels=("T1003.001",),
+            events=1,
+            alerts=1,
+            techniques_fired={"T1003.001": 1},
+            seconds=0.1,
+        ),
+        SampleResult(
+            dataset="fake",
+            path="b.evtx",
+            tactic=None,
+            labels=("T1059",),
+            events=1,
+            alerts=0,
+            seconds=0.1,
+        ),
+    ]
+    baseline = shuffled_label_baseline(samples, permutations=2000, seed=7)
+    assert baseline == shuffled_label_baseline(samples, permutations=2000, seed=7)
+    assert baseline.labelled == 2
+    assert 0.45 < baseline.mean < 0.55
+    assert baseline.low == 0 and baseline.high == 1

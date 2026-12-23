@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import random
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass, field
+from math import ceil
 
 from rangeforge.attack import current_technique
 from rangeforge.coverage.replay import ReplayResult, SampleResult, technique_hit
 from rangeforge.source_pins import report_provenance
+from rangeforge.stats import rate_with_interval
 
 
 @dataclass
@@ -29,12 +33,53 @@ class TechniqueCoverage:
 class TacticCoverage:
     tactic: str
     samples: int = 0
+    labelled: int = 0
     detected_any: int = 0
     detected_labelled: int = 0
 
     @property
     def rate_any(self) -> float:
         return self.detected_any / self.samples if self.samples else 0.0
+
+
+@dataclass(frozen=True)
+class ChanceBaseline:
+    labelled: int
+    permutations: int
+    seed: int
+    mean: float
+    low: int
+    high: int
+
+
+def shuffled_label_baseline(
+    samples: Iterable[SampleResult], *, permutations: int = 2000, seed: int = 20261223
+) -> ChanceBaseline:
+    if permutations <= 0:
+        raise ValueError("permutations must be positive")
+    labelled = [sample for sample in samples if sample.labels]
+    labels = [sample.labels for sample in labelled]
+    fired = [set(sample.techniques_fired) for sample in labelled]
+    rng = random.Random(seed)  # noqa: S311 - fixed sampling for a reproducible comparison
+    counts: list[int] = []
+    for _ in range(permutations):
+        shuffled = labels.copy()
+        rng.shuffle(shuffled)
+        counts.append(
+            sum(
+                any(technique_hit(label, hits) for label in sample_labels)
+                for sample_labels, hits in zip(shuffled, fired, strict=True)
+            )
+        )
+    counts.sort()
+    return ChanceBaseline(
+        labelled=len(labelled),
+        permutations=permutations,
+        seed=seed,
+        mean=sum(counts) / permutations,
+        low=counts[ceil(0.025 * permutations) - 1],
+        high=counts[ceil(0.975 * permutations) - 1],
+    )
 
 
 @dataclass
@@ -56,6 +101,7 @@ class CoverageSummary:
     top_rules: list[tuple[str, int]]
     missed: list[SampleResult]
     """Labelled samples where nothing fired at all."""
+    chance: ChanceBaseline
 
     @property
     def rate_any(self) -> float:
@@ -98,6 +144,7 @@ def summarize(result: ReplayResult) -> CoverageSummary:
             sample.tactic or "unknown", TacticCoverage(sample.tactic or "unknown")
         )
         tactic.samples += 1
+        tactic.labelled += bool(sample.labels)
         tactic.detected_any += any_hit
         tactic.detected_labelled += label_hit
 
@@ -140,6 +187,7 @@ def summarize(result: ReplayResult) -> CoverageSummary:
         tactics=dict(sorted(tactics.items())),
         top_rules=sorted(rule_hits.items(), key=lambda kv: kv[1], reverse=True)[:25],
         missed=missed,
+        chance=shuffled_label_baseline(result.samples),
     )
 
 
@@ -154,12 +202,21 @@ def to_markdown(summary: CoverageSummary, *, title: str = "Detection coverage") 
         f"({summary.events_per_second:,.0f} ev/s)",
         f"- Rules: **{summary.rules_loaded}** loaded, {summary.rules_failed} failed to compile",
         f"- Alerts: **{summary.alerts:,}**",
-        f"- Samples with any alert: **{summary.rate_any:.0%}** "
+        f"- Samples with any alert: "
+        f"**{rate_with_interval(summary.detected_any, summary.samples)}** "
         f"({summary.detected_any}/{summary.samples})",
-        f"- Labelled samples where the right technique fired: **{summary.rate_labelled:.0%}** "
+        f"- Labelled samples where the right technique fired: "
+        f"**{rate_with_interval(summary.detected_labelled, summary.labelled)}** "
         f"({summary.detected_labelled}/{summary.labelled})",
         f"- Right technique without ATT&CK mapping: "
-        f"{summary.detected_labelled_unmapped}/{summary.labelled}",
+        f"{rate_with_interval(summary.detected_labelled_unmapped, summary.labelled)} "
+        f"({summary.detected_labelled_unmapped}/{summary.labelled})",
+        f"- Shuffled-label chance baseline ({summary.chance.permutations:,} permutations, "
+        f"seed {summary.chance.seed}): mean {summary.chance.mean:.2f}/{summary.chance.labelled} "
+        f"right-technique hits; central 95% of shuffles "
+        f"{summary.chance.low}-{summary.chance.high}.",
+        "- This comparison does not estimate detection on unseen attacks: these captures are old, "
+        "public, and known to rule authors.",
         f"- Samples with parse errors: {summary.errors}",
         "",
         "## By tactic",
@@ -169,8 +226,10 @@ def to_markdown(summary: CoverageSummary, *, title: str = "Detection coverage") 
     ]
     for tactic in summary.tactics.values():
         lines.append(
-            f"| {tactic.tactic} | {tactic.samples} | {tactic.detected_any} "
-            f"({tactic.rate_any:.0%}) | {tactic.detected_labelled} |"
+            f"| {tactic.tactic} | {tactic.samples} | {tactic.detected_any}/{tactic.samples}; "
+            f"{rate_with_interval(tactic.detected_any, tactic.samples)} | "
+            f"{tactic.detected_labelled}/{tactic.labelled}; "
+            f"{rate_with_interval(tactic.detected_labelled, tactic.labelled)} |"
         )
     lines += [
         "",
@@ -181,7 +240,8 @@ def to_markdown(summary: CoverageSummary, *, title: str = "Detection coverage") 
     ]
     for cov in summary.techniques.values():
         lines.append(
-            f"| {cov.technique} | {cov.samples} | {cov.detected} | {cov.rate:.0%} | {cov.noisy} |"
+            f"| {cov.technique} | {cov.samples} | {cov.detected} | "
+            f"{rate_with_interval(cov.detected, cov.samples)} | {cov.noisy} |"
         )
     lines += ["", "## Noisiest rules", "", "| rule | hits |", "|---|---:|"]
     for name, hits in summary.top_rules:

@@ -12,6 +12,7 @@ from rangeforge.bench.runner import TaskResponse, load_responses
 from rangeforge.bench.tasks import TriageTask
 from rangeforge.coverage.replay import technique_hit
 from rangeforge.source_pins import report_provenance
+from rangeforge.stats import rate_with_interval
 
 SEVERITY_RANK = {"informational": 0, "low": 1, "medium": 2, "high": 3, "critical": 4}
 
@@ -181,8 +182,16 @@ class Leaderboard:
         for s in sorted(self.rows, key=lambda r: (r.f1, r.verdict_accuracy), reverse=True):
             cost = f"${s.mean_cost:.4f}" if s.mean_cost is not None else "n/a"
             lines.append(
-                f"| {s.backend}:{s.model} | {s.tasks} | {s.verdict_accuracy:.0%} | {s.f1:.2f} | "
-                f"{s.benign_accuracy:.0%} | {s.technique_exact_rate:.0%} / {s.technique_family_rate:.0%} | "
-                f"{s.tactic_rate:.0%} | {s.refusal_rate:.0%} | {s.mean_latency:.1f}s | {cost} |"
+                f"| {s.backend}:{s.model} | {s.tasks} | "
+                f"{rate_with_interval(s.tp + s.tn, s.answered)} | {s.f1:.2f} | "
+                f"{rate_with_interval(s.tn, s.tn + s.fp)} | "
+                f"{rate_with_interval(s.technique_exact, s.technique_total)} / "
+                f"{rate_with_interval(s.technique_family, s.technique_total)} | "
+                f"{rate_with_interval(s.tactic_correct, s.tactic_total)} | "
+                f"{rate_with_interval(s.refused, s.tasks)} | {s.mean_latency:.1f}s | {cost} |"
             )
+        lines += [
+            "",
+            "Intervals are 95% Wilson intervals for proportions; F1 is a composite score.",
+        ]
         return "\n".join(lines) + "\n"
