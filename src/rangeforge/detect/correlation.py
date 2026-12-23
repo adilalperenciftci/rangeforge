@@ -239,6 +239,7 @@ class CompiledCorrelation:
 
     def reset(self) -> None:
         self._state.clear()
+        self._seq = 0
         self.late_dropped = 0
 
 

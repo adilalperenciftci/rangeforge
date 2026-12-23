@@ -171,3 +171,52 @@ def test_revoked_coverage_keeps_original_and_navigator_uses_current() -> None:
     assert [(item["techniqueID"], item["tactic"]) for item in layer["techniques"]] == [
         ("T1685.005", "defense-impairment")
     ]
+
+
+def test_replay_correlation_is_independent_of_capture_order() -> None:
+    from datetime import timedelta
+    from pathlib import Path
+
+    from tests.test_correlation import sec
+
+    rules = Path(__file__).resolve().parents[1] / "rules" / "correlation"
+    t0 = datetime(2024, 1, 1, 12, 0, tzinfo=UTC)
+
+    class CorrelationSource(DatasetSource):
+        name = "correlation"
+
+        def entries(self) -> list[DatasetEntry]:
+            return [
+                DatasetEntry(dataset=self.name, path=f"{key}.evtx", url="x")
+                for key in ("a", "b", "c")
+            ]
+
+        def replay(self, entry: DatasetEntry) -> Iterator[NormalizedEvent]:
+            alice = {"TargetUserName": "alice"}
+            bob = {"TargetUserName": "bob"}
+            events = {
+                "a.evtx": [sec(4625, t0 + timedelta(seconds=i), **alice) for i in range(3)],
+                "b.evtx": [sec(4624, t0 + timedelta(seconds=5), LogonType=3, **alice)],
+                "c.evtx": [
+                    *[sec(4625, t0 + timedelta(seconds=20 + i), **bob) for i in range(3)],
+                    sec(4624, t0 + timedelta(seconds=25), LogonType=3, **bob),
+                ],
+            }
+            yield from events[entry.path]
+
+    source = CorrelationSource()
+    entries = {entry.path: entry for entry in source.entries()}
+    orders = (
+        ("a.evtx", "b.evtx", "c.evtx"),
+        ("c.evtx", "b.evtx", "a.evtx"),
+        ("b.evtx", "a.evtx", "c.evtx"),
+    )
+    runs = []
+    for order in orders:
+        engine = DetectionEngine()
+        engine.load_paths([rules])
+        result = replay_dataset(source, engine, entries=[entries[path] for path in order])
+        runs.append({sample.path: (sample.alerts, sample.rules_fired) for sample in result.samples})
+    assert runs[0] == runs[1] == runs[2]
+    assert runs[0]["b.evtx"] == (1, {"Successful Logon": 1})
+    assert runs[0]["c.evtx"][1]["Brute Force Followed By Successful Logon"] == 1

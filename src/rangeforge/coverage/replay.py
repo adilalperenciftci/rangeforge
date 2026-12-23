@@ -88,6 +88,8 @@ def _replay_one(
     engine: DetectionEngine,
     alert_sink: Callable[[Alert], None] | None,
 ) -> SampleResult:
+    for correlation in engine.correlations:
+        correlation.reset()
     started = time.perf_counter()
     rules: Counter[str] = Counter()
     techniques: Counter[str] = Counter()
