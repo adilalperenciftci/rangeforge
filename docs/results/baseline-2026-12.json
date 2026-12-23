@@ -1,0 +1,34 @@
+{
+  "rangeforge_commit": "4e2214e4fa94cc2123ac942d403da2b9c77d1241",
+  "rangeforge_version": "0.1.0",
+  "python": "Python 3.13.18",
+  "checks": {
+    "ruff_check_src_tests": true,
+    "ruff_format_src_tests": true,
+    "mypy": true,
+    "pytest_passed": 59,
+    "total_coverage_percent": 67,
+    "cli_coverage_percent": 0
+  },
+  "sigma": {
+    "commit": "7e5653f48a85fd2e12f79f2ead7451776e49dce0",
+    "rules_loaded": 2429,
+    "correlations_loaded": 3,
+    "rules_failed": 0
+  },
+  "dataset": {
+    "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+    "captures": 270,
+    "bytes": 46063616,
+    "manifest_sha256": "03e21c6364cf6abec5c7da0c004c2254bcd805a07ad91c1eced6828e2a7540e3"
+  },
+  "coverage_run": {
+    "samples": 270,
+    "labelled": 270,
+    "events": 36564,
+    "alerts": 1026,
+    "detected_any": 202,
+    "detected_labelled": 103,
+    "errors": 0
+  }
+}
