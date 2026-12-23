@@ -336,6 +336,50 @@ def coverage_run(
     console.print(f"[green]report written to {out}")
 
 
+@app.command()
+def reproduce(
+    out: Annotated[Path | None, typer.Option(help="Output directory for the replay.")] = None,
+) -> None:
+    """Fetch pinned sources and compare every capture with the recorded result."""
+    import subprocess
+
+    import httpx
+
+    from rangeforge.coverage import build_layer, replay_dataset, summarize, to_markdown
+    from rangeforge.datasets import EvtxAttackSamples
+    from rangeforge.reproduce import canonical_results, differences, load_expected
+
+    try:
+        rules_pull(refresh=False, latest=False)
+        source = EvtxAttackSamples()
+        entries = source.entries()
+        source.fetch_all(entries)
+    except (OSError, ValueError, subprocess.CalledProcessError, httpx.HTTPError) as exc:
+        typer.echo(f"Pinned source fetch failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    engine = _load_engine(list(DEFAULT_RULE_DIRS))
+    result = replay_dataset(source, engine, entries=entries)
+    summary = summarize(result)
+    actual = canonical_results(
+        result, summary, correlations_loaded=engine.stats.correlations_loaded
+    )
+    out = out or runs_dir() / "reproduce"
+    out.mkdir(parents=True, exist_ok=True)
+    result.write_jsonl(out / "samples.jsonl")
+    (out / "summary.md").write_text(to_markdown(summary), encoding="utf-8")
+    (out / "navigator-layer.json").write_bytes(
+        orjson.dumps(build_layer(summary), option=orjson.OPT_INDENT_2)
+    )
+    (out / "result.json").write_bytes(orjson.dumps(actual, option=orjson.OPT_INDENT_2))
+    mismatches = differences(load_expected(), actual)
+    if mismatches:
+        for mismatch in mismatches:
+            typer.echo(mismatch, err=True)
+        raise typer.Exit(1)
+    console.print(report_provenance())
+    console.print(f"Exact replay match: {summary.samples} samples, {summary.events:,} events")
+
+
 lab_app = typer.Typer(help="Live lab hosts: status, telemetry collection.", no_args_is_help=True)
 app.add_typer(lab_app, name="lab")
 

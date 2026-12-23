@@ -45,6 +45,7 @@ include = [
   "src/rangeforge/datasets/manifest.json",
   "src/rangeforge/attack_data.json",
   "src/rangeforge/ATTACK-LICENSE.txt",
+  "src/rangeforge/expected_results.json",
 ]
 
 [tool.hatch.build.targets.wheel.force-include]

@@ -7,11 +7,16 @@ import sys
 from pathlib import Path
 
 
-def _legacy_root() -> Path | None:
+def _source_root() -> Path | None:
     cwd = Path.cwd()
-    if (cwd / "data").is_dir() and (cwd / "src" / "rangeforge").is_dir():
+    if (cwd / "src" / "rangeforge").is_dir():
         return cwd
     return None
+
+
+def _legacy_root() -> Path | None:
+    source = _source_root()
+    return source if source is not None and (source / "data").is_dir() else None
 
 
 def home_dir() -> Path:
@@ -50,14 +55,14 @@ def resources_dir() -> Path:
 
 
 def own_rules_dir() -> Path:
-    legacy = _legacy_root()
-    return legacy / "rules" if legacy is not None else resources_dir() / "rules"
+    source = _source_root()
+    return source / "rules" if source is not None else resources_dir() / "rules"
 
 
 def posture_dir() -> Path:
-    legacy = _legacy_root()
+    source = _source_root()
     return (
-        legacy / "infra" / "posture"
-        if legacy is not None
+        source / "infra" / "posture"
+        if source is not None
         else resources_dir() / "infra" / "posture"
     )

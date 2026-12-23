@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 
 from rangeforge.datasets import EvtxAttackSamples
-from rangeforge.paths import data_dir, home_dir, resources_dir, runs_dir
+from rangeforge.paths import data_dir, home_dir, own_rules_dir, resources_dir, runs_dir
 
 
 def test_home_override_and_legacy_repository(tmp_path: Path, monkeypatch) -> None:
@@ -30,3 +30,11 @@ def test_home_uses_platform_user_data(tmp_path: Path, monkeypatch) -> None:
         monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "xdg"))
         assert home_dir() == tmp_path / "xdg" / "rangeforge"
     assert resources_dir().name == "resources"
+
+
+def test_fresh_source_checkout_uses_its_rules(tmp_path: Path, monkeypatch) -> None:
+    repo = tmp_path / "repo"
+    (repo / "src/rangeforge").mkdir(parents=True)
+    (repo / "rules").mkdir()
+    monkeypatch.chdir(repo)
+    assert own_rules_dir() == repo / "rules"

@@ -1,0 +1,5037 @@
+{
+  "counts": {
+    "alerts": 1026,
+    "chance_high": 23,
+    "chance_low": 9,
+    "chance_mean": 15.765,
+    "chance_permutations": 2000,
+    "chance_seed": 20261223,
+    "correlations_loaded": 3,
+    "detected_any": 202,
+    "detected_labelled": 107,
+    "detected_labelled_unmapped": 103,
+    "errors": 0,
+    "events": 36564,
+    "labelled": 270,
+    "rules_failed": 0,
+    "rules_loaded": 2429,
+    "samples": 270
+  },
+  "provenance": {
+    "attack_version": "20.1",
+    "dataset_commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+    "rangeforge_version": "0.1.0",
+    "sigma_commit": "7e5653f48a85fd2e12f79f2ead7451776e49dce0"
+  },
+  "samples": [
+    {
+      "alerts": 10,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 101,
+      "labels": [
+        "T1021.001",
+        "T1572"
+      ],
+      "path": "Command and Control/DE_RDP_Tunnel_5156.evtx",
+      "rules_fired": {
+        "Admin User Remote Logon": 1,
+        "RDP Login from Localhost": 1,
+        "RDP over Reverse SSH Tunnel WFP": 4,
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 3
+      },
+      "tactic": "command-and-control",
+      "techniques_fired": {
+        "T1021.001": 5,
+        "T1078.001": 1,
+        "T1078.002": 1,
+        "T1078.003": 1,
+        "T1090.001": 4,
+        "T1090.002": 4,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 7,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 18,
+      "labels": [
+        "T1021.001",
+        "T1572"
+      ],
+      "path": "Command and Control/DE_RDP_Tunneling_4624.evtx",
+      "rules_fired": {
+        "RDP Login from Localhost": 1,
+        "Successful Logon": 6
+      },
+      "tactic": "command-and-control",
+      "techniques_fired": {
+        "T1021.001": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 228,
+      "labels": [
+        "T1021.001",
+        "T1572",
+        "T1543.003"
+      ],
+      "path": "Command and Control/DE_RDP_Tunneling_TerminalServices-RemoteConnectionManagerOperational_1149.evtx",
+      "rules_fired": {},
+      "tactic": "command-and-control",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 73,
+      "labels": [
+        "T1021.001"
+      ],
+      "path": "Command and Control/DE_sysmon-3-rdp-tun.evtx",
+      "rules_fired": {
+        "Outbound RDP Connections Over Non-Standard Tools": 2,
+        "Potential Remote Desktop Tunneling": 1,
+        "Suspicious Plink Port Forwarding": 1
+      },
+      "tactic": "command-and-control",
+      "techniques_fired": {
+        "T1021": 1,
+        "T1021.001": 3,
+        "T1572": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1537,
+      "labels": [
+        "T1197"
+      ],
+      "path": "Command and Control/bits_openvpn.evtx",
+      "rules_fired": {},
+      "tactic": "command-and-control",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 12,
+      "labels": [
+        "T1021.001",
+        "T1572",
+        "T1021.002"
+      ],
+      "path": "Command and Control/tunna_iis_rdp_smb_tunneling_sysmon_3.evtx",
+      "rules_fired": {
+        "Outbound RDP Connections Over Non-Standard Tools": 2
+      },
+      "tactic": "command-and-control",
+      "techniques_fired": {
+        "T1021.001": 2
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1098"
+      ],
+      "path": "Credential Access/4794_DSRM_password_change_t1098.evtx",
+      "rules_fired": {
+        "Password Change on Directory Service Restore Mode (DSRM) Account": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1098": 1
+      }
+    },
+    {
+      "alerts": 23,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 55,
+      "labels": [
+        "T1558.003"
+      ],
+      "path": "Credential Access/ACL_ForcePwd_SPNAdd_User_Computer_Accounts.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1,
+        "Windows Default Domain GPO Modification": 22
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1484.001": 22,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1555.003"
+      ],
+      "path": "Credential Access/CA_4624_4625_LogonType2_LogonProc_chrome.evtx",
+      "rules_fired": {
+        "Brute Force Followed By Successful Logon": 1,
+        "Failed Logon": 1,
+        "Successful Logon": 2
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1110": 2,
+        "T1110.001": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1003.006"
+      ],
+      "path": "Credential Access/CA_DCSync_4662.evtx",
+      "rules_fired": {
+        "Active Directory Replication from Non Machine Account - DcSync Indicator": 3
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003.006": 3
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Credential Access/CA_Mimikatz_Memssp_Default_Logs_Sysmon_11.evtx",
+      "rules_fired": {
+        "HackTool - Mimikatz Kirbi File Creation": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1558": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 29109,
+      "labels": [
+        "T1187",
+        "T1562.006"
+      ],
+      "path": "Credential Access/CA_PetiPotam_etw_rpc_efsr_5_6.evtx",
+      "rules_fired": {},
+      "tactic": "credential-access",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1555.003"
+      ],
+      "path": "Credential Access/CA_chrome_firefox_opera_4663.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Credential Access/CA_hashdump_4663_4656_lsass_access.evtx",
+      "rules_fired": {
+        "LSASS Access From Non System Account": 1,
+        "Potentially Suspicious AccessMask Requested From LSASS": 2
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003.001": 3
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1555.005"
+      ],
+      "path": "Credential Access/CA_keefarce_keepass_credump.evtx",
+      "rules_fired": {
+        "Remote Thread Created In KeePass.EXE": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1555.005": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1555.005"
+      ],
+      "path": "Credential Access/CA_keepass_KeeThief_Get-KeePassDatabaseKey.evtx",
+      "rules_fired": {
+        "Remote Thread Created In KeePass.EXE": 2
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1555.005": 2
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1555.004"
+      ],
+      "path": "Credential Access/CA_protectedstorage_5145_rpc_masterkey.evtx",
+      "rules_fired": {
+        "Protected Storage Service Access": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1021.002": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 9,
+      "labels": [
+        "T1003.002"
+      ],
+      "path": "Credential Access/CA_sysmon_hashdump_cmd_meterpreter.evtx",
+      "rules_fired": {
+        "Password Dumper Remote Thread in LSASS": 2,
+        "Potentially Suspicious GrantedAccess Flags On LSASS": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003.001": 3
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1555"
+      ],
+      "path": "Credential Access/CA_teamviewer-dumper_sysmon_10.evtx",
+      "rules_fired": {},
+      "tactic": "credential-access",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Credential Access/LsassSilentProcessExit_process_exit_monitor_3001_lsass.evtx",
+      "rules_fired": {},
+      "tactic": "credential-access",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 10,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 10,
+      "labels": [
+        "T1110.001"
+      ],
+      "path": "Credential Access/MSSQL_multiple_failed_logon_EventID_18456.evtx",
+      "rules_fired": {
+        "MSSQL Server Failed Logon": 10
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1110": 10
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1003.001",
+        "T1059.001"
+      ],
+      "path": "Credential Access/Powershell_4104_MiniDumpWriteDump_Lsass.evtx",
+      "rules_fired": {
+        "Malicious PowerShell Keywords": 1,
+        "PowerShell Get-Process LSASS in ScriptBlock": 1,
+        "Suspicious Process Discovery With Get-Process": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003.001": 1,
+        "T1057": 1,
+        "T1059.001": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1098"
+      ],
+      "path": "Credential Access/Sysmon13_MachineAccount_Password_Hash_Changed_via_LsarSetSecret.evtx",
+      "rules_fired": {},
+      "tactic": "credential-access",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1098"
+      ],
+      "path": "Credential Access/Sysmon_13_Local_Admin_Password_Changed.evtx",
+      "rules_fired": {},
+      "tactic": "credential-access",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1068"
+      ],
+      "path": "Credential Access/Zerologon_CVE-2020-1472_DFIR_System_NetLogon_Error_EventID_5805.evtx",
+      "rules_fired": {
+        "Important Windows Eventlog Cleared": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 9,
+      "labels": [
+        "T1068"
+      ],
+      "path": "Credential Access/Zerologon_VoidSec_CVE-2020-1472_4626_LT3_Anonym_follwedby_4742_DC_Anony_DC.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 2
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 33,
+      "labels": [
+        "T1003.001",
+        "T1059.001"
+      ],
+      "path": "Credential Access/babyshark_mimikatz_powershell.evtx",
+      "rules_fired": {
+        "Local Accounts Discovery": 2,
+        "Non Interactive PowerShell Process Spawned": 1,
+        "Sysmon Configuration Change": 2,
+        "Sysmon Configuration Update": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1033": 2,
+        "T1059.001": 1,
+        "T1087.001": 2,
+        "T1685": 1
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1003.003"
+      ],
+      "path": "Credential Access/dc_applog_ntdsutil_dfir_325_326_327.evtx",
+      "rules_fired": {
+        "Dump Ntds.dit To Suspicious Location": 1,
+        "Ntdsutil Abuse": 4
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003.003": 4
+      }
+    },
+    {
+      "alerts": 26,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 40,
+      "labels": [
+        "T1552.001"
+      ],
+      "path": "Credential Access/discovery_sysmon_1_iis_pwd_and_config_discovery_appcmd.evtx",
+      "rules_fired": {
+        "Microsoft IIS Service Account Password Dumped": 18,
+        "Non Interactive PowerShell Process Spawned": 1,
+        "Suspicious Encoded PowerShell Command Line": 1,
+        "Suspicious Execution of Powershell with Base64": 1,
+        "Suspicious PowerShell Encoded Command Patterns": 1,
+        "Suspicious PowerShell Parent Process": 1,
+        "Suspicious Process By Web Server Process": 1,
+        "Suspicious Web Server Child Process Hacking Activity": 1,
+        "Suspicious Web Server Child Process Reconnaissance Activity": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003": 18,
+        "T1018": 2,
+        "T1033": 2,
+        "T1059.001": 5,
+        "T1087": 2,
+        "T1190": 3,
+        "T1505.003": 3
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 415,
+      "labels": [
+        "T1068",
+        "T1562.006"
+      ],
+      "path": "Credential Access/etw_rpc_zerologon.evtx",
+      "rules_fired": {},
+      "tactic": "credential-access",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 12,
+      "labels": [
+        "T1110.003"
+      ],
+      "path": "Credential Access/kerberos_pwd_spray_4771.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Credential Access/phish_windows_credentials_powershell_scriptblockLog_4104.evtx",
+      "rules_fired": {
+        "Manipulation of User Computer or Group Security Principals Across AD": 1,
+        "PowerShell Credential Prompt": 1,
+        "Suspicious FromBase64String Usage On Gzip Archive - Ps Script": 1,
+        "Suspicious PowerShell Get Current User": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1033": 1,
+        "T1059.001": 1,
+        "T1132.001": 1,
+        "T1136.002": 1
+      }
+    },
+    {
+      "alerts": 9,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 20,
+      "labels": [
+        "T1003.001",
+        "T1574.001"
+      ],
+      "path": "Credential Access/ppl_bypass_ppldump_knowdll_hijack_sysmon_security.evtx",
+      "rules_fired": {
+        "Hacktool Execution - Imphash": 1,
+        "LSASS Dump Keyword In CommandLine": 2,
+        "LSASS Process Memory Dump Files": 1,
+        "Potential Credential Dumping Activity Via LSASS": 1,
+        "RunMRU Registry Key Deletion - Registry": 1,
+        "Uncommon Svchost Parent Process": 1,
+        "Windows Processes Suspicious Parent Directory": 2
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003": 1,
+        "T1003.001": 4,
+        "T1036.003": 2,
+        "T1036.005": 3,
+        "T1070.003": 1,
+        "T1588.002": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1003.001",
+        "T1068"
+      ],
+      "path": "Credential Access/remote_pwd_reset_rpc_mimikatz_postzerologon_target_DC.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 31,
+      "labels": [
+        "T1003.002"
+      ],
+      "path": "Credential Access/remote_sam_registry_access_via_backup_operator_priv.evtx",
+      "rules_fired": {
+        "SMB Create Remote File Admin Share": 3,
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 2
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1021.002": 3,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1558"
+      ],
+      "path": "Credential Access/sysmon17_18_kekeo_tsssp_default_np.evtx",
+      "rules_fired": {},
+      "tactic": "credential-access",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 8,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Credential Access/sysmon_10_11_lsass_memdump.evtx",
+      "rules_fired": {
+        "LSASS Memory Access by Tool With Dump Keyword In Name": 1,
+        "LSASS Process Access": 1,
+        "LSASS Process Memory Dump Creation Via Taskmgr.EXE": 1,
+        "LSASS Process Memory Dump Files": 2,
+        "Potential Credential Dumping Activity Via LSASS": 2,
+        "Suspicious Process Access to LSASS with Dbgcore/Dbghelp DLLs": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003.001": 8,
+        "T1685": 1
+      }
+    },
+    {
+      "alerts": 21,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 15,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Credential Access/sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.evtx",
+      "rules_fired": {
+        "HackTool - Dumpert Process Dumper Default File": 3,
+        "HackTool - Dumpert Process Dumper Execution": 1,
+        "LSASS Memory Access by Tool With Dump Keyword In Name": 2,
+        "LSASS Process Access": 4,
+        "LSASS Process Memory Dump Files": 1,
+        "Potential Credential Dumping Activity Via LSASS": 8,
+        "Suspicious Process Access to LSASS with Dbgcore/Dbghelp DLLs": 2
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003.001": 21,
+        "T1685": 2
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Credential Access/sysmon_10_1_memdump_comsvcs_minidump.evtx",
+      "rules_fired": {
+        "Potentially Suspicious Rundll32 Activity": 1,
+        "Process Memory Dump Via Comsvcs.DLL": 1,
+        "Suspicious WmiPrvSE Child Process": 1,
+        "Uncommon Process Access Rights For Target Image": 1,
+        "WmiPrvSE Spawned A Process": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003.001": 1,
+        "T1036": 1,
+        "T1047": 2,
+        "T1055.011": 1,
+        "T1204.002": 1,
+        "T1218.010": 1,
+        "T1218.011": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Credential Access/sysmon_10_lsass_mimikatz_sekurlsa_logonpasswords.evtx",
+      "rules_fired": {
+        "HackTool - Generic Process Access": 1,
+        "LSASS Process Access": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003.001": 2
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1056.001"
+      ],
+      "path": "Credential Access/sysmon_13_keylogger_directx.evtx",
+      "rules_fired": {},
+      "tactic": "credential-access",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 9,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Credential Access/sysmon_2x10_lsass_with_different_pid_RtlCreateProcessReflection.evtx",
+      "rules_fired": {
+        "LSASS Memory Access by Tool With Dump Keyword In Name": 3,
+        "LSASS Process Access": 3,
+        "Potential Credential Dumping Activity Via LSASS": 3
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003.001": 9
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Credential Access/sysmon_3_10_Invoke-Mimikatz_hosted_Github.evtx",
+      "rules_fired": {
+        "Potential Credential Dumping Activity Via LSASS": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003.001": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Credential Access/sysmon_rdrleakdiag_lsass_dump.evtx",
+      "rules_fired": {
+        "Potential Credential Dumping Via LSASS Process Clone": 1,
+        "Process Memory Dump via RdrLeakDiag.EXE": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003": 1,
+        "T1003.001": 2
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 15,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Credential Access/tutto_malseclogon.evtx",
+      "rules_fired": {
+        "LSASS Process Access": 1,
+        "Outgoing Logon with New Credentials": 1,
+        "Pass the Hash Activity 2": 1,
+        "Potential Credential Dumping Via LSASS Process Clone": 1,
+        "Successful Overpass the Hash Attempt": 1
+      },
+      "tactic": "credential-access",
+      "techniques_fired": {
+        "T1003": 1,
+        "T1003.001": 2,
+        "T1550": 1,
+        "T1550.002": 2
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1070.001"
+      ],
+      "path": "Defense Evasion/DE_104_system_log_cleared.evtx",
+      "rules_fired": {
+        "Important Windows Eventlog Cleared": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 112,
+      "labels": [
+        "T1070.001"
+      ],
+      "path": "Defense Evasion/DE_1102_security_log_cleared.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1068",
+        "T1003.001"
+      ],
+      "path": "Defense Evasion/DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx",
+      "rules_fired": {
+        "LSASS Memory Access by Tool With Dump Keyword In Name": 1,
+        "LSASS Process Access": 1,
+        "Potential Credential Dumping Activity Via LSASS": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1003.001": 3
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1543.003"
+      ],
+      "path": "Defense Evasion/DE_EventLog_Service_Crashed.evtx",
+      "rules_fired": {},
+      "tactic": "defense-evasion",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1136.002",
+        "T1036"
+      ],
+      "path": "Defense Evasion/DE_Fake_ComputerAccount_4720.evtx",
+      "rules_fired": {
+        "Hidden Local User Creation": 2,
+        "Local User Creation": 2,
+        "New or Renamed User Account with '$' Character": 2
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1036": 2,
+        "T1136.001": 4
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1553.006"
+      ],
+      "path": "Defense Evasion/DE_KernelDebug_and_TestSigning_ON_Security_4826.evtx",
+      "rules_fired": {},
+      "tactic": "defense-evasion",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Defense Evasion/DE_Powershell_CLM_Disabled_Sysmon_12.evtx",
+      "rules_fired": {},
+      "tactic": "defense-evasion",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1055.012"
+      ],
+      "path": "Defense Evasion/DE_ProcessHerpaderping_Sysmon_11_10_1_7.evtx",
+      "rules_fired": {
+        "Suspicious File Characteristics Due to Missing Fields": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1059.006": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Defense Evasion/DE_UAC_Disabled_Sysmon_12_13.evtx",
+      "rules_fired": {
+        "UAC Disabled": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1548.002": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1562.002"
+      ],
+      "path": "Defense Evasion/DE_WinEventLogSvc_Crash_System_7036.evtx",
+      "rules_fired": {},
+      "tactic": "defense-evasion",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 11,
+      "labels": [
+        "T1562.002"
+      ],
+      "path": "Defense Evasion/DE_remote_eventlog_svc_crash_byt3bl33d3r_sysmon_17_1_3.evtx",
+      "rules_fired": {},
+      "tactic": "defense-evasion",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 11,
+      "labels": [
+        "T1569.002",
+        "T1543.003"
+      ],
+      "path": "Defense Evasion/DE_renamed_psexec_service_sysmon_17_18.evtx",
+      "rules_fired": {},
+      "tactic": "defense-evasion",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1562.002"
+      ],
+      "path": "Defense Evasion/DE_suspicious_remote_eventlog_svc_access_5145.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 2
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1505.001"
+      ],
+      "path": "Defense Evasion/DE_xp_cmdshell_enabled_MSSQL_EID_15457.evtx",
+      "rules_fired": {
+        "MSSQL XPCmdshell Option Change": 2
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1553.006",
+        "T1014"
+      ],
+      "path": "Defense Evasion/DSE_bypass_BYOV_TDL_dummydriver_sysmon_6_7_13.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 1,
+        "Vulnerable Driver Load": 1,
+        "Vulnerable Driver Load By Name": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1068": 2,
+        "T1543.003": 2,
+        "T1548.002": 1
+      }
+    },
+    {
+      "alerts": 21,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 64,
+      "labels": [
+        "T1574.001"
+      ],
+      "path": "Defense Evasion/Sysmon 7  Update Session Orchestrator Dll Hijack.evtx",
+      "rules_fired": {
+        "Local Accounts Discovery": 1,
+        "PUA - Netcat Suspicious Execution": 1,
+        "Unsigned DLL Loaded by Windows Utility": 18,
+        "Whoami.EXE Execution From Privileged Process": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1033": 2,
+        "T1087.001": 1,
+        "T1095": 1,
+        "T1218.010": 18,
+        "T1218.011": 18
+      }
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 13,
+      "labels": [
+        "T1574.001"
+      ],
+      "path": "Defense Evasion/Sysmon 7 dllhijack_cdpsshims_CDPSvc.evtx",
+      "rules_fired": {
+        "Local Accounts Discovery": 1,
+        "PUA - Netcat Suspicious Execution": 1,
+        "Start Windows Service Via Net.EXE": 2,
+        "Stop Windows Service Via Sc.EXE": 1,
+        "Whoami.EXE Execution From Privileged Process": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1033": 2,
+        "T1087.001": 1,
+        "T1095": 1,
+        "T1489": 1,
+        "T1569.002": 2
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1055"
+      ],
+      "path": "Defense Evasion/Sysmon_10_Evasion_Suspicious_NtOpenProcess_CallTrace.evtx",
+      "rules_fired": {
+        "Potential Direct Syscall of NtOpenProcess": 1,
+        "Uncommon Process Access Rights For Target Image": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1055.011": 1,
+        "T1106": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1070"
+      ],
+      "path": "Defense Evasion/Sysmon_12_DE_AntiForensics_MRU_DeleteKey.evtx",
+      "rules_fired": {
+        "RunMRU Registry Key Deletion - Registry": 3
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1070.003": 3
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1186"
+      ],
+      "path": "Defense Evasion/Win_4985_T1186_Process_Doppelganging.evtx",
+      "rules_fired": {},
+      "tactic": "defense-evasion",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 11,
+      "labels": [
+        "T1055.012",
+        "T1574.002",
+        "T1543.003"
+      ],
+      "path": "Defense Evasion/apt10_jjs_sideloading_prochollowing_persist_as_service_sysmon_1_7_8_13.evtx",
+      "rules_fired": {
+        "Potential JLI.dll Side-Loading": 2,
+        "Svchost Execution Without CLI Flags": 1,
+        "Uncommon Svchost Command Line Parameter": 1,
+        "Uncommon Svchost Parent Process": 1,
+        "Windows Processes Suspicious Parent Directory": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1036.003": 1,
+        "T1036.005": 3,
+        "T1055": 2,
+        "T1055.012": 1,
+        "T1574.001": 2
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1562.001"
+      ],
+      "path": "Defense Evasion/de_PsScriptBlockLogging_disabled_sysmon12_13.evtx",
+      "rules_fired": {
+        "PowerShell Logging Disabled Via Registry Key Tampering": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1112": 1,
+        "T1564.001": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1564.001"
+      ],
+      "path": "Defense Evasion/de_hiding_files_via_attrib_cmdlet.evtx",
+      "rules_fired": {
+        "Hiding Files with Attrib.exe": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1564.001": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1021.001",
+        "T1562.004"
+      ],
+      "path": "Defense Evasion/de_portforward_netsh_rdp_sysmon_13_1.evtx",
+      "rules_fired": {
+        "New Port Forwarding Rule Added Via Netsh.EXE": 1,
+        "New PortProxy Registry Entry Added": 1,
+        "RDP Port Forwarding Rule Added Via Netsh.EXE": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1090": 3
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Defense Evasion/de_powershell_execpolicy_changed_sysmon_13.evtx",
+      "rules_fired": {},
+      "tactic": "defense-evasion",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1562.001"
+      ],
+      "path": "Defense Evasion/de_sysmon_13_VBA_Security_AccessVBOM.evtx",
+      "rules_fired": {
+        "Trust Access Disable For VBApplications": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1112": 1
+      }
+    },
+    {
+      "alerts": 83,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 84,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Defense Evasion/de_unmanagedpowershell_psinject_sysmon_7_8_10.evtx",
+      "rules_fired": {
+        "PowerShell Core DLL Loaded By Non PowerShell Process": 1,
+        "Remote Thread Creation In Uncommon Target Image": 82
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1055.003": 82,
+        "T1059.001": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1055"
+      ],
+      "path": "Defense Evasion/evasion_codeinj_odzhan_conhost_sysmon_10_1.evtx",
+      "rules_fired": {
+        "Uncommon Child Process Of Conhost.EXE": 1,
+        "Uncommon Process Access Rights For Target Image": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1055.011": 1,
+        "T1202": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1055"
+      ],
+      "path": "Defense Evasion/evasion_codeinj_odzhan_spoolsv_sysmon_10_1.evtx",
+      "rules_fired": {
+        "Uncommon Process Access Rights For Target Image": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1055.011": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 10,
+      "labels": [
+        "T1574.001"
+      ],
+      "path": "Defense Evasion/faxhell_sysmon_7_1_18_3_bindshell_dllhijack.evtx",
+      "rules_fired": {
+        "Fax Service DLL Search Order Hijack": 1,
+        "Local Accounts Discovery": 1,
+        "Whoami.EXE Execution From Privileged Process": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1033": 2,
+        "T1087.001": 1,
+        "T1574.001": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1055"
+      ],
+      "path": "Defense Evasion/meterpreter_migrate_to_explorer_sysmon_8.evtx",
+      "rules_fired": {},
+      "tactic": "defense-evasion",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1562.001"
+      ],
+      "path": "Defense Evasion/process_suspend_sysmon_10_ga_800.evtx",
+      "rules_fired": {
+        "HackTool - Generic Process Access": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1003.001": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1574.002"
+      ],
+      "path": "Defense Evasion/sideloading_wwlib_sysmon_7_1_11.evtx",
+      "rules_fired": {
+        "Potential WWlib.DLL Sideloading": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1574.001": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1134.004"
+      ],
+      "path": "Defense Evasion/sysmon_10_1_ppid_spoofing.evtx",
+      "rules_fired": {},
+      "tactic": "defense-evasion",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 20,
+      "labels": [
+        "T1021.001"
+      ],
+      "path": "Defense Evasion/sysmon_13_rdp_settings_tampering.evtx",
+      "rules_fired": {
+        "Default RDP Port Changed to Non Standard Port": 1,
+        "New Firewall Rule Added Via Netsh.EXE": 1,
+        "RDP Connection Allowed Via Netsh.EXE": 1,
+        "RDP Sensitive Settings Changed": 1,
+        "RDP Sensitive Settings Changed to Zero": 1,
+        "ServiceDll Hijack": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1112": 2,
+        "T1543.003": 1,
+        "T1547.010": 1,
+        "T1686.003": 2
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1070.006"
+      ],
+      "path": "Defense Evasion/sysmon_2_11_evasion_timestomp_MACE.evtx",
+      "rules_fired": {
+        "Startup Folder File Write": 1,
+        "Suspicious Startup Folder Persistence": 1
+      },
+      "tactic": "defense-evasion",
+      "techniques_fired": {
+        "T1204.002": 1,
+        "T1547.001": 2
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1069.001"
+      ],
+      "path": "Discovery/4799_remote_local_groups_enumeration.evtx",
+      "rules_fired": {},
+      "tactic": "discovery",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 20,
+      "labels": [
+        "T1134.001"
+      ],
+      "path": "Discovery/Discovery_Remote_System_NamedPipes_Sysmon_18.evtx",
+      "rules_fired": {},
+      "tactic": "discovery",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 22,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 63,
+      "labels": [
+        "T1069.002"
+      ],
+      "path": "Discovery/dicovery_4661_net_group_domain_admins_target.evtx",
+      "rules_fired": {
+        "AD Privileged Users or Groups Reconnaissance": 6,
+        "Password Policy Enumerated": 8,
+        "Reconnaissance Activity": 6,
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 1
+      },
+      "tactic": "discovery",
+      "techniques_fired": {
+        "T1069.002": 6,
+        "T1087.002": 12,
+        "T1201": 8,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1082"
+      ],
+      "path": "Discovery/discovery_UEFI_Settings_rweverything_sysmon_6.evtx",
+      "rules_fired": {
+        "Vulnerable Driver Load": 1,
+        "Vulnerable Driver Load By Name": 1
+      },
+      "tactic": "discovery",
+      "techniques_fired": {
+        "T1068": 2,
+        "T1543.003": 2
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 10,
+      "labels": [
+        "T1087.002"
+      ],
+      "path": "Discovery/discovery_bloodhound.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1
+      },
+      "tactic": "discovery",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1135"
+      ],
+      "path": "Discovery/discovery_enum_shares_target_sysmon_3_18.evtx",
+      "rules_fired": {},
+      "tactic": "discovery",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1087.001",
+        "T1069.001"
+      ],
+      "path": "Discovery/discovery_local_user_or_group_windows_security_4799_4798.evtx",
+      "rules_fired": {},
+      "tactic": "discovery",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 52,
+      "labels": [
+        "T1057"
+      ],
+      "path": "Discovery/discovery_meterpreter_ps_cmd_process_listing_sysmon_10.evtx",
+      "rules_fired": {
+        "LSASS Process Access": 1
+      },
+      "tactic": "discovery",
+      "techniques_fired": {
+        "T1003.001": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1033"
+      ],
+      "path": "Discovery/discovery_psloggedon.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1
+      },
+      "tactic": "discovery",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1033",
+        "T1049"
+      ],
+      "path": "Discovery/discovery_sysmon_18_Invoke_UserHunter_NetSessionEnum_DC-srvsvc.evtx",
+      "rules_fired": {},
+      "tactic": "discovery",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 9,
+      "labels": [
+        "T1033",
+        "T1049"
+      ],
+      "path": "Discovery/discovery_sysmon_3_Invoke_UserHunter_SourceMachine.evtx",
+      "rules_fired": {},
+      "tactic": "discovery",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1218.007"
+      ],
+      "path": "Execution/Exec_sysmon_meterpreter_reversetcp_msipackage.evtx",
+      "rules_fired": {
+        "Always Install Elevated MSI Spawned Cmd And Powershell": 1,
+        "Local Accounts Discovery": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1033": 1,
+        "T1087.001": 1,
+        "T1548.002": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1218.002"
+      ],
+      "path": "Execution/Exec_via_cpl_Application_Experience_EventID_17_ControlPanelApplet.evtx",
+      "rules_fired": {},
+      "tactic": "execution",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 7,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1218.001"
+      ],
+      "path": "Execution/Sysmon_Exec_CompiledHTML.evtx",
+      "rules_fired": {
+        "HH.EXE Execution": 1,
+        "HTML Help HH.EXE Suspicious Child Process": 1,
+        "LOL-Binary Copied From System Directory": 1,
+        "Mshtml.DLL RunHTMLApplication Suspicious Usage": 1,
+        "Suspicious Copy From or To System Directory": 1,
+        "Usage Of Web Request Commands And Cmdlets": 1,
+        "Wscript Shell Run In CommandLine": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1036.003": 2,
+        "T1047": 1,
+        "T1059": 1,
+        "T1059.001": 2,
+        "T1059.003": 1,
+        "T1059.005": 1,
+        "T1059.007": 1,
+        "T1218": 1,
+        "T1218.001": 2,
+        "T1218.010": 1,
+        "T1218.011": 1,
+        "T1566": 1,
+        "T1566.001": 1
+      }
+    },
+    {
+      "alerts": 13,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 13,
+      "labels": [
+        "T1055"
+      ],
+      "path": "Execution/Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.evtx",
+      "rules_fired": {
+        "Bad Opsec Defaults Sacrificial Processes With Improper Arguments": 1,
+        "Remote Thread Creation In Uncommon Target Image": 9,
+        "Rundll32 Execution With Uncommon DLL Extension": 1,
+        "Rundll32 Execution Without Parameters": 1,
+        "Suspicious Process Parents": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1021.002": 1,
+        "T1036": 1,
+        "T1055.003": 9,
+        "T1218.011": 2,
+        "T1569.002": 1,
+        "T1570": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1218"
+      ],
+      "path": "Execution/evasion_execution_imageload_wuauclt_lolbas.evtx",
+      "rules_fired": {},
+      "tactic": "execution",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1189",
+        "T1203"
+      ],
+      "path": "Execution/exec_driveby_cve-2018-15982_sysmon_1_10.evtx",
+      "rules_fired": {},
+      "tactic": "execution",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1220"
+      ],
+      "path": "Execution/exec_msxsl_xsl_sysmon_1_7.evtx",
+      "rules_fired": {
+        "Msxsl.EXE Execution": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1220": 1
+      }
+    },
+    {
+      "alerts": 11,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1053.005",
+        "T1218.005",
+        "T1218.011"
+      ],
+      "path": "Execution/exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx",
+      "rules_fired": {
+        "MSHTA Execution with Suspicious File Extensions": 1,
+        "Mshtml.DLL RunHTMLApplication Suspicious Usage": 2,
+        "Remotely Hosted HTA File Executed Via Mshta.EXE": 1,
+        "Rundll32 Execution With Uncommon DLL Extension": 1,
+        "Scheduled Task Creation Via Schtasks.EXE": 1,
+        "Suspicious Command Patterns In Scheduled Task Creation": 1,
+        "Windows Shell/Scripting Processes Spawning Suspicious Programs": 2,
+        "Wscript Shell Run In CommandLine": 2
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1053.005": 2,
+        "T1059": 2,
+        "T1059.001": 2,
+        "T1059.005": 2,
+        "T1059.007": 1,
+        "T1140": 1,
+        "T1218": 2,
+        "T1218.005": 2,
+        "T1218.011": 1
+      }
+    },
+    {
+      "alerts": 7,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 11,
+      "labels": [
+        "T1218.011",
+        "T1218"
+      ],
+      "path": "Execution/exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.evtx",
+      "rules_fired": {
+        "Potentially Suspicious Rundll32 Activity": 5,
+        "Suspicious Mshta.EXE Execution Patterns": 1,
+        "Windows Shell/Scripting Processes Spawning Suspicious Programs": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1059.001": 1,
+        "T1059.005": 1,
+        "T1106": 1,
+        "T1218": 1,
+        "T1218.011": 5
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1218.011",
+        "T1218"
+      ],
+      "path": "Execution/exec_sysmon_1_11_lolbin_rundll32_shdocvw_openurl.evtx",
+      "rules_fired": {
+        "Potentially Suspicious Rundll32 Activity": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1218.011": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1218.011",
+        "T1218"
+      ],
+      "path": "Execution/exec_sysmon_1_11_lolbin_rundll32_zipfldr_RouteTheCall.evtx",
+      "rules_fired": {
+        "Potentially Suspicious Rundll32 Activity": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1218.011": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1059.007"
+      ],
+      "path": "Execution/exec_sysmon_1_7_jscript9_defense_evasion.evtx",
+      "rules_fired": {
+        "Potential Regsvr32 Commandline Flag Anomaly": 1,
+        "Potentially Suspicious Regsvr32 HTTP/FTP Pattern": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1218.010": 2
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1059.003",
+        "T1105"
+      ],
+      "path": "Execution/exec_sysmon_1_ftp.evtx",
+      "rules_fired": {
+        "Potential Arbitrary Command Execution Via FTP.EXE": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1202": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1218"
+      ],
+      "path": "Execution/exec_sysmon_1_lolbin_pcalua.evtx",
+      "rules_fired": {
+        "Use of Pcalua For Execution": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1059": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1218.010",
+        "T1218"
+      ],
+      "path": "Execution/exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.evtx",
+      "rules_fired": {},
+      "tactic": "execution",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1218.011",
+        "T1218"
+      ],
+      "path": "Execution/exec_sysmon_1_lolbin_rundll32_advpack_RegisterOCX.evtx",
+      "rules_fired": {
+        "Potentially Suspicious Rundll32 Activity": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1218.011": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1218.011"
+      ],
+      "path": "Execution/exec_sysmon_1_rundll32_pcwutl_LaunchApplication.evtx",
+      "rules_fired": {
+        "Code Execution via Pcwutl.dll": 1,
+        "Potentially Suspicious Rundll32 Activity": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1218.011": 2
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1218.010"
+      ],
+      "path": "Execution/exec_sysmon_lobin_regsvr32_sct.evtx",
+      "rules_fired": {
+        "Network Connection Initiated By Regsvr32.EXE": 1,
+        "Potential Regsvr32 Commandline Flag Anomaly": 1,
+        "Potentially Suspicious Regsvr32 HTTP/FTP Pattern": 1,
+        "Scripting/CommandLine Process Spawned Regsvr32": 1,
+        "Unusual Parent Process For Cmd.EXE": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1218.010": 4,
+        "T1559.001": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1047"
+      ],
+      "path": "Execution/exec_wmic_xsl_internet_sysmon_3_1_11.evtx",
+      "rules_fired": {
+        "Potential Process Reconnaissance via Wmic.EXE": 1,
+        "Potential Remote SquiblyTwo Technique Execution": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1047": 2,
+        "T1057": 1,
+        "T1059.005": 1,
+        "T1059.007": 1,
+        "T1220": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 29,
+      "labels": [
+        "T1127"
+      ],
+      "path": "Execution/execution_evasion_visual_studio_prebuild_event.evtx",
+      "rules_fired": {
+        "EVTX Created In Uncommon Location": 1,
+        "Non Interactive PowerShell Process Spawned": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1059.001": 1,
+        "T1685.001": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1059.003"
+      ],
+      "path": "Execution/revshell_cmd_svchost_sysmon_1.evtx",
+      "rules_fired": {},
+      "tactic": "execution",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 351,
+      "labels": [
+        "T1218.007"
+      ],
+      "path": "Execution/rogue_msi_url_1040_1042.evtx",
+      "rules_fired": {
+        "MSI Installation From Web": 2
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1218": 2,
+        "T1218.007": 2
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1059.003"
+      ],
+      "path": "Execution/susp_explorer_exec.evtx",
+      "rules_fired": {
+        "Base64 Encoded PowerShell Command Detected": 1,
+        "Explorer Process Tree Break": 1,
+        "PowerShell Base64 Encoded IEX Cmdlet": 1,
+        "Script Interpreter Execution From Suspicious Folder": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1027": 1,
+        "T1036": 1,
+        "T1059": 1,
+        "T1059.001": 2,
+        "T1140": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 10,
+      "labels": [
+        "T1059.003"
+      ],
+      "path": "Execution/susp_explorer_exec_root_cmdline_@rimpq_@CyberRaiju.evtx",
+      "rules_fired": {
+        "Explorer Process Tree Break": 2
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1036": 2
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1105"
+      ],
+      "path": "Execution/sysmon_11_1_lolbas_downldr_desktopimgdownldr.evtx",
+      "rules_fired": {
+        "Suspicious Desktopimgdownldr Command": 2,
+        "Suspicious Desktopimgdownldr Target File": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1105": 3
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1218.011"
+      ],
+      "path": "Execution/sysmon_1_11_rundll32_cpl_ostap.evtx",
+      "rules_fired": {
+        "Cscript/Wscript Uncommon Script Extension Execution": 1,
+        "Script Interpreter Execution From Suspicious Folder": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1059.005": 1,
+        "T1059.007": 1
+      }
+    },
+    {
+      "alerts": 21,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 17,
+      "labels": [
+        "T1059.003"
+      ],
+      "path": "Execution/sysmon_exec_from_vss_persistence.evtx",
+      "rules_fired": {
+        "Group Membership Reconnaissance Via Whoami.EXE": 1,
+        "Local Accounts Discovery": 1,
+        "Process Creation Attempt via Wmic.EXE": 1,
+        "Sensitive File Access Via Volume Shadow Copy Backup": 4,
+        "Service Reconnaissance Via Wmic.EXE": 2,
+        "Shadow Copies Creation Using Operating Systems Utilities": 2,
+        "Suspicious Process Created Via Wmic.EXE": 2,
+        "Suspicious Process Parents": 7,
+        "Whoami.EXE Execution From Privileged Process": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1003": 2,
+        "T1003.002": 2,
+        "T1003.003": 2,
+        "T1033": 3,
+        "T1036": 7,
+        "T1047": 5,
+        "T1087.001": 1,
+        "T1490": 4
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1218.011"
+      ],
+      "path": "Execution/sysmon_lolbas_rundll32_zipfldr_routethecall_shell.evtx",
+      "rules_fired": {
+        "Base64 Encoded PowerShell Command Detected": 1,
+        "Potentially Suspicious Rundll32 Activity": 1,
+        "PowerShell Base64 Encoded IEX Cmdlet": 1,
+        "Rundll32 Spawned Via Explorer.EXE": 1,
+        "Script Interpreter Execution From Suspicious Folder": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1027": 1,
+        "T1059": 1,
+        "T1059.001": 2,
+        "T1140": 1,
+        "T1218.011": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1218"
+      ],
+      "path": "Execution/sysmon_lolbin_bohops_vshadow_exec.evtx",
+      "rules_fired": {
+        "Proxy Execution via Vshadow": 2
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1202": 2
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1218.005"
+      ],
+      "path": "Execution/sysmon_mshta_sharpshooter_stageless_meterpreter.evtx",
+      "rules_fired": {
+        "Potential Dropper Script Execution Via WScript/CScript/MSHTA": 1,
+        "Script Interpreter Execution From Suspicious Folder": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1059.005": 1,
+        "T1059.007": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1059.005"
+      ],
+      "path": "Execution/sysmon_vbs_sharpshooter_stageless_meterpreter.evtx",
+      "rules_fired": {
+        "Local Network Connection Initiated By Script Interpreter": 1,
+        "Potential Dropper Script Execution Via WScript/CScript/MSHTA": 1,
+        "Script Interpreter Execution From Suspicious Folder": 1
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1059.005": 1,
+        "T1059.007": 1,
+        "T1105": 1
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Execution/sysmon_zipexec.evtx",
+      "rules_fired": {
+        "New Generic Credentials Added Via Cmdkey.EXE": 1,
+        "Potential Defense Evasion Via Binary Rename": 1,
+        "Suspicious ZipExec Execution": 2
+      },
+      "tactic": "execution",
+      "techniques_fired": {
+        "T1003.005": 1,
+        "T1036.003": 1,
+        "T1202": 2,
+        "T1218": 2
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1053.005"
+      ],
+      "path": "Execution/temp_scheduled_task_4698_4699.evtx",
+      "rules_fired": {},
+      "tactic": "execution",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1197"
+      ],
+      "path": "Execution/windows_bits_4_59_60_lolbas desktopimgdownldr.evtx",
+      "rules_fired": {},
+      "tactic": "execution",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 21,
+      "labels": [
+        "T1021.001"
+      ],
+      "path": "Lateral Movement/DFIR_RDP_Client_TimeZone_RdpCoreTs_104_example.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 7,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 14,
+      "labels": [
+        "T1550.002"
+      ],
+      "path": "Lateral Movement/ImpersonateUser-via local Pass The Hash Sysmon and Security.evtx",
+      "rules_fired": {
+        "First Time Seen Remote Named Pipe": 1,
+        "Non Interactive PowerShell Process Spawned": 1,
+        "Successful Logon": 1,
+        "Uncommon Svchost Parent Process": 2,
+        "Windows Processes Suspicious Parent Directory": 2
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1021.002": 1,
+        "T1036.003": 2,
+        "T1036.005": 4,
+        "T1059.001": 1
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1003.001"
+      ],
+      "path": "Lateral Movement/LM_4624_mimikatz_sekurlsa_pth_source_machine.evtx",
+      "rules_fired": {
+        "Outgoing Logon with New Credentials": 1,
+        "Pass the Hash Activity 2": 1,
+        "Security Eventlog Cleared": 1,
+        "Successful Overpass the Hash Attempt": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1550": 1,
+        "T1550.002": 2,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 869,
+      "labels": [
+        "T1021.002",
+        "T1570"
+      ],
+      "path": "Lateral Movement/LM_5145_Remote_FileCopy.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1021.003",
+        "T1218.005"
+      ],
+      "path": "Lateral Movement/LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1.evtx",
+      "rules_fired": {
+        "Potential LethalHTA Technique Execution": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1218.005": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1021.002"
+      ],
+      "path": "Lateral Movement/LM_ImageLoad_NFSH_Sysmon_7.evtx",
+      "rules_fired": {
+        "Unsigned Image Loaded Into LSASS Process": 2
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1003.001": 2
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1021.002"
+      ],
+      "path": "Lateral Movement/LM_NewShare_Added_Sysmon_12_13.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Lateral Movement/LM_PowershellRemoting_sysmon_1_wsmprovhost.evtx",
+      "rules_fired": {
+        "Remote PowerShell Session Host Process (WinRM)": 1,
+        "Suspicious Execution of Hostname": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1021.006": 1,
+        "T1059.001": 1,
+        "T1082": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 30,
+      "labels": [
+        "T1569.002"
+      ],
+      "path": "Lateral Movement/LM_REMCOM_5145_TargetHost.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1543.003"
+      ],
+      "path": "Lateral Movement/LM_Remote_Service01_5145_svcctl.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1543.003"
+      ],
+      "path": "Lateral Movement/LM_Remote_Service02_7045.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 9,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 34,
+      "labels": [
+        "T1053.005"
+      ],
+      "path": "Lateral Movement/LM_ScheduledTask_ATSVC_target_host.evtx",
+      "rules_fired": {
+        "AD Privileged Users or Groups Reconnaissance": 1,
+        "Password Policy Enumerated": 2,
+        "Reconnaissance Activity": 1,
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 4
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1069.002": 1,
+        "T1087.002": 2,
+        "T1201": 2,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1047"
+      ],
+      "path": "Lateral Movement/LM_WMIC_4648_rpcss.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1,
+        "Suspicious Remote Logon with Explicit Credentials": 2
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1078": 2,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1047"
+      ],
+      "path": "Lateral Movement/LM_WMI_4624_4688_TargetHost.evtx",
+      "rules_fired": {
+        "Successful Logon": 4
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1134.001"
+      ],
+      "path": "Lateral Movement/LM_add_new_namedpipe_tp_nullsession_registry_turla_like_ttp.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1021.003"
+      ],
+      "path": "Lateral Movement/LM_dcom_shwnd_shbrwnd_mmc20_failed_traces_system_10016.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 13,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 9,
+      "labels": [
+        "T1021.003"
+      ],
+      "path": "Lateral Movement/LM_impacket_docmexec_mmc_sysmon_01.evtx",
+      "rules_fired": {
+        "Enumerate All Information With Whoami.EXE": 1,
+        "HackTool - Potential Impacket Lateral Movement Activity": 3,
+        "Local Accounts Discovery": 1,
+        "MMC Spawning Windows Shell": 3,
+        "MMC20 Lateral Movement": 1,
+        "Suspicious Redirection to Local Admin Share": 3,
+        "Whoami.EXE Execution With Output Option": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1021.003": 7,
+        "T1033": 3,
+        "T1047": 3,
+        "T1048": 3,
+        "T1087.001": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1003.001",
+        "T1003.003",
+        "T1543.003"
+      ],
+      "path": "Lateral Movement/LM_regsvc_DirectoryServiceExtPt_Lsass_NTDS_AdamXpn.evtx",
+      "rules_fired": {
+        "DLL Load via LSASS": 2
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1547.008": 2
+      }
+    },
+    {
+      "alerts": 7,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 22,
+      "labels": [
+        "T1569.002"
+      ],
+      "path": "Lateral Movement/LM_renamed_psexecsvc_5145.evtx",
+      "rules_fired": {
+        "First Time Seen Remote Named Pipe": 4,
+        "Suspicious PsExec Execution": 3
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1021.002": 7
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 9,
+      "labels": [
+        "T1021.001"
+      ],
+      "path": "Lateral Movement/LM_sysmon_1_12_13_3_tsclient_SharpRdp.evtx",
+      "rules_fired": {
+        "RunMRU Registry Key Deletion - Registry": 4
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1070.003": 4
+      }
+    },
+    {
+      "alerts": 18,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 38,
+      "labels": [
+        "T1021.001"
+      ],
+      "path": "Lateral Movement/LM_sysmon_3_12_13_1_SharpRDP.evtx",
+      "rules_fired": {
+        "Elevated System Shell Spawned From Uncommon Parent Location": 1,
+        "RunMRU Registry Key Deletion - Registry": 17
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1070.003": 17
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1021.003"
+      ],
+      "path": "Lateral Movement/LM_sysmon_3_DCOM_ShellBrowserWindow_ShellWindows.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 23,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 10,
+      "labels": [
+        "T1569.002",
+        "T1021.002"
+      ],
+      "path": "Lateral Movement/LM_sysmon_psexec_smb_meterpreter.evtx",
+      "rules_fired": {
+        "Abused Debug Privilege by Arbitrary Parent Processes": 1,
+        "Base64 Encoded PowerShell Command Detected": 3,
+        "Cmd Launched with Hidden Start Flags to Suspicious Targets": 1,
+        "Gzip Archive Decode Via PowerShell": 3,
+        "Non Interactive PowerShell Process Spawned": 2,
+        "Potential CobaltStrike Service Installations - Registry": 1,
+        "Potential PowerShell Command Line Obfuscation": 2,
+        "PowerShell as a Service in Registry": 1,
+        "Suspicious FromBase64String Usage On Gzip Archive - Process Creation": 3,
+        "Suspicious PowerShell Invocations - Specific - ProcessCreation": 3,
+        "Suspicious SYSTEM User Process Creation": 3
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1003": 3,
+        "T1021.002": 1,
+        "T1027": 8,
+        "T1059.001": 7,
+        "T1132.001": 6,
+        "T1134": 3,
+        "T1140": 3,
+        "T1543.003": 1,
+        "T1548": 1,
+        "T1564.003": 1,
+        "T1569.002": 2
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Lateral Movement/LM_sysmon_remote_task_src_powershell.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1021.001",
+        "T1547.001"
+      ],
+      "path": "Lateral Movement/LM_tsclient_startup_folder.evtx",
+      "rules_fired": {
+        "Hijack Legit RDP Session to Move Laterally": 1,
+        "Startup Folder File Write": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1219.002": 1,
+        "T1547.001": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1505.003"
+      ],
+      "path": "Lateral Movement/LM_typical_IIS_webshell_sysmon_1_10_traces.evtx",
+      "rules_fired": {
+        "Local Accounts Discovery": 2,
+        "Suspicious Process By Web Server Process": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1033": 2,
+        "T1087.001": 2,
+        "T1190": 1,
+        "T1505.003": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1021.006"
+      ],
+      "path": "Lateral Movement/LM_winrm_exec_sysmon_1_winrshost.evtx",
+      "rules_fired": {
+        "Potential Lateral Movement via Windows Remote Shell": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1021.006": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1021.006"
+      ],
+      "path": "Lateral Movement/LM_winrm_target_wrmlogs_91_wsmanShellStarted_poorLog.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 9,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 15,
+      "labels": [
+        "T1047"
+      ],
+      "path": "Lateral Movement/LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.evtx",
+      "rules_fired": {
+        "Explorer Process Tree Break": 1,
+        "Potentially Suspicious Rundll32 Activity": 2,
+        "Suspicious WmiPrvSE Child Process": 2,
+        "WmiPrvSE Spawned A Process": 4
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1036": 1,
+        "T1047": 6,
+        "T1204.002": 2,
+        "T1218.010": 2,
+        "T1218.011": 2
+      }
+    },
+    {
+      "alerts": 15,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1033",
+        "T1047"
+      ],
+      "path": "Lateral Movement/LM_wmiexec_impacket_sysmon_whoami.evtx",
+      "rules_fired": {
+        "Enumerate All Information With Whoami.EXE": 1,
+        "HackTool - CrackMapExec Execution Patterns": 3,
+        "HackTool - Potential Impacket Lateral Movement Activity": 3,
+        "Local Accounts Discovery": 1,
+        "Suspicious Redirection to Local Admin Share": 3,
+        "Whoami.EXE Execution With Output Option": 1,
+        "WmiPrvSE Spawned A Process": 3
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1021.003": 3,
+        "T1033": 3,
+        "T1047": 9,
+        "T1048": 3,
+        "T1053": 3,
+        "T1059.001": 3,
+        "T1059.003": 3,
+        "T1087.001": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 21,
+      "labels": [
+        "T1505.001"
+      ],
+      "path": "Lateral Movement/LM_xp_cmdshell_MSSQL_Events.evtx",
+      "rules_fired": {
+        "MSSQL XPCmdshell Option Change": 2,
+        "MSSQL XPCmdshell Suspicious Execution": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1505.001"
+      ],
+      "path": "Lateral Movement/MSSQL_15281_xp_cmdshell_exec_failed_attempt.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Lateral Movement/RemotePowerShell_MS_Windows-Remote_Management_EventID_169.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 40,
+      "labels": [
+        "T1021.001"
+      ],
+      "path": "Lateral Movement/dfir_rdpsharp_target_RdpCoreTs_168_68_131.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1021.002",
+        "T1547.001"
+      ],
+      "path": "Lateral Movement/lateral_movement_startup_3_11.evtx",
+      "rules_fired": {
+        "Startup Folder File Write": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1547.001": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1021.002",
+        "T1112"
+      ],
+      "path": "Lateral Movement/lm_remote_registry_sysmon_1_13_3.evtx",
+      "rules_fired": {
+        "CurrentVersion Autorun Keys Modification": 1,
+        "Uncommon Svchost Parent Process": 1,
+        "Windows Processes Suspicious Parent Directory": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1036.003": 1,
+        "T1036.005": 2,
+        "T1547.001": 1
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1134.001"
+      ],
+      "path": "Lateral Movement/lm_sysmon_18_remshell_over_namedpipe.evtx",
+      "rules_fired": {
+        "Enumerate All Information With Whoami.EXE": 1,
+        "Local Accounts Discovery": 1,
+        "Malicious Named Pipe Created": 1,
+        "Non Interactive PowerShell Process Spawned": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1033": 2,
+        "T1055": 1,
+        "T1059.001": 1,
+        "T1087.001": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1021.002"
+      ],
+      "path": "Lateral Movement/net_share_drive_5142.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 9,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Lateral Movement/powercat_revShell_sysmon_1_3.evtx",
+      "rules_fired": {
+        "Local Accounts Discovery": 1,
+        "Suspicious Execution of Systeminfo": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1033": 1,
+        "T1082": 1,
+        "T1087.001": 1
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1053.005"
+      ],
+      "path": "Lateral Movement/remote task update 4624 4702 same logonid.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 3,
+        "Suspicious Scheduled Task Update": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1053.005": 1,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1570"
+      ],
+      "path": "Lateral Movement/remote_file_copy_system_proc_file_write_sysmon_11.evtx",
+      "rules_fired": {
+        "PsExec Service Execution": 1,
+        "PsExec Service File Creation": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1569.002": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1021.001"
+      ],
+      "path": "Lateral Movement/sharprdp_sysmon_7_mstscax.dll.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1021.002"
+      ],
+      "path": "Lateral Movement/smb_bi_auth_conn_spoolsample.evtx",
+      "rules_fired": {},
+      "tactic": "lateral-movement",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 11,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 27,
+      "labels": [
+        "T1021.002"
+      ],
+      "path": "Lateral Movement/smbmap_upload_exec_sysmon.evtx",
+      "rules_fired": {
+        "HackTool - CrackMapExec Execution Patterns": 3,
+        "HackTool - Potential Impacket Lateral Movement Activity": 3,
+        "Rundll32 UNC Path Execution": 1,
+        "Suspicious WmiPrvSE Child Process": 1,
+        "WmiPrvSE Spawned A Process": 3
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1021.002": 1,
+        "T1021.003": 3,
+        "T1047": 10,
+        "T1053": 3,
+        "T1059.001": 3,
+        "T1059.003": 3,
+        "T1204.002": 1,
+        "T1218.010": 1,
+        "T1218.011": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1187"
+      ],
+      "path": "Lateral Movement/spoolsample_5145.evtx",
+      "rules_fired": {
+        "DCERPC SMB Spoolss Named Pipe": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1021.002": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1505.001"
+      ],
+      "path": "Lateral Movement/sysmon_1_exec_via_sql_xpcmdshell.evtx",
+      "rules_fired": {
+        "Suspicious Child Process Of SQL Server": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1190": 1,
+        "T1505.003": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 13,
+      "labels": [
+        "T1047"
+      ],
+      "path": "Lateral Movement/wmi_remote_registry_sysmon.evtx",
+      "rules_fired": {
+        "CurrentVersion Autorun Keys Modification": 1
+      },
+      "tactic": "lateral-movement",
+      "techniques_fired": {
+        "T1547.001": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Other/emotet/exec_emotet_ps_4104.evtx",
+      "rules_fired": {},
+      "tactic": null,
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Other/emotet/exec_emotet_ps_800_get-item.evtx",
+      "rules_fired": {},
+      "tactic": null,
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Other/emotet/exec_emotet_ps_800_invoke-item.evtx",
+      "rules_fired": {},
+      "tactic": null,
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Other/emotet/exec_emotet_ps_800_new-item.evtx",
+      "rules_fired": {},
+      "tactic": null,
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1059.001"
+      ],
+      "path": "Other/emotet/exec_emotet_ps_800_new-object.evtx",
+      "rules_fired": {},
+      "tactic": null,
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1059.001",
+        "T1204.002"
+      ],
+      "path": "Other/emotet/exec_emotet_sysmon_1.evtx",
+      "rules_fired": {},
+      "tactic": null,
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 8,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 11,
+      "labels": [
+        "T1218.005",
+        "T1218.011"
+      ],
+      "path": "Other/maldoc_mshta_via_shellbrowserwind_rundll32.evtx",
+      "rules_fired": {
+        "Cmd Launched with Hidden Start Flags to Suspicious Targets": 1,
+        "Local Accounts Discovery": 1,
+        "Potential Dropper Script Execution Via WScript/CScript/MSHTA": 1,
+        "Rundll32 Execution With Uncommon DLL Extension": 1,
+        "Script Interpreter Execution From Suspicious Folder": 1,
+        "Suspicious Rundll32 Execution With Image Extension": 1,
+        "Uncommon Svchost Parent Process": 1,
+        "Windows Processes Suspicious Parent Directory": 1
+      },
+      "tactic": null,
+      "techniques_fired": {
+        "T1033": 1,
+        "T1036.003": 1,
+        "T1036.005": 2,
+        "T1059": 1,
+        "T1059.005": 1,
+        "T1059.007": 1,
+        "T1087.001": 1,
+        "T1218.011": 2,
+        "T1564.003": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 733,
+      "labels": [
+        "T1021.001"
+      ],
+      "path": "Other/rdpcorets_148_mst120_bluekeep_rpdscan_full.evtx",
+      "rules_fired": {},
+      "tactic": null,
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 19,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 28,
+      "labels": [
+        "T1003.006"
+      ],
+      "path": "Persistence/DACL_DCSync_Right_Powerview_ Add-DomainObjectAcl.evtx",
+      "rules_fired": {
+        "Powerview Add-DomainObjectAcl DCSync AD Extend Right": 18,
+        "Security Eventlog Cleared": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1098": 18,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1562.006",
+        "T1543.003"
+      ],
+      "path": "Persistence/Network_Service_Guest_added_to_admins_4732.evtx",
+      "rules_fired": {
+        "User Added to Local Administrator Group": 2
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1078": 2,
+        "T1098": 2
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1546.011"
+      ],
+      "path": "Persistence/Persistence_Shime_Microsoft-Windows-Application-Experience_Program-Telemetry_500.evtx",
+      "rules_fired": {},
+      "tactic": "persistence",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1546"
+      ],
+      "path": "Persistence/Persistence_Winsock_Catalog Change EventId_1.evtx",
+      "rules_fired": {},
+      "tactic": "persistence",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1547.001"
+      ],
+      "path": "Persistence/evasion_persis_hidden_run_keyvalue_sysmon_13.evtx",
+      "rules_fired": {
+        "CurrentVersion Autorun Keys Modification": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1547.001": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1197"
+      ],
+      "path": "Persistence/persist_bitsadmin_Microsoft-Windows-Bits-Client-Operational.evtx",
+      "rules_fired": {},
+      "tactic": "persistence",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 19,
+      "labels": [
+        "T1546.015"
+      ],
+      "path": "Persistence/persist_firefox_comhijack_sysmon_11_13_7_1.evtx",
+      "rules_fired": {
+        "Suspicious File Characteristics Due to Missing Fields": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1059.006": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1546.015",
+        "T1137"
+      ],
+      "path": "Persistence/persist_turla_outlook_backdoor_comhijack.evtx",
+      "rules_fired": {
+        "Potential COM Object Hijacking Via TreatAs Subkey - Registry": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1546.015": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1098"
+      ],
+      "path": "Persistence/persist_valid_account_guest_rid_hijack.evtx",
+      "rules_fired": {
+        "PUA - Sysinternal Tool Execution - Registry": 1,
+        "PUA - Sysinternals Tools Execution - Registry": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1588.002": 2
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 13,
+      "labels": [
+        "T1546.012"
+      ],
+      "path": "Persistence/persistence_SilentProcessExit_ImageHijack_sysmon_13_1.evtx",
+      "rules_fired": {
+        "CurrentVersion NT Autorun Keys Modification": 1,
+        "Potential Persistence Via GlobalFlags": 3
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1546.012": 3,
+        "T1547.001": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1546.008"
+      ],
+      "path": "Persistence/persistence_accessibility_features_osk_sysmon1.evtx",
+      "rules_fired": {
+        "Local Accounts Discovery": 1,
+        "Whoami.EXE Execution Anomaly": 1,
+        "Whoami.EXE Execution From Privileged Process": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1033": 3,
+        "T1087.001": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1136.001",
+        "T1564"
+      ],
+      "path": "Persistence/persistence_hidden_local_account_sysmon.evtx",
+      "rules_fired": {
+        "Creation of a Local Hidden User Account by Registry": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1136.001": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1484.001"
+      ],
+      "path": "Persistence/persistence_pendingGPO_sysmon_13.evtx",
+      "rules_fired": {},
+      "tactic": "persistence",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 10,
+      "labels": [
+        "T1207"
+      ],
+      "path": "Persistence/persistence_security_dcshadow_4742.evtx",
+      "rules_fired": {
+        "Active Directory Replication from Non Machine Account - DcSync Indicator": 1,
+        "Possible DC Shadow Attack": 2,
+        "Security Eventlog Cleared": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1003.006": 1,
+        "T1207": 2,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1547.001"
+      ],
+      "path": "Persistence/persistence_startup_UserShellStartup_Folder_Changed_sysmon_13.evtx",
+      "rules_fired": {
+        "Modify User Shell Folders Startup Value": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1547.001": 1
+      }
+    },
+    {
+      "alerts": 84,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 237,
+      "labels": [
+        "T1546.011"
+      ],
+      "path": "Persistence/persistence_sysmon_11_13_1_shime_appfix.evtx",
+      "rules_fired": {
+        "Abused Debug Privilege by Arbitrary Parent Processes": 4,
+        "Gpscript Execution": 4,
+        "Local Accounts Discovery": 1,
+        "New Custom Shim Database Created": 6,
+        "Potential Persistence Via Shim Database Modification": 30,
+        "Potential Shim Database Persistence via Sdbinst.EXE": 11,
+        "PsExec Service Execution": 2,
+        "Registry Modification to Hidden File Extension": 2,
+        "Suspicious SYSTEM User Process Creation": 22,
+        "Whoami.EXE Execution Anomaly": 1,
+        "Whoami.EXE Execution From Privileged Process": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1003": 22,
+        "T1027": 22,
+        "T1033": 3,
+        "T1087.001": 1,
+        "T1134": 22,
+        "T1137": 2,
+        "T1218": 4,
+        "T1546.011": 41,
+        "T1547.009": 6,
+        "T1548": 4
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 25,
+      "labels": [
+        "T1547.004"
+      ],
+      "path": "Persistence/sysmon_13_1_persistence_via_winlogon_shell.evtx",
+      "rules_fired": {
+        "CurrentVersion NT Autorun Keys Modification": 1,
+        "Suspicious Userinit Child Process": 1,
+        "Uncommon Userinit Child Process": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1037.001": 1,
+        "T1055": 1,
+        "T1547.001": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1197"
+      ],
+      "path": "Persistence/sysmon_1_persist_bitsjob_SetNotifyCmdLine.evtx",
+      "rules_fired": {
+        "Network Connection Initiated By Regsvr32.EXE": 1,
+        "Potential Regsvr32 Commandline Flag Anomaly": 1,
+        "Potentially Suspicious Regsvr32 HTTP/FTP Pattern": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1218.010": 3,
+        "T1559.001": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1547"
+      ],
+      "path": "Persistence/sysmon_1_smss_child_proc_bootexecute_setupexecute.evtx",
+      "rules_fired": {
+        "Abused Debug Privilege by Arbitrary Parent Processes": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1548": 1
+      }
+    },
+    {
+      "alerts": 7,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 17,
+      "labels": [
+        "T1546.003"
+      ],
+      "path": "Persistence/sysmon_20_21_1_CommandLineEventConsumer.evtx",
+      "rules_fired": {
+        "LSASS Process Access": 1,
+        "WMI Event Subscription": 6
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1003.001": 1,
+        "T1546.003": 6
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 17,
+      "labels": [
+        "T1136.001",
+        "T1098"
+      ],
+      "path": "Persistence/sysmon_local_account_creation_and_added_admingroup_12_13.evtx",
+      "rules_fired": {},
+      "tactic": "persistence",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1047"
+      ],
+      "path": "Persistence/wmighost_sysmon_20_21_1.evtx",
+      "rules_fired": {
+        "Suspicious Scripting in a WMI Consumer": 1,
+        "WMI Event Subscription": 2,
+        "WMI Persistence - Script Event Consumer": 1
+      },
+      "tactic": "persistence",
+      "techniques_fired": {
+        "T1059.005": 1,
+        "T1546.003": 3
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1134.001"
+      ],
+      "path": "Privilege Escalation/4624 LT3 AnonymousLogon Localhost - JuicyPotato.evtx",
+      "rules_fired": {
+        "RottenPotato Like Attack Pattern": 1,
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 1,
+        "User Logoff Event": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1531": 1,
+        "T1557.001": 1,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1178"
+      ],
+      "path": "Privilege Escalation/4765_sidhistory_add_t1178.evtx",
+      "rules_fired": {
+        "Addition of SID History to Active Directory Object": 1,
+        "Password Policy Enumerated": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1134.005": 1,
+        "T1201": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1021.002"
+      ],
+      "path": "Privilege Escalation/CVE-2020-0796_SMBV3Ghost_LocalPrivEsc_Sysmon_3_1_10.evtx",
+      "rules_fired": {
+        "Abused Debug Privilege by Arbitrary Parent Processes": 1,
+        "HackTool - CobaltStrike BOF Injection Pattern": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1106": 1,
+        "T1548": 1,
+        "T1685": 1
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 20,
+      "labels": [
+        "T1134.001"
+      ],
+      "path": "Privilege Escalation/EfsPotato_sysmon_17_18_privesc_seimpersonate_to_system.evtx",
+      "rules_fired": {
+        "HackTool - EfsPotato Named Pipe Creation": 2,
+        "Local Accounts Discovery": 1,
+        "Whoami.EXE Execution Anomaly": 1,
+        "Whoami.EXE Execution From Privileged Process": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1033": 3,
+        "T1055": 2,
+        "T1087.001": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1134",
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Invoke_TokenDuplication_UAC_Bypass4624.evtx",
+      "rules_fired": {
+        "Outgoing Logon with New Credentials": 1,
+        "Pass the Hash Activity 2": 1,
+        "Successful Overpass the Hash Attempt": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1550": 1,
+        "T1550.002": 2
+      }
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 11,
+      "labels": [
+        "T1134.001",
+        "T1557.001"
+      ],
+      "path": "Privilege Escalation/NTLM2SelfRelay-med0x2e-security_4624_4688.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 4,
+        "User Logoff Event": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1531": 1,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1053.005"
+      ],
+      "path": "Privilege Escalation/PrivEsc_CVE-2020-1313_Sysmon_13_UScheduler_Cmdline.evtx",
+      "rules_fired": {},
+      "tactic": "privilege-escalation",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 13,
+      "labels": [
+        "T1134.001"
+      ],
+      "path": "Privilege Escalation/PrivEsc_Imperson_NetSvc_to_Sys_Decoder_Sysmon_1_17_18.evtx",
+      "rules_fired": {
+        "Elevated System Shell Spawned From Uncommon Parent Location": 1,
+        "Local Accounts Discovery": 1,
+        "Whoami.EXE Execution From Privileged Process": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1033": 2,
+        "T1059": 1,
+        "T1087.001": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1134",
+        "T1021.002"
+      ],
+      "path": "Privilege Escalation/PrivEsc_NetSvc_SessionToken_Retrival_via_localSMB_Auth_5145.evtx",
+      "rules_fired": {
+        "First Time Seen Remote Named Pipe": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1021.002": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1134",
+        "T1053.005"
+      ],
+      "path": "Privilege Escalation/PrivEsc_SeImpersonatePriv_enabled_back_for_upnp_localsvc_4698.evtx",
+      "rules_fired": {},
+      "tactic": "privilege-escalation",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1021.006"
+      ],
+      "path": "Privilege Escalation/RogueWinRM.evtx",
+      "rules_fired": {
+        "Elevated System Shell Spawned From Uncommon Parent Location": 1,
+        "Local Accounts Discovery": 1,
+        "Whoami.EXE Execution From Privileged Process": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1033": 2,
+        "T1059": 1,
+        "T1087.001": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1134.002",
+        "T1505.003"
+      ],
+      "path": "Privilege Escalation/Runas_4624_4648_Webshell_CreateProcessAsUserA.evtx",
+      "rules_fired": {
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_13_1_UACBypass_SDCLTBypass.evtx",
+      "rules_fired": {
+        "Sdclt Child Processes": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 1
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_13_1_UAC_Bypass_EventVwrBypass.evtx",
+      "rules_fired": {
+        "Bypass UAC Using Event Viewer": 1,
+        "Non Interactive PowerShell Process Spawned": 1,
+        "Potentially Suspicious Event Viewer Child Process": 1,
+        "Suspicious Process Parents": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1036": 1,
+        "T1059.001": 1,
+        "T1547.010": 1,
+        "T1548.002": 1
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 19,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_22.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 1,
+        "Potential DLL Sideloading Via comctl32.dll": 2,
+        "UAC Bypass Using Consent and Comctl32 - Process": 2
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 3,
+        "T1574.001": 2
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_23.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 1,
+        "UAC Bypass Using PkgMgr and DISM": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 2
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 11,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_30.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 1,
+        "Potential DLL Sideloading Of Non-Existent DLLs From System Folders": 2,
+        "Unusual Parent Process For Cmd.EXE": 2
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1059": 2,
+        "T1548.002": 1,
+        "T1574.001": 2
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_32.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 1,
+        "UAC Bypass Using Windows Media Player - File": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 2
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 9,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_33.evtx",
+      "rules_fired": {
+        "Bypass UAC Using DelegateExecute": 1,
+        "Bypass UAC via Fodhelper.exe": 1,
+        "HackTool - UACMe Akagi Execution": 1,
+        "Shell Open Registry Keys Manipulation": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1546.001": 1,
+        "T1548.002": 4
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_34.evtx",
+      "rules_fired": {
+        "Bypass UAC Using SilentCleanup Task": 1,
+        "HackTool - UACMe Akagi Execution": 1,
+        "UAC Bypass Using Disk Cleanup": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 3
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 13,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_36_FileCreate.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 1,
+        "UAC Bypass Using NTFS Reparse Point - Process": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 2
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_37_FileCreate.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 1,
+        "UAC Bypass Using NTFS Reparse Point - Process": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 2
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_38.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 2,
+        "UAC Bypass via Windows Firewall Snap-In Hijack": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548": 1,
+        "T1548.002": 2
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_39.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 1,
+        "MMC Spawning Windows Shell": 1,
+        "UAC Bypass Using .NET Code Profiler on MMC": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1021.003": 1,
+        "T1548.002": 2
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_41.evtx",
+      "rules_fired": {
+        "CMSTP UAC Bypass via COM Object Access": 1,
+        "HackTool - UACMe Akagi Execution": 1,
+        "UAC Bypass via ICMLuaUtil": 1,
+        "Unusual Parent Process For Cmd.EXE": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1218.003": 1,
+        "T1548.002": 3
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_43.evtx",
+      "rules_fired": {
+        "CMSTP UAC Bypass via COM Object Access": 1,
+        "HackTool - UACMe Akagi Execution": 1,
+        "UAC Bypass via ICMLuaUtil": 1,
+        "Unusual Parent Process For Cmd.EXE": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1218.003": 1,
+        "T1548.002": 3
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_45.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 1,
+        "Shell Open Registry Keys Manipulation": 1,
+        "UAC Bypass Using ChangePK and SLUI": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1546.001": 1,
+        "T1548.002": 3
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 14,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_53.evtx",
+      "rules_fired": {
+        "Bypass UAC Using DelegateExecute": 1,
+        "HackTool - UACMe Akagi Execution": 1,
+        "Potential UAC Bypass Via Sdclt.EXE": 1,
+        "Sdclt Child Processes": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 4
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 10,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_54.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 2
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 2
+      }
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 15,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_56.evtx",
+      "rules_fired": {
+        "Bypass UAC Using DelegateExecute": 1,
+        "Bypass UAC via WSReset.exe": 1,
+        "HackTool - UACMe Akagi Execution": 1,
+        "UAC Bypass Via Wsreset": 2,
+        "UAC Bypass WSReset": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 6
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_63.evtx",
+      "rules_fired": {
+        "MMC Spawning Windows Shell": 1,
+        "UAC Bypass via Windows Firewall Snap-In Hijack": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1021.003": 1,
+        "T1548": 1
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 530,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_UACME_64.evtx",
+      "rules_fired": {
+        "HackTool - UACMe Akagi Execution": 2,
+        "UAC Bypass Using IEInstal - File": 1,
+        "UAC Bypass Using IEInstal - Process": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 4
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/Sysmon_uacme_58.evtx",
+      "rules_fired": {
+        "Bypass UAC Using SilentCleanup Task": 1,
+        "CMSTP UAC Bypass via COM Object Access": 1,
+        "HackTool - UACMe Akagi Execution": 2,
+        "Suspicious Environment Variable Has Been Registered": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1218.003": 1,
+        "T1548.002": 4
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1134.001"
+      ],
+      "path": "Privilege Escalation/System_7045_namedpipe_privesc.evtx",
+      "rules_fired": {
+        "Meterpreter or Cobalt Strike Getsystem Service Installation - System": 1,
+        "Suspicious Service Installation": 1,
+        "Uncommon Service Installation Image Path": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1134.001": 1,
+        "T1134.002": 1,
+        "T1543.003": 2
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/UACME_59_Sysmon.evtx",
+      "rules_fired": {
+        "New Process Created Via Taskmgr.EXE": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1036": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 2,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/UACME_61_Changepk.evtx",
+      "rules_fired": {},
+      "tactic": "privilege-escalation",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1068"
+      ],
+      "path": "Privilege Escalation/eop_appcontainer_il_broker_filewrite.evtx",
+      "rules_fired": {
+        "Suspicious Program Names": 2,
+        "Windows Binaries Write Suspicious Extensions": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1036": 1,
+        "T1059": 2
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1557.001",
+        "T1068"
+      ],
+      "path": "Privilege Escalation/privesc_KrbRelayUp_windows_4624.evtx",
+      "rules_fired": {
+        "Potential Privilege Escalation via Local Kerberos Relay over LDAP": 1,
+        "Successful Logon": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 30,
+      "labels": [
+        "T1068"
+      ],
+      "path": "Privilege Escalation/privesc_registry_symlink_CVE-2020-1377.evtx",
+      "rules_fired": {},
+      "tactic": "privilege-escalation",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1134.001"
+      ],
+      "path": "Privilege Escalation/privesc_roguepotato_sysmon_17_18.evtx",
+      "rules_fired": {
+        "Elevated System Shell Spawned From Uncommon Parent Location": 1,
+        "HackTool - EfsPotato Named Pipe Creation": 2,
+        "Hacktool Execution - Imphash": 1,
+        "Uncommon Svchost Parent Process": 1,
+        "Windows Processes Suspicious Parent Directory": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1003": 1,
+        "T1036.003": 1,
+        "T1036.005": 2,
+        "T1055": 2,
+        "T1059": 1,
+        "T1588.002": 1
+      }
+    },
+    {
+      "alerts": 11,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 13,
+      "labels": [
+        "T1134.001",
+        "T1505.003"
+      ],
+      "path": "Privilege Escalation/privesc_rotten_potato_from_webshell_metasploit_sysmon_1_8_3.evtx",
+      "rules_fired": {
+        "Network Connection Initiated Via Notepad.EXE": 7,
+        "Rare Remote Thread Creation By Uncommon Source Image": 1,
+        "Remote Thread Creation In Uncommon Target Image": 2,
+        "Uncommon Process Access Rights For Target Image": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1055": 8,
+        "T1055.003": 2,
+        "T1055.011": 1
+      }
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1134.001"
+      ],
+      "path": "Privilege Escalation/privesc_seimpersonate_tosys_spoolsv_sysmon_17_18.evtx",
+      "rules_fired": {
+        "Elevated System Shell Spawned From Uncommon Parent Location": 1,
+        "HackTool - EfsPotato Named Pipe Creation": 2,
+        "Local Accounts Discovery": 1,
+        "Non Interactive PowerShell Process Spawned": 1,
+        "Whoami.EXE Execution From Privileged Process": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1033": 2,
+        "T1055": 2,
+        "T1059": 1,
+        "T1059.001": 1,
+        "T1087.001": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1068"
+      ],
+      "path": "Privilege Escalation/privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.evtx",
+      "rules_fired": {},
+      "tactic": "privilege-escalation",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 10,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 37,
+      "labels": [
+        "T1068"
+      ],
+      "path": "Privilege Escalation/privesc_spoolsv_spl_file_write_sysmon11.evtx",
+      "rules_fired": {
+        "Abused Debug Privilege by Arbitrary Parent Processes": 1,
+        "Directory Removal Via Rmdir": 1,
+        "Local Accounts Discovery": 1,
+        "Potentially Suspicious Execution From Parent Process In Public Folder": 4,
+        "Suspicious Child Process Of Wermgr.EXE": 1,
+        "Unusual Parent Process For Cmd.EXE": 1,
+        "Whoami.EXE Execution From Privileged Process": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1033": 2,
+        "T1036": 1,
+        "T1055": 1,
+        "T1059": 5,
+        "T1070.004": 1,
+        "T1087.001": 1,
+        "T1548": 1,
+        "T1564": 4
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1068"
+      ],
+      "path": "Privilege Escalation/privesc_sysmon_cve_20201030_spooler.evtx",
+      "rules_fired": {
+        "Suspicious File Characteristics Due to Missing Fields": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1059.006": 1
+      }
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 87,
+      "labels": [
+        "T1574.009"
+      ],
+      "path": "Privilege Escalation/privesc_unquoted_svc_sysmon_1_11.evtx",
+      "rules_fired": {
+        "Abused Debug Privilege by Arbitrary Parent Processes": 1,
+        "Creation Exe for Service with Unquoted Path": 1,
+        "Potential Defense Evasion Via Binary Rename": 1,
+        "Potential Execution of Sysinternals Tools": 1,
+        "Uncommon Svchost Parent Process": 1,
+        "Windows Processes Suspicious Parent Directory": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1036.003": 2,
+        "T1036.005": 2,
+        "T1547.009": 1,
+        "T1548": 1,
+        "T1588.002": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1557.001",
+        "T1068"
+      ],
+      "path": "Privilege Escalation/privexchange_dirkjan.evtx",
+      "rules_fired": {
+        "Powerview Add-DomainObjectAcl DCSync AD Extend Right": 2
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1098": 2
+      }
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 18,
+      "labels": [
+        "T1068",
+        "T1036"
+      ],
+      "path": "Privilege Escalation/samaccount_spoofing_CVE-2021-42287_CVE-2021-42278_DC_securitylogs.evtx",
+      "rules_fired": {
+        "Add or Remove Computer from DC": 1,
+        "Security Eventlog Cleared": 1,
+        "Successful Logon": 4
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1207": 1,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 14,
+      "labels": [
+        "T1134"
+      ],
+      "path": "Privilege Escalation/security_4624_4673_token_manip.evtx",
+      "rules_fired": {
+        "Outgoing Logon with New Credentials": 1,
+        "Pass the Hash Activity 2": 1,
+        "Security Eventlog Cleared": 1,
+        "Successful Overpass the Hash Attempt": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1550": 1,
+        "T1550.002": 2,
+        "T1685.005": 1
+      }
+    },
+    {
+      "alerts": 10,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 15,
+      "labels": [
+        "T1548.002",
+        "T1059.005"
+      ],
+      "path": "Privilege Escalation/sysmon_11_1_15_WScriptBypassUAC.evtx",
+      "rules_fired": {
+        "Cab File Extraction Via Wusa.EXE From Potentially Suspicious Paths": 8,
+        "Cmd Launched with Hidden Start Flags to Suspicious Targets": 1,
+        "Wscript Shell Run In CommandLine": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1564.003": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/sysmon_11_1_7_uacbypass_cliconfg.evtx",
+      "rules_fired": {
+        "Cab File Extraction Via Wusa.EXE From Potentially Suspicious Paths": 2
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 6,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 10,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/sysmon_11_7_1_uacbypass_windirectory_mocking.evtx",
+      "rules_fired": {
+        "DLL Search Order Hijackig Via Additional Space in Path": 1,
+        "Potential System DLL Sideloading From Non System Locations": 1,
+        "Suspicious File Characteristics Due to Missing Fields": 1,
+        "Trusted Path Bypass via Windows Directory Spoofing": 1,
+        "TrustedPath UAC Bypass Pattern": 2
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1059.006": 1,
+        "T1548.002": 3,
+        "T1574.001": 2,
+        "T1574.007": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/sysmon_13_1_12_11_perfmonUACBypass.evtx",
+      "rules_fired": {},
+      "tactic": "privilege-escalation",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/sysmon_13_1_compmgmtlauncherUACBypass.evtx",
+      "rules_fired": {
+        "Bypass UAC Using Event Viewer": 1,
+        "Local Accounts Discovery": 1,
+        "Security Privileges Enumeration Via Whoami.EXE": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1033": 2,
+        "T1087.001": 1,
+        "T1547.010": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 4,
+      "labels": [
+        "T1134.001"
+      ],
+      "path": "Privilege Escalation/sysmon_13_1_meterpreter_getsystem_NamedPipeImpersonation.evtx",
+      "rules_fired": {
+        "Abused Debug Privilege by Arbitrary Parent Processes": 1,
+        "Potential Meterpreter/CobaltStrike Activity": 1,
+        "Privilege Escalation via Named Pipe Impersonation": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1021": 1,
+        "T1134.001": 1,
+        "T1134.002": 1,
+        "T1548": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 6,
+      "labels": [
+        "T1053.005"
+      ],
+      "path": "Privilege Escalation/sysmon_1_11_exec_as_system_via_schedtask.evtx",
+      "rules_fired": {
+        "Schedule Task Creation From Env Variable Or Potentially Suspicious Path Via Schtasks.EXE": 1,
+        "Scheduled Task Creation Via Schtasks.EXE": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1053.005": 2
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 5,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/sysmon_1_13_11_cmstp_ini_uacbypass.evtx",
+      "rules_fired": {
+        "Bypass UAC via CMSTP": 1,
+        "CMSTP App Paths Registry Key Modification": 1,
+        "CMSTP UAC Bypass via COM Object Access": 1,
+        "UAC Bypass via ICMLuaUtil": 1,
+        "Unusual Parent Process For Cmd.EXE": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1218.003": 3,
+        "T1548.002": 3
+      }
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/sysmon_1_13_UACBypass_AppPath_Control.evtx",
+      "rules_fired": {
+        "Sdclt Child Processes": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1548.002": 1
+      }
+    },
+    {
+      "alerts": 3,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 9,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/sysmon_1_7_11_mcx2prov_uacbypass.evtx",
+      "rules_fired": {
+        "Cab File Extraction Via Wusa.EXE From Potentially Suspicious Paths": 2,
+        "Potential System DLL Sideloading From Non System Locations": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1574.001": 1
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1574.001",
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/sysmon_1_7_11_migwiz.evtx",
+      "rules_fired": {
+        "Cab File Extraction Via Wusa.EXE From Potentially Suspicious Paths": 2
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/sysmon_1_7_11_sysprep_uacbypass.evtx",
+      "rules_fired": {
+        "Cab File Extraction Via Wusa.EXE From Potentially Suspicious Paths": 2
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 15,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/sysmon_1_7_elevate_uacbypass_sysprep.evtx",
+      "rules_fired": {
+        "Group Membership Reconnaissance Via Whoami.EXE": 2,
+        "Local Accounts Discovery": 2,
+        "Non Interactive PowerShell Process Spawned": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1033": 4,
+        "T1059.001": 1,
+        "T1087.001": 2
+      }
+    },
+    {
+      "alerts": 2,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 3,
+      "labels": [
+        "T1134"
+      ],
+      "path": "Privilege Escalation/sysmon_privesc_from_admin_to_system_handle_inheritance.evtx",
+      "rules_fired": {
+        "Abused Debug Privilege by Arbitrary Parent Processes": 1,
+        "Unusual Parent Process For Cmd.EXE": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1548": 1
+      }
+    },
+    {
+      "alerts": 4,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 12,
+      "labels": [
+        "T1569.002"
+      ],
+      "path": "Privilege Escalation/sysmon_privesc_psexec_dwell.evtx",
+      "rules_fired": {
+        "PsExec Service Child Process Execution as LOCAL SYSTEM": 1,
+        "PsExec Service Execution": 1,
+        "PsExec Tool Execution From Suspicious Locations - PipeName": 2
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1569.002": 2
+      }
+    },
+    {
+      "alerts": 5,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 8,
+      "labels": [
+        "T1053.005",
+        "T1548.002"
+      ],
+      "path": "Privilege Escalation/sysmon_uacbypass_CDSSync_schtask_hijack_byeintegrity5.evtx",
+      "rules_fired": {
+        "DLL Load By System Process From Suspicious Locations": 1,
+        "Potential System DLL Sideloading From Non System Locations": 1,
+        "Suspicious Binaries and Scripts in Public Folder": 1,
+        "Suspicious Environment Variable Has Been Registered": 1,
+        "Unusual Parent Process For Cmd.EXE": 1
+      },
+      "tactic": "privilege-escalation",
+      "techniques_fired": {
+        "T1059": 1,
+        "T1070": 1,
+        "T1204": 1,
+        "T1574.001": 1
+      }
+    },
+    {
+      "alerts": 0,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 1,
+      "labels": [
+        "T1134"
+      ],
+      "path": "Privilege Escalation/win10_4703_SeDebugPrivilege_enabled.evtx",
+      "rules_fired": {},
+      "tactic": "privilege-escalation",
+      "techniques_fired": {}
+    },
+    {
+      "alerts": 1,
+      "dataset": "evtx-attack-samples",
+      "error": null,
+      "events": 7,
+      "labels": [
+        "T1548.002"
+      ],
+      "path": "UACME_59_Sysmon.evtx",
+      "rules_fired": {
+        "New Process Created Via Taskmgr.EXE": 1
+      },
+      "tactic": null,
+      "techniques_fired": {
+        "T1036": 1
+      }
+    }
+  ],
+  "schema_version": 1
+}
