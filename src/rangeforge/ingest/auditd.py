@@ -90,17 +90,24 @@ def parse_record(line: str) -> tuple[str, str, int, dict[str, str]] | None:
 
 
 def group_records(
-    lines: Iterable[str],
+    lines: Iterable[str], *, skipped: list[str] | None = None
 ) -> Iterator[tuple[str, int, list[tuple[str, dict[str, str]]]]]:
-    """Group consecutive raw lines by audit event id. Yields (ts, serial, [(type, fields)])."""
+    """Group consecutive raw lines by audit event id. Yields (ts, serial, [(type, fields)]).
+
+    Lines that are not audit records are added to ``skipped``. Without it they raise.
+    """
     current: tuple[str, int] | None = None
     bucket: list[tuple[str, dict[str, str]]] = []
     for number, line in enumerate(lines, start=1):
-        if not line.strip() or line.strip() == "----":
+        text = line.strip()
+        if not text or text == "----" or text.startswith("time->"):
             continue
-        parsed = parse_record(line)
+        parsed = parse_record(text)
         if parsed is None:
-            raise ValueError(f"invalid audit line {number}: {line.strip()[:80]}")
+            if skipped is None:
+                raise ValueError(f"invalid audit line {number}: {text[:80]}")
+            skipped.append(text)
+            continue
         rtype, ts, serial, fields = parsed
         key = (ts, serial)
         if current is not None and key != current:
@@ -249,8 +256,9 @@ def iter_audit_lines(
     hostname: str | None = None,
     source_file: str | None = None,
     labels: tuple[str, ...] = (),
+    skipped: list[str] | None = None,
 ) -> Iterator[NormalizedEvent]:
-    for ts, serial, records in group_records(lines):
+    for ts, serial, records in group_records(lines, skipped=skipped):
         yield normalize_audit_event(
             ts, serial, records, hostname=hostname, source_file=source_file, labels=labels
         )

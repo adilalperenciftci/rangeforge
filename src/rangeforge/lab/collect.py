@@ -114,7 +114,7 @@ Write-Output $sb.ToString()
 
 
 def _iter_json_lines(text: str) -> Iterator[dict[str, Any]]:
-    for number, line in enumerate(text.splitlines(), start=1):
+    for number, line in enumerate(text.split("\n"), start=1):
         line = line.strip()
         if not line:
             continue
@@ -142,6 +142,7 @@ class WindowsCollector:
         self.bookmarks = bookmarks
         self.batch = batch
         self.drop_self_noise = drop_self_noise
+        self.skipped: list[str] = []
         self.transport = WinRmTransport(host)
 
     def channels(self) -> tuple[str, ...]:
@@ -190,6 +191,8 @@ class AuditdCollector:
     ) -> None:
         self.host = host
         self.bookmarks = bookmarks
+        self.skipped: list[str] = []
+        """Lines the last ``collect`` could not read as audit records."""
         jump = None
         if host.ssh and host.ssh.jump_host and inventory:
             jump = inventory.get(host.ssh.jump_host)
@@ -212,7 +215,11 @@ class AuditdCollector:
         if result.code not in (0, 1):  # 1 = no matches
             raise RuntimeError(f"{self.host.name}: {result.stderr.strip()[:300]}")
         last_seen = last
-        for event in iter_audit_lines(result.stdout.splitlines(), hostname=self.host.name):
+        self.skipped = []
+        # Split on newlines only. With log_format = ENRICHED, the default on current
+        # distributions, every record holds a 0x1d that str.splitlines() also splits on.
+        lines = result.stdout.split("\n")
+        for event in iter_audit_lines(lines, hostname=self.host.name, skipped=self.skipped):
             uid = event.metadata.uid or ""
             if last and uid <= last and uid.split(":")[0] == last.split(":")[0]:
                 continue  # same second as the bookmark and already seen
@@ -220,6 +227,8 @@ class AuditdCollector:
                 continue
             last_seen = max(last_seen or "", uid)
             yield event
+        if self.skipped and last_seen == last and len(self.skipped) == sum(map(bool, lines)):
+            raise ValueError(f"no audit records in {len(self.skipped)} lines")
         if last_seen:
             self.bookmarks.linux[self.host.name] = last_seen
 

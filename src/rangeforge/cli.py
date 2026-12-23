@@ -512,6 +512,10 @@ def lab_collect(
             failed = True
             continue
         marks = host_marks
+        if collector.skipped:
+            typer.echo(
+                f"{host.name}: {len(collector.skipped)} lines were not audit records", err=True
+            )
         console.print(
             f"[green]{host.name}[/green]: {n:,} new events -> {target}"
             + (f", {alerts} alerts" if detect else "")

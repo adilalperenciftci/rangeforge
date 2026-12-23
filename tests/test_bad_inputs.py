@@ -92,6 +92,8 @@ def test_bad_auditd_host_does_not_abort_other_host(
     monkeypatch.setenv("RANGEFORGE_HOME", str(tmp_path / "home"))
 
     class Collector:
+        skipped = ()
+
         def __init__(self, host: object, bookmarks: object, inventory: object) -> None:
             self.name = host.name
 

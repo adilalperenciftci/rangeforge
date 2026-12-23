@@ -14,7 +14,7 @@ from rangeforge.lab.collect import (
 )
 from rangeforge.lab.inventory import Host, SshAuth, WinRmAuth
 from rangeforge.lab.transport import RunResult
-from tests.test_auditd import RAW
+from tests.test_auditd import ENRICHED, RAW
 from tests.test_windows_normalize import SYSMON_1
 
 
@@ -107,6 +107,52 @@ def test_auditd_collector_uses_bookmark_and_status_with_fake_transport(
     assert "-ts today" in commands[0][0]
     assert "-ts 10/28/26" in commands[1][0]
     assert collector.status() == {"enabled": "1", "lost": "0", "rules": "4"}
+
+
+def audit_collector(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, output: str
+) -> tuple[AuditdCollector, Bookmarks]:
+    host = Host(
+        name="lin",
+        address="192.0.2.2",
+        os="linux",
+        ssh=SshAuth(user="u", key_file=tmp_path / "key"),
+    )
+
+    class Transport:
+        def run(self, command: str, *, sudo: bool = False) -> RunResult:
+            return RunResult(0, output, "")
+
+    monkeypatch.setattr("rangeforge.lab.collect.SshTransport", lambda host, jump=None: Transport())
+    marks = Bookmarks()
+    return AuditdCollector(host, marks), marks
+
+
+def test_auditd_collector_reads_the_enriched_format(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector, marks = audit_collector(tmp_path, monkeypatch, ENRICHED)
+    assert len(list(collector.collect())) == 3
+    assert collector.skipped == []
+    assert marks.linux["lin"] == "1793170343.000:3776"
+
+
+def test_one_bad_audit_line_is_counted_and_does_not_stop_the_host(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector, marks = audit_collector(tmp_path, monkeypatch, RAW + "cut off mid wri\n")
+    assert len(list(collector.collect())) == 3
+    assert collector.skipped == ["cut off mid wri"]
+    assert marks.linux["lin"] == "1793170343.000:3776"
+
+
+def test_output_without_any_audit_record_is_an_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector, marks = audit_collector(tmp_path, monkeypatch, "sudo: a password is required\n")
+    with pytest.raises(ValueError, match="no audit records"):
+        list(collector.collect())
+    assert marks.linux == {}
 
 
 def test_jsonl_roundtrip_and_bookmarks(tmp_path: Path) -> None:
