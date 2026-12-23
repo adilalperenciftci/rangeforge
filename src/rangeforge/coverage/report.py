@@ -10,7 +10,7 @@ from math import ceil
 
 from rangeforge.attack import current_technique
 from rangeforge.coverage.replay import ReplayResult, SampleResult, technique_hit
-from rangeforge.source_pins import report_provenance
+from rangeforge.source_pins import SIGMA_COMMIT, report_provenance
 from rangeforge.stats import rate_with_interval
 
 
@@ -196,11 +196,16 @@ def summarize(result: ReplayResult) -> CoverageSummary:
     )
 
 
-def to_markdown(summary: CoverageSummary, *, title: str = "Detection coverage") -> str:
+def to_markdown(
+    summary: CoverageSummary,
+    *,
+    title: str = "Detection coverage",
+    rules: str = f"SigmaHQ {SIGMA_COMMIT}",
+) -> str:
     lines = [
         f"# {title}",
         "",
-        report_provenance(),
+        report_provenance(rules),
         "",
         f"- Samples: **{summary.samples}** attempted, {summary.valid_samples} processed "
         f"({summary.labelled} with technique labels)",

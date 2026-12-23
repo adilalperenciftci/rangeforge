@@ -7,11 +7,12 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from rangeforge import __version__
 from rangeforge.attack import current_technique
 from rangeforge.bench.runner import TaskResponse, load_responses
 from rangeforge.bench.tasks import TriageTask
 from rangeforge.coverage.replay import technique_hit
-from rangeforge.source_pins import report_provenance
+from rangeforge.source_pins import ATTACK_VERSION
 from rangeforge.stats import rate_with_interval
 
 SEVERITY_RANK = {"informational": 0, "low": 1, "medium": 2, "high": 3, "critical": 4}
@@ -172,9 +173,12 @@ def score_run(tasks: list[TriageTask], responses_path: Path) -> ModelScore | Non
 class Leaderboard:
     rows: list[ModelScore] = field(default_factory=list)
 
-    def to_markdown(self) -> str:
+    def to_markdown(self, sources: str | None = None) -> str:
+        """``sources`` names the commits the task set was built from."""
         lines = [
-            report_provenance(),
+            sources
+            or f"RangeForge {__version__}; ATT&CK {ATTACK_VERSION}. "
+            "The task set does not record its rule and capture commits.",
             "",
             "| model | tasks | verdict acc | F1 | benign acc | technique (exact / family) | tactic | refusals | mean latency | mean cost |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",

@@ -20,6 +20,7 @@ def build_layer(
     description: str = (
         "Share of labelled samples per technique where a correctly tagged rule fired."
     ),
+    sigma_commit: str = SIGMA_COMMIT,
 ) -> dict[str, Any]:
     techniques: list[dict[str, Any]] = []
     for cov in summary.current_techniques.values():
@@ -73,7 +74,7 @@ def build_layer(
             {"name": "samples", "value": str(summary.samples)},
             {"name": "rules", "value": str(summary.rules_loaded)},
             {"name": "rangeforge", "value": __version__},
-            {"name": "sigma_commit", "value": SIGMA_COMMIT},
+            {"name": "sigma_commit", "value": sigma_commit},
             {"name": "dataset_commit", "value": DATASET_COMMIT},
             {"name": "attack_version", "value": ATTACK_VERSION},
         ],

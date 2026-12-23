@@ -251,6 +251,27 @@ def _load_engine(rule_dirs: list[Path]) -> DetectionEngine:
     return engine
 
 
+CUSTOM_RULES = "custom rules"
+
+
+def _rules_version(rule_dirs: list[Path] | None) -> str:
+    """The SigmaHQ commit that is checked out, so a report never claims the pin for other rules."""
+    import subprocess
+
+    if rule_dirs:
+        return CUSTOM_RULES
+    if not (SIGMA_CACHE / ".git").exists():
+        return "unknown commit"
+    git = ["git", "-C", str(SIGMA_CACHE)]
+    head = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+    changed = subprocess.check_output([*git, "status", "--porcelain"], text=True).strip()
+    return f"{head} with local changes" if changed else head
+
+
+def _rules_label(version: str) -> str:
+    return version if version == CUSTOM_RULES else f"SigmaHQ {version}"
+
+
 @rules_app.command("stats")
 def rules_stats(
     rule_dirs: Annotated[
@@ -334,10 +355,13 @@ def coverage_run(
         alert_file.close()
 
     summary = summarize(result)
+    rules = _rules_version(rule_dirs)
     result.write_jsonl(out / "samples.jsonl")
-    (out / "summary.md").write_text(to_markdown(summary), encoding="utf-8")
+    (out / "summary.md").write_text(
+        to_markdown(summary, rules=_rules_label(rules)), encoding="utf-8"
+    )
     (out / "navigator-layer.json").write_bytes(
-        orjson.dumps(build_layer(summary), option=orjson.OPT_INDENT_2)
+        orjson.dumps(build_layer(summary, sigma_commit=rules), option=orjson.OPT_INDENT_2)
     )
 
     table = Table(title="coverage")
@@ -579,7 +603,7 @@ def bench_build(
         tasks = build_tasks(
             source, engine, entries=entries, benign_events=benign_events, max_per_sample=per_sample
         )
-    n = save_tasks(tasks, out)
+    n = save_tasks(tasks, out, sigma_commit=_rules_version(rule_dirs))
     if not n:
         console.print("No tasks matched the selected samples and rules.")
         return
@@ -680,14 +704,19 @@ def bench_report(
     if not board.rows:
         console.print("No benchmark responses match the task set.")
         return
-    md = board.to_markdown()
     manifest_path = task_manifest_path(tasks_path)
     if manifest_path.is_file():
         manifest = orjson.loads(manifest_path.read_bytes())
         md = (
             f"Task set v{manifest['task_set_version']} SHA-256 {manifest['content_sha256']}\n\n"
-            + md
+        ) + board.to_markdown(
+            f"RangeForge {manifest['rangeforge_version']}; "
+            f"{_rules_label(manifest['sigma_commit'])}; "
+            f"EVTX-ATTACK-SAMPLES {manifest['dataset_commit']}; "
+            f"ATT&CK {manifest['attack_version']}"
         )
+    else:
+        md = board.to_markdown()
     console.print(md)
     if out:
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -762,7 +791,8 @@ def harden_check(
     if out:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(
-            f"# Posture report\n\n{report_provenance()}\n\n" + "\n".join(report), encoding="utf-8"
+            f"# Posture report\n\nRangeForge {__version__}\n\n" + "\n".join(report),
+            encoding="utf-8",
         )
         console.print(f"[green]written to {out}")
 

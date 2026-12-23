@@ -264,7 +264,7 @@ def task_manifest_path(path: Path) -> Path:
     return path.with_suffix(".manifest.json")
 
 
-def save_tasks(tasks: Iterable[TriageTask], path: Path) -> int:
+def save_tasks(tasks: Iterable[TriageTask], path: Path, *, sigma_commit: str = SIGMA_COMMIT) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     n = 0
     digest = hashlib.sha256()
@@ -282,7 +282,7 @@ def save_tasks(tasks: Iterable[TriageTask], path: Path) -> int:
                 "task_count": n,
                 "content_sha256": digest.hexdigest(),
                 "rangeforge_version": __version__,
-                "sigma_commit": SIGMA_COMMIT,
+                "sigma_commit": sigma_commit,
                 "dataset_commit": DATASET_COMMIT,
                 "attack_version": ATTACK_VERSION,
             },

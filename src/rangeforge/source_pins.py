@@ -9,8 +9,9 @@ DATASET_COMMIT = "4ceed2f4706daf601c212a8f91c113dd85349a2c"
 ATTACK_VERSION = "20.1"
 
 
-def report_provenance() -> str:
+def report_provenance(rules: str = f"SigmaHQ {SIGMA_COMMIT}") -> str:
+    """``rules`` names the rules that were loaded, which can differ from the pin."""
     return (
-        f"RangeForge {__version__}; SigmaHQ {SIGMA_COMMIT}; "
+        f"RangeForge {__version__}; {rules}; "
         f"EVTX-ATTACK-SAMPLES {DATASET_COMMIT}; ATT&CK {ATTACK_VERSION}"
     )

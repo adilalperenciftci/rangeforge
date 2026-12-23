@@ -11,7 +11,7 @@ from rangeforge.bench.runner import run_tasks
 from rangeforge.bench.score import Leaderboard, score_run
 from rangeforge.detect import DetectionEngine
 from rangeforge.schema.events import EventClass, Metadata, NormalizedEvent
-from rangeforge.source_pins import ATTACK_VERSION, DATASET_COMMIT, SIGMA_COMMIT
+from rangeforge.source_pins import ATTACK_VERSION, SIGMA_COMMIT
 from tests.test_coverage import RULE, FakeSource
 
 SYSMON = "Microsoft-Windows-Sysmon/Operational"
@@ -97,8 +97,9 @@ def test_run_and_score_scripted(tmp_path: Path) -> None:
     md = Leaderboard(rows=[score]).to_markdown()
     assert "scripted:scripted" in md and "50%" in md
     assert "95% CI" in md
-    assert f"RangeForge {__version__}" in md
-    assert all(pin in md for pin in (SIGMA_COMMIT, DATASET_COMMIT, ATTACK_VERSION))
+    assert f"RangeForge {__version__}" in md and ATTACK_VERSION in md
+    assert SIGMA_COMMIT not in md and "does not record" in md
+    assert Leaderboard(rows=[score]).to_markdown("built from abc").startswith("built from abc")
 
 
 def test_build_and_score_revoked_technique() -> None:

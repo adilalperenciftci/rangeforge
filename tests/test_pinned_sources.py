@@ -9,10 +9,11 @@ import pytest
 from typer.testing import CliRunner
 
 from rangeforge import cli
+from rangeforge.coverage import ReplayResult, build_layer, summarize, to_markdown
 from rangeforge.datasets.catalog import DatasetEntry
 from rangeforge.datasets.evtx_attack_samples import EvtxAttackSamples
 from rangeforge.harden import Snapshot
-from rangeforge.source_pins import ATTACK_VERSION, DATASET_COMMIT, SIGMA_COMMIT
+from rangeforge.source_pins import DATASET_COMMIT, SIGMA_COMMIT
 
 
 def test_manifest_is_pinned_and_offline(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -108,7 +109,9 @@ def test_rules_pull_pins_commit_unless_latest(
     assert "local changes" in result.output
 
 
-def test_posture_report_prints_source_pins(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_posture_report_names_only_the_release(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     host = SimpleNamespace(name="unit", os="windows", role="sensor")
     inventory = SimpleNamespace(hosts={"unit": host})
     snapshot = Snapshot(host="unit", os="windows", posture={})
@@ -125,7 +128,34 @@ def test_posture_report_prints_source_pins(tmp_path: Path, monkeypatch: pytest.M
     assert result.exit_code == 0, result.output
     text = report.read_text(encoding="utf-8")
     assert f"RangeForge {cli.__version__}" in text
-    assert all(pin in text for pin in (SIGMA_COMMIT, DATASET_COMMIT, ATTACK_VERSION))
+    assert SIGMA_COMMIT not in text and DATASET_COMMIT not in text
+
+
+def test_reports_name_the_rules_that_were_loaded(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    checkout = tmp_path / "sigma"
+    monkeypatch.setattr(cli, "SIGMA_CACHE", checkout)
+    assert cli._rules_version([tmp_path]) == "custom rules"
+    assert cli._rules_version(None) == "unknown commit"
+
+    subprocess.run(["git", "init", "-q", str(checkout)], check=True)
+    rule = checkout / "one.yml"
+    rule.write_text("title: other\n", encoding="utf-8")
+    git = ["git", "-C", str(checkout), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+    subprocess.run([*git, "add", "."], check=True)
+    subprocess.run([*git, "commit", "-qm", "Add rule"], check=True)
+    head = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+    assert cli._rules_version(None) == head
+    rule.write_text("title: edited\n", encoding="utf-8")
+    assert cli._rules_version(None) == f"{head} with local changes"
+
+    summary = summarize(ReplayResult(rules_loaded=1, rules_failed=0, samples=(), seconds=0.0))
+    assert f"SigmaHQ {SIGMA_COMMIT}" in to_markdown(summary)
+    custom = to_markdown(summary, rules="custom rules")
+    assert "custom rules" in custom and SIGMA_COMMIT not in custom
+    layer = build_layer(summary, sigma_commit="custom rules")
+    assert {"name": "sigma_commit", "value": "custom rules"} in layer["metadata"]
 
 
 def test_fetch_rechecks_cached_sha(tmp_path: Path) -> None:
