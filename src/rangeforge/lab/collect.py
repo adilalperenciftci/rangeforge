@@ -114,14 +114,14 @@ Write-Output $sb.ToString()
 
 
 def _iter_json_lines(text: str) -> Iterator[dict[str, Any]]:
-    for line in text.splitlines():
+    for number, line in enumerate(text.splitlines(), start=1):
         line = line.strip()
         if not line:
             continue
         try:
             yield orjson.loads(line)
-        except orjson.JSONDecodeError:
-            continue
+        except orjson.JSONDecodeError as exc:
+            raise ValueError(f"invalid JSON line {number}") from exc
 
 
 def _is_self_noise(record: dict[str, Any]) -> bool:

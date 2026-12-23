@@ -364,7 +364,6 @@ def reproduce(
         rules_pull(refresh=False, latest=False)
         source = EvtxAttackSamples()
         entries = source.entries()
-        source.fetch_all(entries)
     except (OSError, ValueError, subprocess.CalledProcessError, httpx.HTTPError) as exc:
         typer.echo(f"Pinned source fetch failed: {exc}", err=True)
         raise typer.Exit(1) from exc
@@ -475,13 +474,11 @@ def lab_collect(
         return
     engine = _load_engine(rule_dirs or list(DEFAULT_RULE_DIRS)) if detect else None
 
+    failed = False
     for host in selected:
-        collector = (
-            WindowsCollector(host, marks)
-            if host.os == "windows"
-            else AuditdCollector(host, marks, inventory)
-        )
+        host_marks = marks.model_copy(deep=True)
         target = out / f"{host.name}.jsonl"
+        previous_size = target.stat().st_size if target.exists() else 0
         alerts = 0
 
         def tap(events: Iterator[NormalizedEvent]) -> Iterator[NormalizedEvent]:
@@ -498,13 +495,29 @@ def lab_collect(
                         console.print(line[:200])
                 yield event
 
-        with console.status(f"collecting from {host.name}..."):
-            n = write_jsonl(tap(collector.collect()), target)
-        marks.save()
+        try:
+            collector = (
+                WindowsCollector(host, host_marks)
+                if host.os == "windows"
+                else AuditdCollector(host, host_marks, inventory)
+            )
+            with console.status(f"collecting from {host.name}..."):
+                n = write_jsonl(tap(collector.collect()), target)
+            host_marks.save()
+        except Exception as exc:
+            if target.exists():
+                with target.open("r+b") as fh:
+                    fh.truncate(previous_size)
+            typer.echo(f"{host.name}: collection failed: {type(exc).__name__}: {exc}", err=True)
+            failed = True
+            continue
+        marks = host_marks
         console.print(
             f"[green]{host.name}[/green]: {n:,} new events -> {target}"
             + (f", {alerts} alerts" if detect else "")
         )
+    if failed:
+        raise typer.Exit(1)
 
 
 bench_app = typer.Typer(help="LLM SOC-analyst benchmark.", no_args_is_help=True)

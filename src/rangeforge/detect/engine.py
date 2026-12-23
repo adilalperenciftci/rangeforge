@@ -10,6 +10,7 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import yaml
 from sigma.collection import SigmaCollection
 from sigma.correlations import SigmaCorrelationRule
 from sigma.exceptions import SigmaError
@@ -129,6 +130,31 @@ class DetectionEngine:
                 # (correlations) within a collection and is far faster than a
                 # call per file.
                 collection = SigmaCollection.load_ruleset([str(path)], collect_errors=True)
+            except yaml.YAMLError as exc:
+                if not path.is_dir():
+                    self.stats.rules_failed += 1
+                    self.stats.failures[str(path)] = str(exc)
+                    continue
+                valid: list[str | Path] = []
+                for candidate in sorted(path.rglob("*")):
+                    if candidate.suffix not in {".yml", ".yaml"}:
+                        continue
+                    try:
+                        with candidate.open(encoding="utf-8") as fh:
+                            list(yaml.safe_load_all(fh))
+                    except yaml.YAMLError as error:
+                        self.stats.rules_failed += 1
+                        self.stats.failures[str(candidate)] = str(error)
+                    else:
+                        valid.append(str(candidate))
+                if not valid:
+                    continue
+                try:
+                    collection = SigmaCollection.load_ruleset(valid, collect_errors=True)
+                except (SigmaError, yaml.YAMLError) as error:
+                    self.stats.rules_failed += 1
+                    self.stats.failures[str(path)] = str(error)
+                    continue
             except SigmaError as exc:
                 self.stats.rules_failed += 1
                 self.stats.failures[str(path)] = str(exc)

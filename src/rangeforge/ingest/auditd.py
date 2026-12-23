@@ -95,10 +95,12 @@ def group_records(
     """Group consecutive raw lines by audit event id. Yields (ts, serial, [(type, fields)])."""
     current: tuple[str, int] | None = None
     bucket: list[tuple[str, dict[str, str]]] = []
-    for line in lines:
+    for number, line in enumerate(lines, start=1):
+        if not line.strip() or line.strip() == "----":
+            continue
         parsed = parse_record(line)
         if parsed is None:
-            continue
+            raise ValueError(f"invalid audit line {number}: {line.strip()[:80]}")
         rtype, ts, serial, fields = parsed
         key = (ts, serial)
         if current is not None and key != current:

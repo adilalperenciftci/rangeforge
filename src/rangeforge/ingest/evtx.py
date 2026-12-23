@@ -14,15 +14,18 @@ from rangeforge.schema.events import NormalizedEvent
 
 
 def iter_evtx_records(path: Path) -> Iterator[dict[str, Any]]:
+    size = path.stat().st_size
+    if size < 0x11000 or (size - 0x1000) % 0x10000:
+        raise ValueError(f"{path.name}: truncated EVTX file ({size} bytes)")
     parser = PyEvtxParser(str(path))
-    for record in parser.records_json():
+    for index, record in enumerate(parser.records_json(), start=1):
         payload = record.get("data") if isinstance(record, dict) else None
         if not payload:
-            continue
+            raise ValueError(f"{path.name}: EVTX record {index} has no data")
         try:
             yield orjson.loads(payload)
-        except orjson.JSONDecodeError:
-            continue
+        except orjson.JSONDecodeError as exc:
+            raise ValueError(f"{path.name}: EVTX record {index} has invalid JSON") from exc
 
 
 def iter_evtx(

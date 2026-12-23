@@ -57,7 +57,7 @@ def shuffled_label_baseline(
 ) -> ChanceBaseline:
     if permutations <= 0:
         raise ValueError("permutations must be positive")
-    labelled = [sample for sample in samples if sample.labels]
+    labelled = [sample for sample in samples if sample.labels and not sample.error]
     labels = [sample.labels for sample in labelled]
     fired = [set(sample.techniques_fired) for sample in labelled]
     rng = random.Random(seed)  # noqa: S311 - fixed sampling for a reproducible comparison
@@ -104,8 +104,12 @@ class CoverageSummary:
     chance: ChanceBaseline
 
     @property
+    def valid_samples(self) -> int:
+        return self.samples - self.errors
+
+    @property
     def rate_any(self) -> float:
-        return self.detected_any / self.samples if self.samples else 0.0
+        return self.detected_any / self.valid_samples if self.valid_samples else 0.0
 
     @property
     def rate_labelled(self) -> float:
@@ -128,6 +132,7 @@ def summarize(result: ReplayResult) -> CoverageSummary:
         alerts += sample.alerts
         if sample.error:
             errors += 1
+            continue
         any_hit = sample.detected_any
         label_hit = sample.detected_labelled
         detected_any += any_hit
@@ -197,14 +202,15 @@ def to_markdown(summary: CoverageSummary, *, title: str = "Detection coverage") 
         "",
         report_provenance(),
         "",
-        f"- Samples: **{summary.samples}** ({summary.labelled} with technique labels)",
+        f"- Samples: **{summary.samples}** attempted, {summary.valid_samples} processed "
+        f"({summary.labelled} with technique labels)",
         f"- Events replayed: **{summary.events:,}** in {summary.seconds:.1f}s "
         f"({summary.events_per_second:,.0f} ev/s)",
         f"- Rules: **{summary.rules_loaded}** loaded, {summary.rules_failed} failed to compile",
         f"- Alerts: **{summary.alerts:,}**",
         f"- Samples with any alert: "
-        f"**{rate_with_interval(summary.detected_any, summary.samples)}** "
-        f"({summary.detected_any}/{summary.samples})",
+        f"**{rate_with_interval(summary.detected_any, summary.valid_samples)}** "
+        f"({summary.detected_any}/{summary.valid_samples})",
         f"- Labelled samples where the right technique fired: "
         f"**{rate_with_interval(summary.detected_labelled, summary.labelled)}** "
         f"({summary.detected_labelled}/{summary.labelled})",
@@ -217,7 +223,7 @@ def to_markdown(summary: CoverageSummary, *, title: str = "Detection coverage") 
         f"{summary.chance.low}-{summary.chance.high}.",
         "- This comparison does not estimate detection on unseen attacks: these captures are old, "
         "public, and known to rule authors.",
-        f"- Samples with parse errors: {summary.errors}",
+        f"- Samples with errors: {summary.errors}",
         "",
         "## By tactic",
         "",
