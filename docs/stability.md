@@ -16,9 +16,9 @@ This contract applies to the 1.0 series. A stable command keeps its name, listed
 | `rf bench build` | `--rules`, `-r`, `--benign`, `--tactic`, `--limit`, `--per-sample`, `--out` | stable |
 | `rf bench report` | `--tasks`, `--runs-dir`, `--out` | stable |
 | `rf ingest` | EVTX path, `--output`, `-o`, `--limit` | provisional |
-| `rf lab status`, `rf lab collect` | all options | provisional; live transports were tested with fakes |
-| `rf harden check`, `rf harden drift` | all options | provisional; no live lab was used for this release check |
-| `rf bench run` | all options | provisional; backends have external dependencies and no model run was made for this release |
+| `rf lab status`, `rf lab collect` | all options | provisional; tested with canned output, not real hosts |
+| `rf harden check`, `rf harden drift` | all options | provisional; tested with canned output, not real hosts |
+| `rf bench run` | all options | provisional; depends on external services |
 
 `--latest` explicitly selects the current upstream Sigma branch instead of the pinned commit. A default `rf reproduce` always selects the pin. The capture manifest fixes the dataset revision and verifies each downloaded file.
 

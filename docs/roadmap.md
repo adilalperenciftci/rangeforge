@@ -1,13 +1,11 @@
 # Roadmap
 
-The release branch covers EVTX and auditd ingestion, Sigma rule evaluation, pinned EVTX replay, ATT&CK coverage reports, task construction, benchmark scoring, live lab collection and read-only posture checks.
+1.0 covers EVTX and auditd ingestion, Sigma evaluation with correlation rules, the pinned replay, ATT&CK coverage reports, the triage benchmark, live collection and read-only posture checks.
 
-The replay pins its rules and data and compares each capture with packaged expected results. Live transport tests use fake SSH and WinRM I/O; the local release check did not contact lab hosts. The v1 leaderboard is historical. A versioned v2 task set has no model responses.
+Next, in no fixed order:
 
-Ideas for later releases:
-
-- Add a second labelled telemetry source and measure differences from the pinned EVTX set.
-- Cache rule compilation without changing rule semantics or source provenance.
-- Extend package formats and test live transport behavior in a controlled lab.
-- Define schemas for event, alert, task, response and posture JSON records before treating them as stable.
-- Build and publish a separate benchmark population only after its inputs and selection rules are frozen.
+- A second labelled telemetry source, such as OTRF Security-Datasets, to see how much of the result depends on one dataset.
+- Model runs on task set v2, which comes from the pinned captures, once it also has benign alerts.
+- Tests of the live commands against real hosts, so they can move from provisional to stable.
+- A cache for compiled rules.
+- Fixed schemas for event, alert, task, response and posture records.

@@ -1,13 +1,16 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-23)
 
-- Pin SigmaHQ rules, EVTX-ATTACK-SAMPLES captures and the ATT&CK data used by reports. Verify capture sizes and SHA-256 hashes before replay.
-- Map revoked ATT&CK technique IDs from the pinned STIX data while retaining original dataset labels.
-- Reset correlation state between captures. Add Wilson intervals and a fixed-seed shuffled-label reference to coverage reports.
-- Add `rf reproduce` to compare a full replay with packaged expected results. Keep data under `RANGEFORGE_HOME` or the user data directory when installed from a wheel.
-- Report malformed inputs and interrupted downloads as errors. Exercise command paths and backend I/O with local fakes.
-- Version and hash benchmark task sets. Rescore saved v1 responses with the mapped technique IDs; no new model runs are included.
+- `rf reproduce` replays all 270 captures with pinned rules and compares every result with the recorded one.
+- SigmaHQ rules, captures and the ATT&CK table are pinned. Every capture is checked against a size and SHA-256 list. `rf rules pull --latest` still gets the newest rules, and reports name the commit that was loaded.
+- Revoked ATT&CK ids in the dataset labels are mapped to their replacements. Four captures now count as detected with the right technique (107 instead of 103). The original labels are kept.
+- Correlation rules start clean for every capture. Before this, the order of the captures could change the number of alerts.
+- Coverage reports show 95% Wilson intervals and how many hits shuffled labels would give.
+- The package runs outside the source checkout. Downloads and runs go to the user data folder or `RANGEFORGE_HOME`.
+- Damaged EVTX files, rules and audit lines are counted and reported instead of being skipped in silence. The audit log reader handles the ENRICHED format explicitly.
+- Benchmark task sets have a version and a content hash. The leaderboard has six more runs from December 2026.
+- `lab.yaml` is no longer in the repository. Copy `lab.example.yaml` instead.
 
 ## 0.1.0
 

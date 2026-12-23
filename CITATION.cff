@@ -6,5 +6,6 @@ authors:
   - family-names: "Çiftci"
     given-names: "Adil Alperen"
 version: 1.0.0
+date-released: "2026-12-23"
 license: Apache-2.0
 repository-code: "https://github.com/adilalperenciftci/rangeforge"

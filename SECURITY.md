@@ -4,10 +4,8 @@
 
 | Version | Security fixes |
 |---|---|
-| 1.0.x | Supported once published |
-| 0.1.x | Not supported |
-
-This 1.0 release is prepared locally. Until publication, fixes are applied to the release branch and `main` as appropriate.
+| 1.0.x | Yes |
+| 0.1.x | No |
 
 ## Reporting a vulnerability
 
