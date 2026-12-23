@@ -148,6 +148,7 @@ make every provisioning step reversible.
 Issues and pull requests are welcome, especially new dataset adapters, Linux
 rule coverage, and additional model backends. Run `ruff check`, `ruff format`,
 `mypy` and `pytest` before opening a PR; CI runs them on Linux and Windows.
+Live transport tests use fake SSH and WinRM responses; they do not contact lab hosts.
 
 ## Maintainer
 
