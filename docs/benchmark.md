@@ -68,8 +68,12 @@ one fresh context per task, no tools.
   when technique labels still came from capture file names and a keyword
   table: 142 captures were labelled and 128 were excluded from the malicious
   population. Those 128 have since been hand-labelled
-  (`datasets/labels/evtx-attack-samples.yaml`); a v2 task set built from all
-  270 captures will be reported separately so the two are never mixed.
+  (`datasets/labels/evtx-attack-samples.yaml`). The malicious v1 tasks were
+  selected before ATT&CK mapping existed. Saved responses have been scored
+  with both the original and mapped rules in
+  [v1-rescore.md](results/v1-rescore.md). A versioned v2 task set built from
+  the pinned captures has no model results. It has no benign tasks, so its
+  population differs from v1.
 - **Context window.** Twelve events is enough for most process-tree decisions
   and not enough for slow, multi-host campaigns. This benchmark measures
   single-alert triage, not investigation.
