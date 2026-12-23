@@ -2,7 +2,14 @@ import os
 from pathlib import Path
 
 from rangeforge.datasets import EvtxAttackSamples
-from rangeforge.paths import data_dir, home_dir, own_rules_dir, resources_dir, runs_dir
+from rangeforge.paths import (
+    data_dir,
+    home_dir,
+    own_rules_dir,
+    posture_dir,
+    resources_dir,
+    runs_dir,
+)
 
 
 def test_home_override_and_legacy_repository(tmp_path: Path, monkeypatch) -> None:
@@ -38,3 +45,10 @@ def test_fresh_source_checkout_uses_its_rules(tmp_path: Path, monkeypatch) -> No
     (repo / "rules").mkdir()
     monkeypatch.chdir(repo)
     assert own_rules_dir() == repo / "rules"
+
+
+def test_editable_install_finds_its_files_from_another_folder(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    root = Path(__file__).resolve().parents[1]
+    assert own_rules_dir() == root / "rules"
+    assert posture_dir() == root / "infra" / "posture"

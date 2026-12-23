@@ -7,16 +7,21 @@ import sys
 from pathlib import Path
 
 
+def _is_checkout(root: Path) -> bool:
+    return (root / "src" / "rangeforge").is_dir()
+
+
 def _source_root() -> Path | None:
-    cwd = Path.cwd()
-    if (cwd / "src" / "rangeforge").is_dir():
-        return cwd
+    """The checkout in the current folder, or the one an editable install points to."""
+    for root in (Path.cwd(), Path(__file__).resolve().parents[2]):
+        if _is_checkout(root):
+            return root
     return None
 
 
 def _legacy_root() -> Path | None:
-    source = _source_root()
-    return source if source is not None and (source / "data").is_dir() else None
+    cwd = Path.cwd()
+    return cwd if _is_checkout(cwd) and (cwd / "data").is_dir() else None
 
 
 def home_dir() -> Path:
