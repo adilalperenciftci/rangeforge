@@ -201,7 +201,18 @@ def rules_pull(
         ["git", "-C", str(SIGMA_CACHE), "fetch", "-q", "--depth", "1", "origin", ref], check=True
     )
     subprocess.run(
-        ["git", "-C", str(SIGMA_CACHE), "checkout", "-q", "--detach", "FETCH_HEAD"], check=True
+        [
+            "git",
+            "-c",
+            "core.longpaths=true",
+            "-C",
+            str(SIGMA_CACHE),
+            "checkout",
+            "-q",
+            "--detach",
+            "FETCH_HEAD",
+        ],
+        check=True,
     )
     current = subprocess.check_output(
         ["git", "-C", str(SIGMA_CACHE), "rev-parse", "HEAD"], text=True
